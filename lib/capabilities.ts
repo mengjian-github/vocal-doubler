@@ -3,7 +3,7 @@
 // ("audio") and calls it for every job, including the acceptance samples.
 // The file is imported from a client component, so it must never read the
 // environment or touch the network.
-import { runDoubler } from "./doubler-engine";
+import { DoublerFormat, outputName, runDoubler } from "./doubler-engine";
 
 export type CapabilitySettings = Record<string, string | number | boolean>;
 
@@ -21,7 +21,14 @@ export type CapabilityRunner = (
 
 const runners: Record<string, CapabilityRunner> = {
   async "audio/doubler-widen"(input, settings) {
-    return runDoubler(input, settings ?? {});
+    const out = await runDoubler(input, settings ?? {});
+    const format = typeof settings?.format === "string" ? settings.format : "wav";
+    return {
+      bytes: out.bytes,
+      mimeType: out.mimeType,
+      fileName: outputName(input.name, format as DoublerFormat),
+      meta: { ...out.sample, format },
+    };
   },
 };
 

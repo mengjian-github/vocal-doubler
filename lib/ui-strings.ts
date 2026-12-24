@@ -12,13 +12,95 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // chrome
+  skipToContent: "Skip to the tool",
+  headerMenu: "Menu",
+  headerMenuClose: "Close menu",
+  headerMore: "More",
+  headerAccount: "Account",
+  signIn: "Sign in",
+  startFree: "Start free",
+  footerHome: "Vocal Doubler",
+  footerNoteLabel: "About this site",
+
+  // the tool
+  toolTitle: "Vocal Doubler",
+  uploadTitle: "Drop your vocal here",
+  uploadHint: "WAV, MP3, OGG or FLAC, up to 100 MB. Your audio is processed in this browser and never uploaded.",
+  choose: "Choose a file",
+  replace: "Choose another file",
+  pickLabel: "Choose the vocal take to double",
+  dragOver: "Drop it here",
+  sample: "Try a 4-second sample",
+  sampleHint: "An acapella take you can widen right away.",
+  sampleIsSample: "Sample",
+  more: "More options",
+  preset: "Preset",
+  width: "Width",
+  format: "Download format",
+  startNotReady: "Add a vocal take",
+  start: "Widen this take",
+  working: "Widening",
+  progress: "Working",
+  resultTitle: "Widened take",
+  again: "Start over",
+  download: "Download",
+  play: "Play",
+  pause: "Pause",
+  seek: "Seek",
+  dry: "Dry",
+  wide: "Wide",
+  compareHint: "Play dry, then wide, on the same take.",
+  errorRetry: "Try again",
+  errorRead: "This file could not be read. Try a WAV, MP3, OGG or FLAC up to 100 MB.",
+  errorDecode: "This browser could not decode the audio. Try a WAV or MP3.",
+  errorProcess: "The take could not be widened. Try again with the same file.",
+  errorTooLarge: "That file is over 100 MB. Use a shorter take or a lower-bitrate file.",
+
+  emptyResult: "Your widened take appears here with a player and a WAV download.",
+  errorLoadEncoder: "This browser could not load the encoder for that format. Try WAV.",
+
+  // legal and contact pages
+  docClosingTitle: "Hear it on your own take",
+  docClosingLine: "Everything above is about one job: doubling a vocal take in your browser. Try it — nothing leaves your device.",
+  contactFormTitle: "Send a message",
+  contactFormLead: "Fill this in and it reaches the site's owner directly. A reply comes by email.",
+  contactEmail: "Your email",
+  contactEmailHint: "The address a reply should go to.",
+  contactSubject: "What is this about?",
+  contactSubjectResult: "A result that looks wrong",
+  contactSubjectFeature: "A missing feature",
+  contactSubjectBilling: "A paid plan or billing question",
+  contactSubjectPrivacy: "A privacy or deletion request",
+  contactSubjectOther: "Something else",
+  contactMessage: "Your message",
+  contactMessageHint: "Which file, which setting, what you heard and what you expected.",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactStored: "Message stored. The owner replies by email in the order messages arrive.",
+  contactFailed: "The message could not be stored. Try again in a moment, or write less at once.",
+  contactInvalidEmail: "Enter a valid email address so a reply can reach you.",
+
+  // pricing page controls
+  pricingMonthly: "Monthly",
+  pricingYearly: "Yearly",
+  pricingPerMonth: "/mo",
+  pricingBilledYearly: "billed yearly",
+  pricingThen: "then",
+  pricingAfterFirstMonth: "after the first month",
+  pricingFirstMonthNote: "First month for new customers",
+  pricingSaveNote: "Save",
+  pricingChoose: "Choose",
+  pricingStartFree: "Start free",
+  pricingMostPopular: "Most popular",
+
+  closingTitle: "Widen a take now",
+  closingLine: "Drop a vocal above and hear it doubled in seconds — nothing leaves your browser.",
+  closingAction: "Widen a vocal now",
+
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -38,7 +120,7 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "100 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }

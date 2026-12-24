@@ -1,45 +1,220 @@
-@import "tailwindcss";
-@import "./frame-theme.css";
+/* The site's own tokens and look, layered on app/frame.css (the kit's lines,
+// spacing, type scale and control sizes, read-only). One palette, one type
+// treatment, one radius; every page and the chrome read from here.
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
-@theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-alt: var(--surface-alt);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
-  --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
-  --color-bad-line: var(--bad-line);
+:root {
+  --background: #0e1a1b;
+  --surface: #ffffff;
+  --surface-alt: #f1f4f2;
+  --text: #12211f;
+  --text-on-dark: #f2f5f4;
+  --accent: #f2a03d;
+  --accent-ink: #1a1206;
+  --secondary: #17302e;
+  --line: #2a4441;
+  --radius: 14px;
+  --radius-control: 9px;
+  --font-heading: "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
 
-  --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+html {
+  background: var(--background);
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: inherit;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--secondary);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--text);
+}
+
+/* The header and footer sit on the page ground with the brand's own rule;
+   links are spaced, not stretched. */
+.ss-header {
+  background: var(--background);
+  color: var(--text-on-dark);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.ss-header a,
+.ss-header summary {
+  color: var(--text-on-dark);
+}
+
+.ss-header a:hover,
+.ss-header summary:hover {
+  color: var(--accent);
+}
+
+.ss-brand-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ss-footer {
+  background: var(--secondary);
+  color: var(--text-on-dark);
+  border-top: 1px solid var(--line);
+}
+
+.ss-footer a {
+  color: var(--text-on-dark);
+}
+
+.ss-footer a:hover {
+  color: var(--accent);
+}
+
+/* The tool: one bounded frame on the page ground, the result inside it. */
+.ss-tool {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+}
+
+.ss-drop {
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-alt);
+  min-height: 12rem;
+}
+
+.ss-drop[data-over] {
+  border-color: var(--accent);
+  background: #fdf3e6;
+}
+
+.ss-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  min-height: 48px;
+}
+
+.ss-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: #e08f2b;
+  border-color: #e08f2b;
+  color: var(--accent-ink);
+}
+
+.ss-primary:active:not(:disabled):not([aria-disabled="true"]) {
+  background: #c97c1f;
+  border-color: #c97c1f;
+}
+
+.ss-primary:disabled,
+.ss-primary[aria-disabled="true"] {
+  background: #e7d3b4;
+  border-color: #d9c4a3;
+  color: #6a5533;
+}
+
+.ss-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  min-height: 44px;
+}
+
+.ss-secondary:hover {
+  background: var(--surface-alt);
+  border-color: var(--secondary);
+}
+
+.ss-field-label {
+  font-weight: 600;
+}
+
+.ss-field input,
+.ss-field select,
+.ss-field textarea {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  min-height: 44px;
+}
+
+.ss-field input:focus-visible,
+.ss-field select:focus-visible,
+.ss-field textarea:focus-visible,
+.ss-primary:focus-visible,
+.ss-secondary:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Sections: one seam, told apart by a tone step, no divider rules. */
+.ss-band {
+  background: var(--surface-alt);
+}
+
+.ss-plan {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.ss-plan[data-featured] {
+  border-color: var(--accent);
+  border-width: 2px;
+}
+
+.ss-faq-item {
+  border-top: 1px solid var(--line);
+}
+
+.ss-faq-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.ss-closing {
+  background: var(--secondary);
+  color: var(--text-on-dark);
+}
+
+.ss-closing a {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

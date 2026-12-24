@@ -86,6 +86,11 @@
       "id": "your-rights",
       "title": "Your rights and how to use them",
       "body": "You can ask for a copy of the information held about you, ask for corrections, or ask for your account and its email address to be deleted. Send any of those requests through the message form on the [contact page](/contact/), name the account involved, and say what you want done. Requests are handled by the site's owner in the order they arrive. Clearing this site's cookies in your browser withdraws anything it set; the site sets no non-essential cookies, so nothing needs consenting to in the first place."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

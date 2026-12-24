@@ -7,42 +7,7 @@
 // the offline measurement scripts decode a WAV, an MP3 or an OGG here), so it
 // must not import anything that only exists in a browser.
 
-export const DOUBLER_PRESETS = {
-  soft: { width: 15, gain: -18 },
-  natural: { width: 45, gain: -14 },
-  hard: { width: 70, gain: -12 },
-  wide: { width: 100, gain: -15 },
-} as const;
-
-export type DoublerPreset = keyof typeof DOUBLER_PRESETS;
-export const DOUBLER_PRESET_IDS = Object.keys(DOUBLER_PRESETS) as DoublerPreset[];
-
-export type DoublerFormat = "wav" | "mp3" | "ogg" | "flac";
-export const DOUBLER_FORMATS: DoublerFormat[] = ["wav", "mp3", "ogg", "flac"];
-
-export const DOUBLER_EXTENSIONS: Record<DoublerFormat, string> = {
-  wav: "wav",
-  mp3: "mp3",
-  ogg: "ogg",
-  flac: "flac",
-};
-
-export const DOUBLER_MIME: Record<DoublerFormat, string> = {
-  wav: "audio/wav",
-  mp3: "audio/mpeg",
-  ogg: "audio/ogg",
-  flac: "audio/flac",
-};
-
-export type DoublerSettings = Record<string, string | number | boolean>;
-
-export type DoublerJob = {
-  width: number; // 0..100
-  delayMs: number; // 5..35
-  gainDb: number; // -24..-6
-  format: DoublerFormat;
-  preset: DoublerPreset | null;
-};
+export type DecodedAudio = { sampleRate: number; channels: Float32Array[]; frames: number };
 
 export type DoublerSample = {
   sampleRate: number;
@@ -57,90 +22,76 @@ export type DoublerSample = {
   format: DoublerFormat;
 };
 
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, value));
-
-/** The delay the doubling uses: 8 ms at the soft end, 28 ms at the wide end. */
-export function delayForWidth(width: number): number {
-  return Math.round(8 + (width / 100) * 20);
-}
-
-/** The width a preset carries into the slider (the presets are stored as width+gain). */
-export function readSettings(settings: DoublerSettings | undefined): DoublerJob {
-  const s = settings ?? {};
-  const presetRaw = typeof s.preset === "string" ? s.preset : "";
-  const preset = (DOUBLER_PRESET_IDS as string[]).includes(presetRaw)
-    ? (presetRaw as DoublerPreset)
-    : null;
-  const presetWidth = preset ? DOUBLER_PRESETS[preset].width : 45;
-  const width = clamp(
-    typeof s.width === "number" && Number.isFinite(s.width) ? s.width : presetWidth,
-    0,
-    100
-  );
-  const presetGain = preset ? DOUBLER_PRESETS[preset].gain : -14;
-  const gainDb = clamp(
-    typeof s.gainDb === "number" && Number.isFinite(s.gainDb) ? s.gainDb : presetGain,
-    -24,
-    -6
-  );
-  const formatRaw = typeof s.format === "string" ? s.format : "";
-  const format = (DOUBLER_FORMATS as string[]).includes(formatRaw)
-    ? (formatRaw as DoublerFormat)
-    : "wav";
-  const delayRaw = typeof s.delayMs === "number" ? s.delayMs : NaN;
-  const delayMs = clamp(
-    Number.isFinite(delayRaw) ? delayRaw : delayForWidth(width),
-    5,
-    35
-  );
-  return { width, delayMs, gainDb, format, preset };
-}
-
-/** The file name the download gets: the input's name with the new extension. */
-export function outputName(inputName: string, format: DoublerFormat): string {
-  const base = (inputName || "vocal-doubler").replace(/\.[a-z0-9]{1,5}$/i, "");
-  const safe = base.replace(/[\\/:*?"<>|]+/g, "-").slice(0, 80) || "vocal-doubler";
-  return `${safe}-doubled.${DOUBLER_EXTENSIONS[format]}`;
-}
-
-// ---------------------------------------------------------------------------
-// Decoding
-// ---------------------------------------------------------------------------
-
-type DecodedAudio = {
-  sampleRate: number;
-  channels: Float32Array[];
-  frames: number;
-};
-
-function decodeWith(node: { decodeAudioData(a: ArrayBuffer): Promise<AudioBuffer> }, buffer: ArrayBuffer) {
-  // decodeAudioData detaches the buffer it is given; copy it so a second
-  // attempt (or a re-encode) still has the bytes.
-  return node.decodeAudioData(buffer.slice(0));
-}
-
-function tryDecodeAll(bytes: Uint8Array, mime: string): Promise<AudioBuffer | null> {
-  if (typeof OfflineAudioContext === "undefined" || typeof AudioBuffer === "undefined") {
-    return Promise.resolve(null);
-  }
-  const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-  const attempts: Promise<AudioBuffer | null>[] = [decodeWith(new OfflineAudioContext(1, 1, 8000), buffer)];
-  if (typeof AudioContext !== "undefined") {
-    attempts.push(decodeWith(new AudioContext(), buffer));
-  }
-  return Promise.race(
-    attempts.map((p) => p.catch(() => null as AudioBuffer | null))
-  ).then((result) => result ?? Promise.all(attempts).then((all) => all.find(Boolean) ?? null));
-}
-
-// ---- MP3 frame reader (used when the browser cannot decode the file)
+export type DoublerSettings = { preset?: DoublerPreset; width?: number; format?: DoublerFormat };
+export const DOUBLER_DEFAULTS: DoublerSettings = { preset: "natural", width: 45, format: "wav" };
 
 const MPEG_BITRATES = [
-  [0, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448],
-  [0, 32, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384],
-  [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320],
+  [0, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448, 0],
+  [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0],
+  [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0],
 ] as const;
+
+function clamp(value: number, lo: number, hi: number): number {
+  return Math.min(hi, Math.max(lo, value));
+}
+
+export function outputName(source: string, format: DoublerFormat): string {
+  const base = source.replace(/\.[^./\\]+$/, "").replace(/[^\w\-. ]+/g, "_").trim() || "vocal";
+  return `${base}-doubled.${format}`;
+}
+
+function readSettings(settings: DoublerSettings | undefined): {
+  width: number;
+  gainDb: number;
+  delayMs: number;
+  format: DoublerFormat;
+} {
+  const presetId: DoublerPreset =
+    settings?.preset && settings.preset in DOUBLER_PRESETS ? settings.preset : "natural";
+  const preset = DOUBLER_PRESETS[presetId];
+  const width = clamp(Math.round(settings?.width ?? preset.width), 0, 100);
+  const format: DoublerFormat =
+    settings?.format && DOUBLER_FORMATS.includes(settings.format) ? settings.format : "wav";
+  // A doubling delay of 15-25 ms keeps the two copies as one voice; short
+  // presets lean on it, wide presets lean on the spread instead.
+  const delayMs = clamp(18 + (width - 45) * 0.1, 8, 30);
+  return { width, gainDb: preset.gain, delayMs, format };
+}
+
+/** The browser's own decoder, when one exists (it does not under Node). */
+async function tryDecodeAll(bytes: Uint8Array, _mime: string): Promise<AudioBuffer | null> {
+  const g = globalThis as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext };
+  const Ctor = g.AudioContext ?? g.webkitAudioContext;
+  if (typeof Ctor !== "function") return null;
+  let ctx: AudioContext | null = null;
+  try {
+    ctx = new Ctor();
+    const copy = new ArrayBuffer(bytes.byteLength);
+    new Uint8Array(copy).set(bytes);
+    return await ctx.decodeAudioData(copy);
+  } catch {
+    return null;
+  } finally {
+    try {
+      void ctx?.close();
+    } catch {
+      /* already closed */
+    }
+  }
+}
+
+export const DOUBLER_PRESETS = {
+  soft: { width: 15, gain: -18 },
+  natural: { width: 45, gain: -14 },
+  hard: { width: 70, gain: -12 },
+  wide: { width: 100, gain: -15 },
+} as const;
+
+export type DoublerPreset = keyof typeof DOUBLER_PRESETS;
+export const DOUBLER_PRESET_IDS = Object.keys(DOUBLER_PRESETS) as DoublerPreset[];
+
+export type DoublerFormat = "wav" | "mp3";
+export const DOUBLER_FORMATS = ["wav", "mp3"] as const;
 const MPEG_SAMPLING = [
   [44100, 48000, 32000],
   [22050, 24000, 16000],
@@ -354,7 +305,7 @@ function toAudioBufferish(audio: DecodedAudio): AudioBuffer {
           })
         : (null as unknown as AudioBuffer);
       if (buffer) {
-        for (let c = 0; c < audio.channels.length; c += 1) buffer.copyToChannel(audio.channels[c], c);
+        for (let c = 0; c < audio.channels.length; c += 1) buffer.copyToChannel(audio.channels[c] as Float32Array<ArrayBuffer>, c);
         return buffer;
       }
     } catch {
@@ -367,7 +318,7 @@ function toAudioBufferish(audio: DecodedAudio): AudioBuffer {
     sampleRate: audio.sampleRate,
   });
   const buffer = ctx.createBuffer(audio.channels.length, Math.max(1, audio.frames), audio.sampleRate);
-  for (let c = 0; c < audio.channels.length; c += 1) buffer.copyToChannel(audio.channels[c], c);
+  for (let c = 0; c < audio.channels.length; c += 1) buffer.copyToChannel(audio.channels[c] as Float32Array<ArrayBuffer>, c);
   return buffer;
 }
 
@@ -553,14 +504,17 @@ export function encodeWav(audio: DecodedAudio): Uint8Array {
 
 export type EncoderRegistry = Record<
   DoublerFormat,
-  ((audio: DecodedAudio, name: string) => Promise<Uint8Array>) | null
+  ((audio: DecodedAudio, name: string) => Uint8Array | null | Promise<Uint8Array | null>) | null
 >;
+
+export const DOUBLER_MIME: Record<DoublerFormat, string> = {
+  wav: "audio/wav",
+  mp3: "audio/mpeg",
+};
 
 let customEncoders: EncoderRegistry = {
   wav: null,
   mp3: null,
-  ogg: null,
-  flac: null,
 };
 
 /**
