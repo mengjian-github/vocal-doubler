@@ -7,17 +7,21 @@ type Period = "monthly" | "yearly";
 /**
  * The billing selector on /pricing/: it switches which set of plan cards is visible,
  * while both sets stay in the page's HTML (the yearly set is simply hidden).
+ * The card sets are passed as plain elements, not a render function, so the
+ * server-rendered page can hand them to this client component directly.
  */
 export function BillingToggle({
   monthlyLabel,
   yearlyLabel,
   saveNote,
-  children,
+  monthly,
+  yearly,
 }: {
   monthlyLabel: string;
   yearlyLabel: string;
   saveNote: string;
-  children: (period: Period) => React.ReactNode;
+  monthly: React.ReactNode;
+  yearly: React.ReactNode;
 }) {
   const [period, setPeriod] = useState<Period>("monthly");
   return (
@@ -41,7 +45,8 @@ export function BillingToggle({
           <span className="ss-toggle-note">{saveNote}</span>
         </button>
       </div>
-      {children(period)}
+      <div hidden={period === "yearly"}>{monthly}</div>
+      <div hidden={period === "monthly"}>{yearly}</div>
     </>
   );
 }

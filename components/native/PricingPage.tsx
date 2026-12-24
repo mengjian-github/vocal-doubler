@@ -137,23 +137,23 @@ export function PricingPage({ content, config }: NativeRouteProps) {
               monthlyLabel="Monthly billing"
               yearlyLabel="Yearly billing"
               saveNote="save 17%"
+              monthly={
+                <div className="ss-plan-row ss-plan-row--monthly">
+                  <Card card={FREE_CARD} cta="Start free" />
+                  {MONTHLY_CARDS.map((card) => (
+                    <Card key={card.id} card={card} cta={`Choose ${card.name} monthly`} />
+                  ))}
+                </div>
+              }
+              yearly={
+                <div className="ss-plan-row ss-plan-row--yearly">
+                  <Card card={FREE_CARD} cta="Start free" />
+                  {YEARLY_CARDS.map((card) => (
+                    <Card key={card.id} card={card} cta={`Choose ${card.name}`} />
+                  ))}
+                </div>
+              }
             >
-              {(period) => (
-                <>
-                  <div className="ss-plan-row ss-plan-row--monthly" hidden={period === "yearly"}>
-                    <Card card={FREE_CARD} cta="Start free" />
-                    {MONTHLY_CARDS.map((card) => (
-                      <Card key={card.id} card={card} cta={`Choose ${card.name} monthly`} />
-                    ))}
-                  </div>
-                  <div className="ss-plan-row ss-plan-row--yearly" hidden={period === "monthly"}>
-                    <Card card={FREE_CARD} cta="Start free" />
-                    {YEARLY_CARDS.map((card) => (
-                      <Card key={card.id} card={card} cta={`Choose ${card.name}`} />
-                    ))}
-                  </div>
-                </>
-              )}
             </BillingToggle>
             <p className="ss-plan-fine">Prices are shown in US dollars.</p>
           </section>
