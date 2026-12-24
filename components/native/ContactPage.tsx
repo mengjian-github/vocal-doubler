@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container, Section, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { CopySections, CopyFaq } from "./CopySections";
 import ContactForm from "./ContactForm";
@@ -11,7 +12,7 @@ export function ContactPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
   return (
     <>
-      <SiteHeader current="/contact/" />
+      <SiteHeader config={siteConfig} currentPath="/contact/" />
       <main id="main">
         <Container>
           <h1>{content.h1}</h1>

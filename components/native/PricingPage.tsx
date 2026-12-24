@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { CopySections, CopyFaq, type CopySection } from "./CopySections";
 import { BillingToggle } from "./BillingToggle";
@@ -122,7 +123,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
   );
   return (
     <>
-      <SiteHeader current="/pricing/" />
+      <SiteHeader config={siteConfig} currentPath="/pricing/" />
       <main id="main">
         <Container className="ss-doc">
           <h1>{content.h1}</h1>

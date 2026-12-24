@@ -1,8 +1,9 @@
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { SiteEvents } from "@/components/SiteEvents";
 import { AccountArea } from "@/components/AccountArea";
 import { Brand, Header, Footer, type HeaderGroup } from "@/components/Layout";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, type SiteConfig } from "@/lib/site-config";
 
 type CurrentPath = { "/": string; "/contact/": string; "/privacy/": string; "/terms/": string; "/pricing/": string; "/cookies/": string; "/refund/": string };
 
@@ -24,15 +25,17 @@ function isCurrent(href: string, current: string): boolean {
  * contract lives here: config.nav with aria-current, config.brandLogo, config.footerGroups,
  * named links and buttons.
  */
-export function SiteHeader({ current }: { current: string }) {
-  const links = siteConfig.nav.map((item) => (
+export function SiteHeader({ config = siteConfig, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname() ?? "/";
+  const current = currentPath ?? currentPathOf(pathname);
+  const links = config.nav.map((item) => (
     <Link key={item.href} href={item.href} aria-current={isCurrent(item.href, current) ? "page" : undefined}>
       {item.label}
     </Link>
   ));
   // The rest of the site's pages sit in one menu beside the row's four links.
   const menu = [
-    ...(siteConfig.footerGroups ?? []).flatMap((group) => group.links.filter((link) => !siteConfig.nav.some((item) => item.href === link.href))),
+    ...((config.footerGroups ?? siteConfig.footerGroups) ?? []).flatMap((group) => group.links.filter((link) => !(config.nav ?? siteConfig.nav).some((item) => item.href === link.href))),
   ].map((link) => (
     <Link key={link.href} href={link.href} aria-current={isCurrent(link.href, current) ? "page" : undefined}>
       {link.label}
@@ -60,7 +63,7 @@ export function SiteHeader({ current }: { current: string }) {
   return (
     <header className="ss-header">
       <div className="ss-container ss-header-row">
-        <Brand name={siteConfig.brandName} logo={siteConfig.brandLogo} />
+        <Brand name={config.brandName} logo={config.brandLogo} />
         <Header
           brand={brandText}
           links={links}

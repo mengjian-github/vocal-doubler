@@ -1,5 +1,6 @@
 import { HeroTool, Closing, Container, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { CopySections, CopyFaq } from "./CopySections";
 import DoublerControls from "./DoublerControls";
@@ -11,7 +12,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
   return (
     <>
-      <SiteHeader current="/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool id="tool" title={content.h1} intro={content.heroText}>
           <DoublerControls t={t} id="tool" />
