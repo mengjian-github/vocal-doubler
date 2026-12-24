@@ -1,0 +1,98 @@
+{
+  "title": "Privacy Policy - Vocal Doubler",
+  "description": "What Vocal Doubler keeps and what it never sees: your audio stays in your browser, while sign-in email and checkout records are kept by the providers that handle them. Your rights and how to use them.",
+  "h1": "Privacy Policy - Vocal Doubler",
+  "heroText": "Vocal Doubler is built so that the audio you give the tool never reaches the site at all: your file is read and processed in your own browser, on your own device. This policy states the three categories of information that do exist, who holds each one, how long it lasts, and how to exercise your rights over it.",
+  "ctas": [
+    {
+      "label": "Contact Vocal Doubler",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Back to Vocal Doubler",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "data-we-collect",
+      "title": "What this site collects",
+      "body": "Three categories of information exist on this site, and each one is kept for a single stated purpose. Nothing else is collected: there are no advertising cookies, no tracking pixels and no analytics profile built from your visits.",
+      "items": [
+        {
+          "title": "What you give the tool",
+          "body": "Files, text and settings you enter are read and processed only to do the job you asked for, and they are not kept after the request unless you save them yourself."
+        },
+        {
+          "title": "Account email",
+          "body": "If you sign in, your email address is used for sign-in, purchases, and the receipts and notices that go with them. It is kept while the account is open and deleted once you ask for it."
+        },
+        {
+          "title": "Payment details",
+          "body": "Payment information is entered at checkout and held by the hosted payment provider; this site never sees or stores your card details."
+        }
+      ],
+      "table": {
+        "caption": "Categories of information, their purpose and who holds them",
+        "columns": [
+          "Category",
+          "Purpose",
+          "Held by",
+          "Retention"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What you give the tool",
+              "To do the job you asked for",
+              "Your own browser",
+              "Only for the request; not kept after it unless you save it"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Account email",
+              "Sign-in, purchases and their receipts and notices",
+              "The site's sign-in provider",
+              "While the account is open, then deleted on request"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Payment details",
+              "To take payment",
+              "The hosted payment provider",
+              "Held by that provider, never by this site"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "processors-and-retention",
+      "title": "Who processes it and for how long",
+      "body": "Processing is split three ways, and each holder keeps its data for its own stated period. Your browser does the audio work and keeps nothing; the sign-in provider holds your account email while the account is open; the hosted payment provider holds payment details under its own terms. This site stores no copy of your recording and holds no card data at any point."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and how to use them",
+      "body": "You can ask for a copy of the information held about you, ask for corrections, or ask for your account and its email address to be deleted. Send any of those requests through the message form on the [contact page](/contact/), name the account involved, and say what you want done. Requests are handled by the site's owner in the order they arrive. Clearing this site's cookies in your browser withdraws anything it set; the site sets no non-essential cookies, so nothing needs consenting to in the first place."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy - Vocal Doubler",
+    "url": "https://vocaldoubler.com/privacy/",
+    "description": "What Vocal Doubler keeps and what it never sees: your audio stays in your browser, while sign-in email and checkout records are kept by the providers that handle them."
+  }
+}

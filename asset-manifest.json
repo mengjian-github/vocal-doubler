@@ -1,0 +1,26 @@
+{
+  "available": [
+    "/images/entities/delay.svg",
+    "/images/entities/detune-cents.svg",
+    "/images/entities/stereo-width.svg",
+    "/images/entities/mix.svg",
+    "/images/entities/presets.svg",
+    "/images/entities/free.svg",
+    "/images/entities/pro.svg",
+    "/images/entities/pro-yearly.svg",
+    "/images/entities/studio.svg",
+    "/images/entities/studio-yearly.svg",
+    "/images/entities/a-result-that-looks-wrong.svg",
+    "/images/entities/a-missing-feature.svg",
+    "/images/entities/a-paid-plan-or-billing-question.svg",
+    "/images/entities/a-privacy-or-deletion-request.svg",
+    "/images/entities/what-you-give-the-tool.svg",
+    "/images/entities/account-email.svg",
+    "/images/entities/payment-details.svg",
+    "/images/entities/files-processed-per-month.svg",
+    "/images/entities/maximum-length-of-one-source-file.svg",
+    "/images/entities/maximum-files-in-one-batch.svg",
+    "/images/entities/saved-preset-slots.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,66 @@
+{
+  "title": "Vocal Doubler Refund Policy - Cancellation and Requests",
+  "description": "Learn how Vocal Doubler handles subscription cancellation, renewal charges and refund requests, including what details to include in your message.",
+  "h1": "Refund Policy",
+  "heroText": "Vocal Doubler subscriptions can be cancelled before renewal, and cancellation stops future automatic charges. Refunds for a charge already made are reviewed rather than issued automatically.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancellation-and-access",
+      "title": "Cancellation and paid access",
+      "body": "Cancelling a monthly or yearly plan stops the next scheduled renewal. Your paid features remain available for the rest of the period you have already paid for.",
+      "items": [
+        {
+          "title": "Before the renewal date",
+          "body": "Use the billing management option linked to your purchase before the renewal date so the payment provider does not create the next charge. Keep the confirmation notice for your records."
+        },
+        {
+          "title": "Introductory first month",
+          "body": "The new-customer introductory price applies to the first monthly period only. Cancelling after that charge stops the standard monthly renewal rather than reversing the introductory payment."
+        }
+      ]
+    },
+    {
+      "id": "when-to-request-a-refund",
+      "title": "When to request a refund",
+      "body": "Contact us promptly if you were charged more than the plan price shown at checkout, were billed again after cancelling in time, or could not use a paid feature because of a fault on our side.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "Use the message form on our [contact page](/contact/) with the email address used at checkout, the charge date, the plan name and a short description of the problem. Do not send full card numbers."
+        },
+        {
+          "title": "How requests are decided",
+          "body": "The owner reviews the billing record and the circumstances you describe. If a refund is approved, it is returned to the original payment method, and the time for it to appear depends on the issuing bank or card provider."
+        }
+      ]
+    },
+    {
+      "id": "scope-and-related-terms",
+      "title": "Scope of this policy",
+      "body": "A change of creative preference, such as preferring a smaller stereo width or a different dry wet mix, does not itself make a processed result defective. For the full contract terms, read the [Terms of Use](/terms/) or return to [Vocal Doubler pricing](/pricing/).",
+      "items": [
+        {
+          "title": "Home recording backups",
+          "body": "Save your downloaded stereo wav export and original take before testing another browser or device. Home recording sessions often mix local browser audio with other software, so keep your project backups independent of your subscription."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund Policy",
+    "name": "Refund Policy — Vocal Doubler",
+    "url": "https://vocaldoubler.com/refund/",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "Vocal Doubler"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Doubler"
+    }
+  }
+}

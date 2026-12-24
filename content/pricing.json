@@ -1,0 +1,188 @@
+{
+  "title": "Vocal Doubler Pricing - Monthly and Yearly Plans",
+  "description": "Compare Vocal Doubler Pro and Studio plans, including the new-customer monthly offer, file limits, saved presets and billing options.",
+  "h1": "Vocal Doubler pricing",
+  "heroText": "For singers and producers who process longer takes or larger batches, a paid Vocal Doubler plan raises monthly capacity and file-size limits. Choose the billing period that fits how often you record, and manage renewal without losing the period you have already paid for.",
+  "ctas": [
+    {
+      "label": "Choose Pro monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro_yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Studio monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio_yearly",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Prices are shown in US dollars. The billing selector switches between monthly and yearly views, and each card shows what you pay today.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Process one vocal file up to 3 minutes with all three presets, editable doubling settings, mono compatibility preview and stereo WAV export. No account required for the core tool."
+        },
+        {
+          "title": "Pro",
+          "body": "$5 first month · ~~$12/mo~~ · then $12/mo (new customers only). 500 files per month, up to 900 seconds each, batches of 5 and 20 saved presets. For solo singers and home recording projects."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$10/mo · billed $120 yearly · save 17%. 500 files per month, up to 900 seconds each, batches of 5 and 20 saved presets. Recommended for steady monthly use."
+        },
+        {
+          "title": "Studio",
+          "body": "$24/mo. 3000 files per month, up to 3600 seconds each, batches of 25 and 200 saved presets. For producers handling many takes, long sessions or frequent recording batches."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "$20/mo · billed $240 yearly · save 17%. 3000 files per month, up to 3600 seconds each, batches of 25 and 200 saved presets. Yearly Studio billing for regular studio workloads."
+        }
+      ]
+    },
+    {
+      "id": "compare-plans",
+      "title": "Compare the tiers",
+      "body": "Start free on a short take, choose Pro for regular vocal sessions, or choose Studio when longer files and larger batches change what you can finish in one sitting.",
+      "table": {
+        "caption": "Plan differences",
+        "columns": [
+          "Feature",
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Files processed per month",
+              "One file at a time on the free tool",
+              "500 files each billing month",
+              "3000 files each billing month"
+            ]
+          },
+          {
+            "cells": [
+              "Maximum length of one source file",
+              "3 minutes (180 seconds) per file",
+              "900 seconds (15 minutes) per file",
+              "3600 seconds (60 minutes) per file"
+            ]
+          },
+          {
+            "cells": [
+              "Maximum files in one batch",
+              "1 file per run on the free tool",
+              "5 files per batch",
+              "25 files per batch"
+            ]
+          },
+          {
+            "cells": [
+              "Saved preset slots",
+              "Built-in presets on the free tool",
+              "20 saved presets",
+              "200 saved presets"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "checkout-trust",
+      "title": "Secure checkout",
+      "body": "Payments are handled through Stripe checkout. Cancel renewal at any time; the refund rules below apply to completed charges.",
+      "items": [
+        {
+          "title": "What paid plans do not change",
+          "body": "Your doubling result still comes from your own vocal take, with stereo width, detune, mix and mono compatibility decisions made for your arrangement rather than an invented backing performance."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the Pro first-month offer work?",
+      "answer": "New customers pay $5 for the first monthly period of Pro. At renewal, the plan continues at $12/mo unless cancelled before the renewal date. The introductory offer is for new customers only."
+    },
+    {
+      "question": "How do yearly plans charge and renew?",
+      "answer": "A yearly plan charges one upfront annual amount at purchase and renews after twelve months at the then-current yearly price unless cancelled. Your account keeps the selected plan's allowance until the paid period ends."
+    },
+    {
+      "question": "Can I cancel a subscription without calling support?",
+      "answer": "Yes. Cancel through the subscription or billing management option associated with your purchase before the next renewal date. Cancellation stops future automatic charges, and your paid access continues through the end of the current billing period."
+    },
+    {
+      "question": "Are payments refundable after a renewal or monthly charge?",
+      "answer": "Refunds are not issued automatically for a completed billing period. If a charge looks wrong or a technical problem kept you from using your plan, send the [refund request details](/refund/) through [our contact form](/contact/) so the owner can review it. See the [refund policy](/refund/) and [Terms of Use](/terms/) for how requests and cancellation work."
+    },
+    {
+      "question": "Do paid plans upload my recordings to train models?",
+      "answer": "No recording is used to train models. Vocal Doubler works with your own audio for the doubling result and stereo export; paid allowances concern usage capacity and batch or preset limits, not a library of external vocal samples."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Vocal Doubler",
+    "applicationCategory": "AudioApplication",
+    "operatingSystem": "Web browser",
+    "url": "https://vocaldoubler.com/pricing/",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Pro monthly",
+        "price": "12.00",
+        "priceCurrency": "USD",
+        "url": "https://vocaldoubler.com/pricing/"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro yearly",
+        "price": "120.00",
+        "priceCurrency": "USD",
+        "url": "https://vocaldoubler.com/pricing/"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio monthly",
+        "price": "24.00",
+        "priceCurrency": "USD",
+        "url": "https://vocaldoubler.com/pricing/"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio yearly",
+        "price": "240.00",
+        "priceCurrency": "USD",
+        "url": "https://vocaldoubler.com/pricing/"
+      }
+    ]
+  }
+}

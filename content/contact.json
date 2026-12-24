@@ -1,0 +1,97 @@
+{
+  "title": "Contact Vocal Doubler - Questions About the Tool",
+  "description": "Reach Vocal Doubler: send a note about a result that looks wrong, a feature you want, a paid plan or a privacy request through the message form on this page.",
+  "h1": "Contact Vocal Doubler",
+  "heroText": "Vocal Doubler is run by its owner, and this page is how you reach them. Write through the message form on this page with enough detail to act on: which file, which setting, what you heard and what you expected. Messages are read by the owner in the order they arrive. There is no phone line or public inbox for this address; the form is the way in.",
+  "ctas": [
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What visitors write about",
+      "body": "Four subjects come up most, and each one is easier to answer when you say which it is up front. Pick the closest match and put the details in the message, so the first reply can solve it instead of asking for them again.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "For a doubled file that sounds off, include the input you used, the preset and settings you had, and the result you expected to hear instead."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the job you were trying to finish and where the tool stopped short of it, with an example of what you wanted to happen."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Name the plan, what you were charged and when, so the payment record can be matched to your message."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what should be removed and which account it belongs to; requests are handled under the [privacy policy](/privacy/)."
+        }
+      ],
+      "table": {
+        "caption": "What to include so your message can be acted on",
+        "columns": [
+          "Subject",
+          "What to include",
+          "Who handles it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A result that looks wrong",
+              "The input and the settings you used, plus the result you expected",
+              "The site's owner"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "A missing feature",
+              "The job you were doing and where the tool fell short",
+              "The site's owner"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "A paid plan or billing question",
+              "The plan, the charge and its date",
+              "The site's owner"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "A privacy or deletion request",
+              "What to delete and the account it belongs to",
+              "The site's owner"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this page cannot help with",
+      "body": "Vocal Doubler runs one job: widening a single vocal take in your browser. It does not mix full songs, separate stems, generate harmonies, or restore damaged recordings, and support cannot do any of those for you. It also cannot answer questions about another product's plugin, licence or refund, and it is not affiliated with the brands named on this site: Waves, Sonnox, Soundtoys and iZotope are their own products. If your message is about one of them, contact its maker instead. What the tool runs, which file lengths it accepts and which limits follow from it are set out on the home page, which links to the plans there."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Vocal Doubler",
+    "url": "https://vocaldoubler.com/contact/",
+    "description": "Reach the owner of Vocal Doubler: send a note about a result that looks wrong, a feature you want, a paid plan or a privacy request through the message form on this page."
+  }
+}
