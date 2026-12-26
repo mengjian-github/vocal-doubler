@@ -387,10 +387,19 @@ async function handleReturn(request, env) {
 }
 
 async function handleWebhook(request, env) {
-  const secret = env.PAYMENT_WEBHOOK_SECRET || env.PAYMENT_TEST_WEBHOOK_SECRET || "";
-  if (!secret) return json({ error: "webhook_not_configured" }, 503);
   const bodyText = await request.text();
-  if (!(await verifyStripeSignature(request, bodyText, secret))) return json({ error: "invalid_signature" }, 400);
+  const candidates = (env.SHIPSITE_ENVIRONMENT === "production"
+    ? [env.PAYMENT_WEBHOOK_SECRET, env.PAYMENT_TEST_WEBHOOK_SECRET]
+    : [env.PAYMENT_TEST_WEBHOOK_SECRET, env.PAYMENT_WEBHOOK_SECRET]
+  ).filter((secret) => typeof secret === "string" && secret.length > 0);
+  let verified = false;
+  for (const secret of candidates) {
+    if (await verifyStripeSignature(request, bodyText, secret)) {
+      verified = true;
+      break;
+    }
+  }
+  if (!verified) return json({ error: "invalid_signature" }, 400);
   let event;
   try { event = JSON.parse(bodyText); } catch { return json({ error: "invalid_body" }, 400); }
   try {
