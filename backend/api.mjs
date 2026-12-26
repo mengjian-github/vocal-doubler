@@ -88,14 +88,21 @@ function nextResetIso() {
 }
 
 // The Worker picks its keys by the environment it runs in, never by which keys it finds.
+// Non-production (preview) environments are test-only: they use PAYMENT_TEST_SECRET_KEY
+// and never fall back to the live PAYMENT_SECRET_KEY, so a preview deployment can never
+// select a live key even if production vars leak into it.
 function stripeKey(env) {
-  if (env.SHIPSITE_ENVIRONMENT === "production") return env.PAYMENT_SECRET_KEY || "";
-  return env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY || "";
+  if (env.SHIPSITE_ENVIRONMENT !== "production") {
+    return env.PAYMENT_TEST_SECRET_KEY || "";
+  }
+  return env.PAYMENT_SECRET_KEY || "";
 }
 
 function keysBound(env) { return Boolean(stripeKey(env)); }
 
 function chargeMode(env) {
+  // Preview can never charge live: only a production environment holding a live key reports "live".
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return "test";
   return /^sk_live_|^rk_live_/.test(stripeKey(env)) ? "live" : "test";
 }
 
