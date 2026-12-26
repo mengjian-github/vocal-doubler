@@ -200,11 +200,17 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
   const percent = Math.round(fraction * 100);
 
   return (
-    <div className="vd-tool" id={id} data-capability="vocal-doubler-widen">
+    <div
+      className="vd-tool"
+      id={id}
+      data-capability="vocal-doubler-widen"
+      data-operation="tool-spec"
+      data-state={stage ? "working" : error ? "error" : result ? "success" : "idle"}
+    >
       <form
         className="vd-tool__controls"
         data-tool-controls="vocal-doubler-widen"
-        data-state={stage ? "working" : result ? "done" : file ? "ready" : "empty"}
+        data-state={stage ? "working" : error ? "error" : result ? "done" : file ? "ready" : "empty"}
         onSubmit={(event) => {
           event.preventDefault();
           void start();
