@@ -226,6 +226,205 @@ a:focus-visible {
   color: #12211f;
 }
 
+/* The tool is one bounded work area: a single bordered card on a light surface
+   with dark ink, so every control reads as part of the same panel on mobile and desktop. */
+.vd-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  background: #ffffff;
+  color: #12211f;
+  border: 1px solid #c6d3cf;
+  border-radius: var(--radius-control, 9px);
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  box-sizing: border-box;
+  text-align: left;
+}
+.vd-tool__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
+}
+.vd-drop-wrap {
+  margin: 0;
+}
+.vd-drop-wrap .ss-drop {
+  min-block-size: 8rem;
+}
+.vd-dropzone__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #17302e;
+}
+.vd-dropzone__meta {
+  color: #3b524e;
+  font-size: 0.875rem;
+}
+.vd-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: end;
+}
+.vd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 0.4rem;
+}
+/* Preset and format chips are secondary choice controls: outline when off,
+   deep teal with an amber ring when on — never filled primary buttons. */
+.vd-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-block-size: 2.5rem;
+  padding: 0.45rem 1rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  color: #12211f;
+  background-color: #f1f4f2;
+  border: 1.5px solid #8aa39e;
+  border-radius: 999px;
+  box-shadow: none;
+  transition: none;
+}
+.vd-chip:hover {
+  background-color: #e3ece8;
+  border-color: #17302e;
+}
+.vd-chip.is-on,
+.vd-chip[aria-checked="true"] {
+  color: #f2f5f4;
+  background-color: #17302e;
+  border-color: #f2a03d;
+  box-shadow: 0 0 0 2px #f2a03d;
+}
+.vd-chip.is-on:hover,
+.vd-chip[aria-checked="true"]:hover {
+  color: #ffffff;
+  background-color: #0e2220;
+  border-color: #f2a03d;
+}
+.vd-chip:focus-visible {
+  outline: 3px solid #1d6f63;
+  outline-offset: 2px;
+}
+.vd-range {
+  width: 100%;
+  accent-color: #17302e;
+  cursor: pointer;
+}
+.vd-more {
+  border-block-start: 1px solid #dbe4e1;
+  padding-block-start: 0.6rem;
+}
+.vd-more > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #17302e;
+  padding-block: 0.25rem;
+}
+.vd-more__body {
+  padding-block-start: 0.6rem;
+}
+.vd-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: #f1f4f2;
+  border-radius: var(--radius-control, 9px);
+}
+.vd-progress__bar {
+  display: block;
+  block-size: 0.4rem;
+  min-inline-size: 1rem;
+  background: #17302e;
+  border-radius: 999px;
+}
+.vd-progress__text {
+  font-size: 0.875rem;
+  color: #17302e;
+}
+.vd-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  background: #f1f4f2;
+  color: #12211f;
+  border: 1px solid #b7c7c3;
+  border-radius: var(--radius-control, 9px);
+}
+.vd-result__title {
+  font-size: 1.15rem;
+  color: #12211f;
+}
+.vd-result__meta {
+  color: #2c423e;
+  font-size: 0.925rem;
+  margin: 0.2rem 0 0;
+}
+.vd-result__audio {
+  display: none;
+}
+.vd-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.vd-player__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 1px solid #17302e;
+  background: #17302e;
+  color: #ffffff;
+  cursor: pointer;
+}
+.vd-player__seek {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+  accent-color: #17302e;
+  cursor: pointer;
+}
+.vd-field__error {
+  color: #a1261d;
+  font-weight: 600;
+}
+.vd-link {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #17302e;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .vd-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* A light section band (surface-alt) needs dark ink: the on-dark near-white inherited
    from the dark page ground measured 1.00:1 there and was invisible to a reader.
    (--text is near-white in the injected recipe layer, so use the on-light ink.) */

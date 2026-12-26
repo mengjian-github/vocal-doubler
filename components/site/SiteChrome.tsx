@@ -63,19 +63,16 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config: SiteC
     </>
   );
   return (
-    <header className="ss-header">
-      <div className="ss-container ss-header-row">
-        <Brand name={config.brandName} logo={config.brandLogo} />
-        <Header
-          brand={brandText}
-          links={links}
-          group={group}
-          actions={actions}
-          menuLabel="Menu"
-        />
-      </div>
+    <div className="ss-container ss-masthead">
+      <Header
+        brand={<Brand name={config.brandName} logo={config.brandLogo} />}
+        links={links}
+        group={group}
+        actions={actions}
+        menuLabel="Menu"
+      />
       <SiteEvents />
-    </header>
+    </div>
   );
 }
 

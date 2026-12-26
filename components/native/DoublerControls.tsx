@@ -202,7 +202,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
   return (
     <div
       className="vd-tool"
-      id={id}
+      id={`${id}-panel`}
       data-capability="vocal-doubler-widen"
       data-operation="tool-spec"
       data-state={stage ? "working" : error ? "error" : result ? "success" : "idle"}
@@ -240,7 +240,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
                 type="file"
                 accept="audio/*,.mp3,.wav,.m4a,.aac,.opus"
                 onChange={(event) => accept(event.target.files?.[0] ?? null)}
-                data-tool-input="vocal-doubler-widen"
+                data-tool-input="source"
               />
             }
           >
@@ -329,6 +329,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
 
         <PrimaryAction
           type="submit"
+          data-jtbd-action
           data-tool-primary="vocal-doubler-widen"
           data-demo-run
           aria-disabled={ready ? undefined : "true"}
