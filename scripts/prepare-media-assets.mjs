@@ -3,24 +3,34 @@ import { readFile, writeFile, mkdir, readdir, lstat, realpath, rename, unlink } 
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import ts from 'typescript';
 import manifest from './media-runtime/manifest.json' with { type: 'json' };
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const here = dirname(fileURLToPath(import.meta.url));
 function importsRuntime(source, path, root) {
-  const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
-  let selected = false;
+  if (!source.includes('media-transcription')) return false;
+  const target = join(root, 'lib', 'media-transcription');
   const matches = specifier => {
-    const target = specifier.startsWith('@/') ? resolve(root, specifier.slice(2)) : specifier.startsWith('.') ? resolve(dirname(path), specifier) : '';
-    return target.replace(/\.[cm]?[jt]s$/, '') === join(root, 'lib', 'media-transcription');
+    if (typeof specifier !== 'string') return false;
+    const resolved = specifier.startsWith('@/') ? resolve(root, specifier.slice(2))
+      : specifier.startsWith('.') ? resolve(dirname(path), specifier) : '';
+    return resolved.replace(/\.[cm]?[jt]s$/, '') === target;
   };
-  function visit(node) {
-    if ((ts.isImportDeclaration(node) && !node.importClause?.isTypeOnly || ts.isExportDeclaration(node) && !node.isTypeOnly) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier) && matches(node.moduleSpecifier.text)) selected = true;
-    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword && node.arguments.length === 1 && ts.isStringLiteral(node.arguments[0]) && matches(node.arguments[0].text)) selected = true;
-    ts.forEachChild(node, visit);
+  const patterns = [
+    // import statements / expressions and export declarations naming the module
+    /(?:^|[^\w$.])(import|export)[\s\S]*?from\s*['"]([^'"]+)['"]/g,
+    /(?:^|[^\w$.])import\s*\(\s*['"]([^'"]+)['"]\s*\)/g,
+    /(?:^|[^\w$.])import\s+['"]([^'"]+)['"]/g
+  ];
+  for (const pattern of patterns) {
+    for (const match of source.matchAll(pattern)) {
+      const specifier = match[2] ?? match[1];
+      const keyword = match[1];
+      if (keyword === 'export' && /export\s+type\s/.test(match[0])) continue;
+      if (matches(specifier)) return true;
+    }
   }
-  visit(tree); return selected;
+  return false;
 }
 
 async function used(directory, root) {
