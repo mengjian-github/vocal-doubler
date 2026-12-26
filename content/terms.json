@@ -1,0 +1,95 @@
+{
+  "title": "Vocal Doubler Terms of Use - Subscriptions and Fair Use",
+  "description": "Read Vocal Doubler's terms for recording rights, acceptable use, subscriptions, local audio processing and liability when using the browser tool.",
+  "h1": "Terms of Use",
+  "heroText": "These Terms of Use govern your access to Vocal Doubler at vocaldoubler.com. By using the site, you agree to use the vocal processing tool lawfully and only with audio you have the right to work with.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "using-the-tool",
+      "title": "Using the tool",
+      "body": "Vocal Doubler is an independent site run by its owner. The free browser tool and paid plans process your audio according to the limits shown on the [pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "Your recordings",
+          "body": "You retain ownership of your recordings. You are responsible for having permission to process, modify and export every voice and performance you submit to the tool."
+        },
+        {
+          "title": "Acceptable use",
+          "body": "Do not use the service for unlawful material, infringing copies, attempts to disrupt the site, or automated extraction that interferes with other visitors' access."
+        },
+        {
+          "title": "Your export",
+          "body": "Vocal Doubler's stereo wav export creates a new audio file from your input. Keep your original master recording separately before importing a mix."
+        }
+      ]
+    },
+    {
+      "id": "processing-and-availability",
+      "title": "Processing and availability",
+      "body": "The effect derives two channels from your original take, using local audio processing for the core browser experience. Settings such as stereo width, delay ms offsets and dry wet mix shape the rendered result.",
+      "items": [
+        {
+          "title": "Creative result, not a guarantee",
+          "body": "Doubling changes timing, pitch variation and channel balance. Results depend on the source performance, and a wider sound is not guaranteed to suit every arrangement or playback system."
+        },
+        {
+          "title": "Service changes",
+          "body": "We may maintain, update or limit features to keep the service reliable. Paid-plan limits and current features are stated on the pricing page when you buy."
+        }
+      ]
+    },
+    {
+      "id": "subscriptions-and-termination",
+      "title": "Paid plans and termination",
+      "body": "Paid subscriptions renew for the billing period you select until cancelled. Annual plans are billed once for the year, while monthly plans bill each month.",
+      "items": [
+        {
+          "title": "Introductory offer",
+          "body": "The new-customer first-month offer applies once to an eligible new customer and ends after the first monthly period, when the standard monthly price applies."
+        },
+        {
+          "title": "Cancellation",
+          "body": "Cancel before your renewal date to stop the next charge. Access continues through the period already paid for, subject to the refund terms stated on our refund page."
+        },
+        {
+          "title": "Suspension",
+          "body": "We may suspend access where use threatens site security, violates these terms or involves fraudulent payment activity."
+        }
+      ]
+    },
+    {
+      "id": "legal-boundaries",
+      "title": "Disclaimers and liability",
+      "body": "The service is provided as available, without a promise of uninterrupted operation or fitness for a particular commercial release. Nothing in these terms limits rights that consumer law gives you and that cannot be excluded by contract.",
+      "items": [
+        {
+          "title": "Your backup",
+          "body": "Because rendered audio is produced from your input, you are responsible for keeping a backup of source files and downloaded exports."
+        },
+        {
+          "title": "Questions and disputes",
+          "body": "Read our [privacy policy](/privacy/) for data handling and our [refund policy](/refund/) for payment remedies, or [contact Vocal Doubler](/contact/) with a question about these terms."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "name": "Terms of Use — Vocal Doubler",
+    "url": "https://vocaldoubler.com/terms/",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "Vocal Doubler",
+      "url": "https://vocaldoubler.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Doubler",
+      "url": "https://vocaldoubler.com/"
+    }
+  }
+}
