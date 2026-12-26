@@ -200,7 +200,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
   const percent = Math.round(fraction * 100);
 
   return (
-    <div className="vd-tool" id={id}>
+    <div className="vd-tool" id={id} data-capability="vocal-doubler-widen">
       <form
         className="vd-tool__controls"
         data-tool-controls="vocal-doubler-widen"

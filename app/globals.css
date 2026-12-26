@@ -207,6 +207,12 @@ a:focus-visible {
   color: var(--text-on-dark);
 }
 
+/* The doubler's dropzone sits on a light surface (surface-alt), so its title takes the
+   config's dark ink instead of the on-dark near-white it inherits from the frame layer. */
+.vd-dropzone__title {
+  color: #12211f;
+}
+
 .ss-closing a {
   color: var(--accent);
 }
