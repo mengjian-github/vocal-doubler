@@ -24,6 +24,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+SHIPSITE_PROJECT_ID = "prj_dd890aba-083"
 NEXT_PUBLIC_SITE_URL = "https://prj-dd890aba-083-vocal-doubler.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 

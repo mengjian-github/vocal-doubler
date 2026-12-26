@@ -6,1108 +6,1128 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Vocal Doubler Online - Free Stereo Doubling in Your Browser",
-    "description": "Vocal Doubler widens one vocal take into a stereo double in your browser. Free, no plugin, no sign-up, audio never uploaded. Compare dry and doubled.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Vocal Doubler",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "b89f2eaef6d7f4f9d6b60b60692a86d847f93008a03deabb38f4e5ada8ea6d87",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:9bc85f7cfaac7bf0472e17a0ce4eb7da5ed7f677c125f8600b88fbff30605ad2",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Vocal Doubler - Questions About the Tool",
-    "description": "Reach Vocal Doubler: send a note about a result that looks wrong, a feature you want, a paid plan or a privacy request through the message form on this page.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d5311311ec29e26e883dbe2eb9ac9a1f966718133ca48bcd6d2270f795b8a6d6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:0b1cc81d507e43cfcaf42994ec908b76e72c33fae8671ea0e3e551242b392e71",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy - Vocal Doubler",
-    "description": "What Vocal Doubler keeps and what it never sees: your audio stays in your browser, while sign-in email and checkout records are kept by the providers that handle them. Your rights and how to use them.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a4a3f019491108c351ae82d5776b143b6da1f1893ebae6a8eb5788ec2227b4e7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:864de2626c61da1d1186c65e64239e7edd0fe84774065fcbaa4af97700834465",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Vocal Doubler Terms of Use - Subscriptions and Fair Use",
-    "description": "Read Vocal Doubler's terms for recording rights, acceptable use, subscriptions, local audio processing and liability when using the browser tool.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f5a53c202b9a6be885bf6aeaacc40bfda9a33b3e49b894129e813872f43b7d3b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:4937fd1fcd408b4fde0a1fafd5aa8615859a21c73b97715f54bde4923048a4e6",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Vocal Doubler Pricing - Monthly and Yearly Plans",
-    "description": "Compare Vocal Doubler Pro and Studio plans, including the new-customer monthly offer, file limits, saved presets and billing options.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Vocal Doubler Pricing - Monthly and Yearly Plans",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "197f6b793effd1d927e2214f19beeb795ce565092dd9117b3ebde9178d92df22",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:f957a02b193cc881eb17e5c6f128297c1787941cfba511566b294d4e45ad2ea9",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Vocal Doubler Cookie Policy - Browser Storage and Audio",
-    "description": "How Vocal Doubler uses necessary browser storage, payment cookies and local audio processing, plus how to clear cookies in your browser.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Vocal Doubler Cookie Policy - Browser Storage and Audio",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "605b7fa5081c115865bcbb528c1da2209ca26030bcb8b81bec118c93cb36db58",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:10c73fd603a32505dcdf83d9d71dcd7e5123b7e07e039da9584137c6ef29ece3",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Vocal Doubler Refund Policy - Cancellation and Requests",
-    "description": "Learn how Vocal Doubler handles subscription cancellation, renewal charges and refund requests, including what details to include in your message.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Vocal Doubler Refund Policy - Cancellation and Requests",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "63fabfc9231f01468aaa111d73d033980009d31c2c17dd8f17f2bdd2de7060c8",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b7497c34bf343b6e556f9820a73c4364a5dcd0c422de438106de745e7864a353",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Vocal Doubler Online - Free Stereo Doubling in Your Browser",
+      "description": "Vocal Doubler widens one vocal take into a stereo double in your browser. Free, no plugin, no sign-up, audio never uploaded. Compare dry and doubled.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Vocal Doubler",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "b89f2eaef6d7f4f9d6b60b60692a86d847f93008a03deabb38f4e5ada8ea6d87",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:9bc85f7cfaac7bf0472e17a0ce4eb7da5ed7f677c125f8600b88fbff30605ad2",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Vocal Doubler - Questions About the Tool",
+      "description": "Reach Vocal Doubler: send a note about a result that looks wrong, a feature you want, a paid plan or a privacy request through the message form on this page.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d5311311ec29e26e883dbe2eb9ac9a1f966718133ca48bcd6d2270f795b8a6d6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:0b1cc81d507e43cfcaf42994ec908b76e72c33fae8671ea0e3e551242b392e71",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy - Vocal Doubler",
+      "description": "What Vocal Doubler keeps and what it never sees: your audio stays in your browser, while sign-in email and checkout records are kept by the providers that handle them. Your rights and how to use them.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a4a3f019491108c351ae82d5776b143b6da1f1893ebae6a8eb5788ec2227b4e7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:864de2626c61da1d1186c65e64239e7edd0fe84774065fcbaa4af97700834465",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Vocal Doubler Terms of Use - Subscriptions and Fair Use",
+      "description": "Read Vocal Doubler's terms for recording rights, acceptable use, subscriptions, local audio processing and liability when using the browser tool.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f5a53c202b9a6be885bf6aeaacc40bfda9a33b3e49b894129e813872f43b7d3b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4937fd1fcd408b4fde0a1fafd5aa8615859a21c73b97715f54bde4923048a4e6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Vocal Doubler Pricing - Monthly and Yearly Plans",
+      "description": "Compare Vocal Doubler Pro and Studio plans, including the new-customer monthly offer, file limits, saved presets and billing options.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Vocal Doubler Pricing - Monthly and Yearly Plans",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "197f6b793effd1d927e2214f19beeb795ce565092dd9117b3ebde9178d92df22",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:f957a02b193cc881eb17e5c6f128297c1787941cfba511566b294d4e45ad2ea9",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Vocal Doubler Cookie Policy - Browser Storage and Audio",
+      "description": "How Vocal Doubler uses necessary browser storage, payment cookies and local audio processing, plus how to clear cookies in your browser.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Vocal Doubler Cookie Policy - Browser Storage and Audio",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "605b7fa5081c115865bcbb528c1da2209ca26030bcb8b81bec118c93cb36db58",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:10c73fd603a32505dcdf83d9d71dcd7e5123b7e07e039da9584137c6ef29ece3",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Vocal Doubler Refund Policy - Cancellation and Requests",
+      "description": "Learn how Vocal Doubler handles subscription cancellation, renewal charges and refund requests, including what details to include in your message.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Vocal Doubler Refund Policy - Cancellation and Requests",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "63fabfc9231f01468aaa111d73d033980009d31c2c17dd8f17f2bdd2de7060c8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b7497c34bf343b6e556f9820a73c4364a5dcd0c422de438106de745e7864a353",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    }
+  ],
   "nav": [
-  {
-    "label": "Vocal Doubler",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Vocal Doubler",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#0e1a1b",
-  "surface": "#ffffff",
-  "text": "#12211f",
-  "accent": "#f2a03d",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.25,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#0e1a1b",
     "surface": "#ffffff",
     "text": "#12211f",
     "accent": "#f2a03d",
-    "secondary": "#17302e",
-    "gradient": {
-      "angle": 195,
-      "from": "#292a1f",
-      "to": "#524225"
-    },
-    "font": "'Space Grotesk', system-ui, sans-serif",
-    "headingFont": "'Space Grotesk', 'Arial Narrow', system-ui, sans-serif"
+    "font": "system-ui, sans-serif"
   },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "cards": "",
-    "faq": "",
-    "table": "",
-    "actions": ""
-  },
-  "aestheticDirection": "studio-dark twin-wave bench",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.3
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.25,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#0e1a1b",
+      "surface": "#ffffff",
+      "text": "#12211f",
+      "accent": "#f2a03d",
+      "secondary": "#17302e",
+      "gradient": {
+        "angle": 195,
+        "from": "#292a1f",
+        "to": "#524225"
+      },
+      "font": "'Space Grotesk', system-ui, sans-serif",
+      "headingFont": "'Space Grotesk', 'Arial Narrow', system-ui, sans-serif"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 1,
-      "ease": "cubic-bezier(0.2,0,0.2,1)"
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "cards": "",
+      "faq": "",
+      "table": "",
+      "actions": ""
+    },
+    "aestheticDirection": "studio-dark twin-wave bench",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.3
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Same take, two voices.",
+      "lede": "Drop a vocal take, hear dry against wide, and export a real stereo WAV - no install, no account."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "statusStrip",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Same take, two voices.",
-    "lede": "Drop a vocal take, hear dry against wide, and export a real stereo WAV - no install, no account."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "row",
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
         "children": [
           {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "hero",
-                "emphasis": "lead"
-              }
-            ]
+            "type": "nav"
           },
           {
-            "type": "group",
-            "span": 4,
-            "sticky": true,
-            "children": [
-              {
-                "type": "statusStrip",
-                "source": "how-it-works"
-              }
-            ]
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "compare-plans"
+          },
+          {
+            "type": "faq",
+            "source": "checkout-trust"
+          },
+          {
+            "type": "footer"
           }
         ]
-      },
-      {
-        "type": "footer"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "compare-plans"
-        },
-        {
-          "type": "faq",
-          "source": "checkout-trust"
-        },
-        {
-          "type": "footer"
-        }
-      ]
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "table",
+            "source": "what-to-write-about"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-cannot-help-with"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "data-we-collect"
+          },
+          {
+            "type": "prose",
+            "source": "processors-and-retention"
+          },
+          {
+            "type": "prose",
+            "source": "your-rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "using-the-tool"
+          },
+          {
+            "type": "prose",
+            "source": "processing-and-availability"
+          },
+          {
+            "type": "prose",
+            "source": "subscriptions-and-termination"
+          },
+          {
+            "type": "prose",
+            "source": "legal-boundaries"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "what-cookies-do"
+          },
+          {
+            "type": "prose",
+            "source": "audio-and-tracking"
+          },
+          {
+            "type": "prose",
+            "source": "managing-cookies"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "cancellation-and-access"
+          },
+          {
+            "type": "prose",
+            "source": "when-to-request-a-refund"
+          },
+          {
+            "type": "prose",
+            "source": "scope-and-related-terms"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "capability": "vocal-doubler-widen"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works"
+          },
+          {
+            "type": "cards",
+            "source": "how-it-works"
+          },
+          {
+            "type": "table",
+            "source": "how-it-works"
+          },
+          {
+            "type": "cards",
+            "source": "presets-and-controls"
+          },
+          {
+            "type": "prose",
+            "source": "mono-compatibility"
+          },
+          {
+            "type": "prose",
+            "source": "exports"
+          },
+          {
+            "type": "table",
+            "source": "limits"
+          },
+          {
+            "type": "prose",
+            "source": "plugins-comparison"
+          },
+          {
+            "type": "faq",
+            "source": "plugins-comparison"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "table",
-          "source": "what-to-write-about"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-cannot-help-with"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "data-we-collect"
-        },
-        {
-          "type": "prose",
-          "source": "processors-and-retention"
-        },
-        {
-          "type": "prose",
-          "source": "your-rights"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "using-the-tool"
-        },
-        {
-          "type": "prose",
-          "source": "processing-and-availability"
-        },
-        {
-          "type": "prose",
-          "source": "subscriptions-and-termination"
-        },
-        {
-          "type": "prose",
-          "source": "legal-boundaries"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "what-cookies-do"
-        },
-        {
-          "type": "prose",
-          "source": "audio-and-tracking"
-        },
-        {
-          "type": "prose",
-          "source": "managing-cookies"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "cancellation-and-access"
-        },
-        {
-          "type": "prose",
-          "source": "when-to-request-a-refund"
-        },
-        {
-          "type": "prose",
-          "source": "scope-and-related-terms"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "tool",
-          "capability": "vocal-doubler-widen"
-        },
-        {
-          "type": "prose",
-          "source": "how-it-works"
-        },
-        {
-          "type": "cards",
-          "source": "how-it-works"
-        },
-        {
-          "type": "table",
-          "source": "how-it-works"
-        },
-        {
-          "type": "cards",
-          "source": "presets-and-controls"
-        },
-        {
-          "type": "prose",
-          "source": "mono-compatibility"
-        },
-        {
-          "type": "prose",
-          "source": "exports"
-        },
-        {
-          "type": "table",
-          "source": "limits"
-        },
-        {
-          "type": "prose",
-          "source": "plugins-comparison"
-        },
-        {
-          "type": "faq",
-          "source": "plugins-comparison"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  }
-},
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "vocal-doubler-widen",
-    "title": "Widen a vocal take into a stereo double",
-    "jtbd": "Decodes one recorded vocal file in the browser, writes a left copy and a right copy, nudges each copy independently by a delay in milliseconds and a detune in cents, pans them apart by stereo width, mixes them with the dry signal by the mix",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Your vocal take",
-        "required": true
-      }
+    {
+      "id": "vocal-doubler-widen",
+      "title": "Widen a vocal take into a stereo double",
+      "jtbd": "Decodes one recorded vocal file in the browser, writes a left copy and a right copy, nudges each copy independently by a delay in milliseconds and a detune in cents, pans them apart by stereo width, mixes them with the dry signal by the mix",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Your vocal take",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Stereo WAV download and dry/wide compare",
+        "description": "A locally rendered stereo WAV whose left and right channels hold different samples, the same duration as the source, with a dry/wide compare player, mono preview and a matched-level bypass beside the"
+      },
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {},
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "stereo-different",
+          "given": {},
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "zero-wet",
+          "given": {},
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "over-limit",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "3 minutes"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-long.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "bad-file",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "audio file"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "notes.txt",
+              "mimeType": "text/plain",
+              "base64": "aGVsbG8gd29ybGQ="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The audio is decoded, widened and written in the visitor's browser; nothing is uploaded, stored or tracked"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
     ],
-    "output": {
-      "label": "Stereo WAV download and dry/wide compare",
-      "description": "A locally rendered stereo WAV whose left and right channels hold different samples, the same duration as the source, with a dry/wide compare player, mono preview and a matched-level bypass beside the"
-    },
-    "acceptance": [
-      {
-        "id": "basic",
-        "given": {},
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      },
-      {
-        "id": "stereo-different",
-        "given": {},
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      },
-      {
-        "id": "zero-wet",
-        "given": {},
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      },
-      {
-        "id": "over-limit",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "3 minutes"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "shipsite-test-long.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      },
-      {
-        "id": "bad-file",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "audio file"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "notes.txt",
-            "mimeType": "text/plain",
-            "base64": "aGVsbG8gd29ybGQ="
-          }
-        }
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The audio is decoded, widened and written in the visitor's browser; nothing is uploaded, stored or tracked"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":true,"requiresBilling":false},
-  "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
+  "publicSalesAllowed": true,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "dd071010562f5144c7c05c3c19a16f88dab3fca66e88314beb31621d9c2c19fd",
   "assetPlan": [
-  {
-    "path": "/images/entities/delay.svg",
-    "subject": "Delay",
-    "purpose": "",
-    "alt": "Delay",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Delay",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/detune-cents.svg",
-    "subject": "Detune cents",
-    "purpose": "",
-    "alt": "Detune cents",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Detune cents",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/stereo-width.svg",
-    "subject": "Stereo width",
-    "purpose": "",
-    "alt": "Stereo width",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Stereo width",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/mix.svg",
-    "subject": "Mix",
-    "purpose": "",
-    "alt": "Mix",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Mix",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/presets.svg",
-    "subject": "Presets",
-    "purpose": "",
-    "alt": "Presets",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Presets",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/free.svg",
-    "subject": "Free",
-    "purpose": "",
-    "alt": "Free",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Free",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pro.svg",
-    "subject": "Pro",
-    "purpose": "",
-    "alt": "Pro",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Pro",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pro-yearly.svg",
-    "subject": "Pro yearly",
-    "purpose": "",
-    "alt": "Pro yearly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Pro yearly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/studio.svg",
-    "subject": "Studio",
-    "purpose": "",
-    "alt": "Studio",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Studio",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/studio-yearly.svg",
-    "subject": "Studio yearly",
-    "purpose": "",
-    "alt": "Studio yearly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Studio yearly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/a-result-that-looks-wrong.svg",
-    "subject": "A result that looks wrong",
-    "purpose": "",
-    "alt": "A result that looks wrong",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "A result that looks wrong",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/a-missing-feature.svg",
-    "subject": "A missing feature",
-    "purpose": "",
-    "alt": "A missing feature",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "A missing feature",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/a-paid-plan-or-billing-question.svg",
-    "subject": "A paid plan or billing question",
-    "purpose": "",
-    "alt": "A paid plan or billing question",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "A paid plan or billing question",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/a-privacy-or-deletion-request.svg",
-    "subject": "A privacy or deletion request",
-    "purpose": "",
-    "alt": "A privacy or deletion request",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "A privacy or deletion request",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/what-you-give-the-tool.svg",
-    "subject": "What you give the tool",
-    "purpose": "",
-    "alt": "What you give the tool",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "What you give the tool",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/account-email.svg",
-    "subject": "Account email",
-    "purpose": "",
-    "alt": "Account email",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Account email",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/payment-details.svg",
-    "subject": "Payment details",
-    "purpose": "",
-    "alt": "Payment details",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Payment details",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/files-processed-per-month.svg",
-    "subject": "Files processed per month",
-    "purpose": "",
-    "alt": "Files processed per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Files processed per month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/maximum-length-of-one-source-file.svg",
-    "subject": "Maximum length of one source file",
-    "purpose": "",
-    "alt": "Maximum length of one source file",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Maximum length of one source file",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/maximum-files-in-one-batch.svg",
-    "subject": "Maximum files in one batch",
-    "purpose": "",
-    "alt": "Maximum files in one batch",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Maximum files in one batch",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/saved-preset-slots.svg",
-    "subject": "Saved preset slots",
-    "purpose": "",
-    "alt": "Saved preset slots",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Saved preset slots",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/delay.svg",
+      "subject": "Delay",
+      "purpose": "",
+      "alt": "Delay",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Delay",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/detune-cents.svg",
+      "subject": "Detune cents",
+      "purpose": "",
+      "alt": "Detune cents",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Detune cents",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/stereo-width.svg",
+      "subject": "Stereo width",
+      "purpose": "",
+      "alt": "Stereo width",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Stereo width",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mix.svg",
+      "subject": "Mix",
+      "purpose": "",
+      "alt": "Mix",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Mix",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/presets.svg",
+      "subject": "Presets",
+      "purpose": "",
+      "alt": "Presets",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Presets",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pro.svg",
+      "subject": "Pro",
+      "purpose": "",
+      "alt": "Pro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Pro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pro-yearly.svg",
+      "subject": "Pro yearly",
+      "purpose": "",
+      "alt": "Pro yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Pro yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/studio.svg",
+      "subject": "Studio",
+      "purpose": "",
+      "alt": "Studio",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Studio",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/studio-yearly.svg",
+      "subject": "Studio yearly",
+      "purpose": "",
+      "alt": "Studio yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Studio yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/a-result-that-looks-wrong.svg",
+      "subject": "A result that looks wrong",
+      "purpose": "",
+      "alt": "A result that looks wrong",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "A result that looks wrong",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/a-missing-feature.svg",
+      "subject": "A missing feature",
+      "purpose": "",
+      "alt": "A missing feature",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "A missing feature",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/a-paid-plan-or-billing-question.svg",
+      "subject": "A paid plan or billing question",
+      "purpose": "",
+      "alt": "A paid plan or billing question",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "A paid plan or billing question",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/a-privacy-or-deletion-request.svg",
+      "subject": "A privacy or deletion request",
+      "purpose": "",
+      "alt": "A privacy or deletion request",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "A privacy or deletion request",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/what-you-give-the-tool.svg",
+      "subject": "What you give the tool",
+      "purpose": "",
+      "alt": "What you give the tool",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "What you give the tool",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/account-email.svg",
+      "subject": "Account email",
+      "purpose": "",
+      "alt": "Account email",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Account email",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/payment-details.svg",
+      "subject": "Payment details",
+      "purpose": "",
+      "alt": "Payment details",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Payment details",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/files-processed-per-month.svg",
+      "subject": "Files processed per month",
+      "purpose": "",
+      "alt": "Files processed per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Files processed per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/maximum-length-of-one-source-file.svg",
+      "subject": "Maximum length of one source file",
+      "purpose": "",
+      "alt": "Maximum length of one source file",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Maximum length of one source file",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/maximum-files-in-one-batch.svg",
+      "subject": "Maximum files in one batch",
+      "purpose": "",
+      "alt": "Maximum files in one batch",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Maximum files in one batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-preset-slots.svg",
+      "subject": "Saved preset slots",
+      "purpose": "",
+      "alt": "Saved preset slots",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Saved preset slots",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#0E1A1B;--surface:#FFFFFF;--surface-alt:#F1F4F2;--text:color-mix(in srgb,var(--text-on-dark) 92%,var(--background));--text-on-dark:#F2F5F4;--text-on-light:#12211F;--accent:#F2A03D;--on-accent:#1A1206;--accent-ink:var(--text);--secondary:#17302E;--line:#2A4441;--radius:14px;--radius-control:9px;--font-heading:'Instrument Sans',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif;}html,body{background:var(--background);color:var(--text-on-dark);font-family:var(--font-body);line-height:1.6;}h1,h2,h3{font-family:var(--font-heading);font-weight:600;letter-spacing:-0.01em;}a{color:var(--accent);}button{font:inherit;border-radius:var(--radius-control);}@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "vocal-doubler-widen"
+    "executableCapabilityIds": [
+      "vocal-doubler-widen"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Home",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund",
-        "href": "/refund/"
-      }
-    ]
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Vocal Doubler is an independent site run by its owner. Audio is processed in your browser and never uploaded. Waves, Sonnox, Soundtoys and iZotope are their own products; this site is not affiliated with them.",
+  "analyticsTags": {
+    "ga4": "G-NFFCEZF2QE",
+    "clarity": "zy33ea9xfj",
+    "gtm": "GTM-KT764962",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "vocaldoubler.com"
+    }
   }
-],
-  "footerNote": "Vocal Doubler is an independent site run by its owner. Audio is processed in your browser and never uploaded. Waves, Sonnox, Soundtoys and iZotope are their own products; this site is not affiliated with them."
 }

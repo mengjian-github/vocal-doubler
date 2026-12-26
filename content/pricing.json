@@ -17,7 +17,7 @@
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "pro_yearly",
+      "product": "pro-annual",
       "provider": "stripe"
     },
     {
@@ -33,7 +33,7 @@
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "studio_yearly",
+      "product": "studio-annual",
       "provider": "stripe"
     }
   ],

@@ -62,6 +62,13 @@ function wantsJson(request) {
   return /application\/json/i.test(request.headers.get("Accept") || "");
 }
 
+// A browser navigation — a visitor clicking a link — asks for HTML, not the
+// page's own fetch calls, which send Accept: application/json.
+function isBrowserNavigation(request) {
+  if ((request.headers.get("Sec-Fetch-Mode") || "").toLowerCase() === "navigate") return true;
+  return !wantsJson(request) && /text\/html/i.test(request.headers.get("Accept") || "");
+}
+
 function isProbe(request) { return Boolean(request.headers.get("x-shipsite-probe")); }
 
 function isCrawler(request) {
@@ -243,7 +250,13 @@ async function handleCheckout(request, env) {
   const url = new URL(request.url);
   const tierId = url.searchParams.get("plan") || "";
   const tier = TIERS[tierId];
-  if (!tier || tier.checkout === "disabled") return json({ error: "invalid_plan" }, 400);
+  if (!tier || tier.checkout === "disabled") {
+    // The page's own fetch calls get the JSON answer; a browser navigation
+    // (a visitor clicking a link) must land on a page, never raw JSON.
+    if (isCrawler(request)) return new Response("Not found", { status: 404 });
+    if (!isBrowserNavigation(request)) return json({ error: "invalid_plan" }, 400);
+    return Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 302);
+  }
   if (isCrawler(request)) return new Response("Not found", { status: 404 });
   const backTo = safeSitePath(url.searchParams.get("next"), "/pricing/");
   const origin = url.origin;

@@ -59,7 +59,7 @@ const MONTHLY_CARDS: PlanCard[] = [
 
 const YEARLY_CARDS: PlanCard[] = [
   {
-    id: "pro_yearly",
+    id: "pro-annual",
     name: "Pro yearly",
     price: "$10/mo",
     priceNote: "billed $120 yearly",
@@ -68,7 +68,7 @@ const YEARLY_CARDS: PlanCard[] = [
     body: "500 files per month, up to 900 seconds each, batches of 5 and 20 saved presets. Recommended for steady monthly use.",
   },
   {
-    id: "studio_yearly",
+    id: "studio-annual",
     name: "Studio yearly",
     price: "$20/mo",
     priceNote: "billed $240 yearly",
