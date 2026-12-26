@@ -50,7 +50,7 @@
         },
         {
           "title": "Cancellation",
-          "body": "Cancel before your renewal date to stop the next charge. Access continues through the period already paid for, subject to the refund terms stated on our refund page."
+          "body": "Cancel before your renewal date to stop the next charge. Click \"Manage or cancel your subscription\" on the pricing page (/pricing/) (or in the account menu) to open the Stripe billing portal and cancel there. Access continues through the period already paid for, subject to the refund terms stated on our refund page."
         },
         {
           "title": "Suspension",

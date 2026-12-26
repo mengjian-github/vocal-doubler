@@ -136,7 +136,7 @@
     },
     {
       "question": "Can I cancel a subscription without calling support?",
-      "answer": "Yes. Cancel through the subscription or billing management option associated with your purchase before the next renewal date. Cancellation stops future automatic charges, and your paid access continues through the end of the current billing period."
+      "answer": "Yes. Click \"Manage or cancel your subscription\" on the pricing page (/pricing/) (or in the account menu) to open the Stripe billing portal and cancel there before the next renewal date. Cancellation stops future automatic charges, and your paid access continues through the end of the current billing period."
     },
     {
       "question": "Are payments refundable after a renewal or monthly charge?",

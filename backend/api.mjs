@@ -291,7 +291,8 @@ async function handleCheckout(request, env) {
   if (!user) {
     const wanted = `/api/pay/checkout?plan=${encodeURIComponent(tierId)}&next=${encodeURIComponent(backTo)}`;
     if (wantsJson(request)) return json({ error: "sign_in_required", next: wanted }, 401);
-    return Response.redirect(`${origin}${wanted}`, 302);
+    // A browser navigation must land once on a page, never loop back into checkout.
+    return Response.redirect(`${origin}/pricing/?checkout=sign_in_required&plan=${encodeURIComponent(tierId)}`, 302);
   }
   if (!env.DB) return json({ error: "db_missing" }, 503);
   await ensureTables(env);
@@ -446,22 +447,39 @@ async function handlePayPlan(request, env) {
 }
 
 async function handlePayPortal(request, env) {
+  const origin = new URL(request.url).origin;
   const user = await sessionUser(request, env);
   if (!user) {
     if (wantsJson(request)) return json({ error: "sign_in_required" }, 401);
-    return Response.redirect(`${new URL(request.url).origin}/api/pay/checkout?plan=pro&next=/pricing/`, 302);
+    return Response.redirect(`${origin}/pricing/?checkout=sign_in_required`, 302);
   }
-  if (!keysBound(env)) return json({ error: "payment_not_connected" }, 503);
+  if (!keysBound(env)) {
+    if (wantsJson(request)) return json({ error: "payment_not_connected" }, 503);
+    return Response.redirect(`${origin}/pricing/?billing=unavailable`, 302);
+  }
   await ensureTables(env);
   const customer = await env.DB.prepare(
     "SELECT stripe_customer_id FROM shipsite_orders WHERE user_sub=? AND stripe_customer_id IS NOT NULL ORDER BY created_at DESC LIMIT 1"
   ).bind(user.userSub).first();
-  if (!customer?.stripe_customer_id) return json({ error: "no_subscription" }, 404);
+  if (!customer?.stripe_customer_id) {
+    if (isBrowserNavigation(request) && !wantsJson(request)) {
+      return Response.redirect(`${origin}/pricing/?billing=none`, 302);
+    }
+    return json({ error: "no_subscription" }, 404);
+  }
   const portal = await stripeCall(env, "billing_portal/sessions", {
     customer: customer.stripe_customer_id,
-    return_url: `${new URL(request.url).origin}/pricing/`,
+    return_url: `${origin}/pricing/`,
   });
-  if (portal?.url) return json({ url: portal.url });
+  if (portal?.url) {
+    if (isBrowserNavigation(request) && !wantsJson(request)) {
+      return Response.redirect(portal.url, 302);
+    }
+    return json({ url: portal.url });
+  }
+  if (isBrowserNavigation(request) && !wantsJson(request)) {
+    return Response.redirect(`${origin}/pricing/?billing=unavailable`, 302);
+  }
   return json({ error: "portal_unavailable" }, 503);
 }
 
@@ -566,7 +584,8 @@ async function routeApi(request, env, ctx) {
     case "GET /api/pay/return": return handleReturn(request, env);
     case "POST /api/pay/webhook": return handleWebhook(request, env);
     case "GET /api/pay/plan": return handlePayPlan(request, env);
-    case "POST /api/pay/portal": return handlePayPortal(request, env);
+    case "GET /api/pay/portal":
+  case "POST /api/pay/portal": return handlePayPortal(request, env);
     case "GET /api/pay/status": return handlePayStatus(request, env);
     case "POST /api/_site/contact": return handleContact(request, env);
     case "POST /api/_site/events": return handleEvents(request, env);

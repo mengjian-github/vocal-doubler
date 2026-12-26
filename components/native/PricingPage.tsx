@@ -155,6 +155,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
               }
             >
             </BillingToggle>
+            <p className="ss-plan-fine">Already subscribed? <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your subscription</a></p>
             <p className="ss-plan-fine">Prices are shown in US dollars.</p>
           </section>
           <CopySections sections={sections} />
