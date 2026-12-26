@@ -37,8 +37,11 @@ function List({ items, ordered }: { items?: CopyItem[]; ordered?: boolean }) {
     <Tag className="ss-points">
       {items.map((item, index) => (
         <li key={index}>
-          {item.title ? <strong className="ss-points__title">{item.title}</strong> : null}
-          {item.body || item.text ? <span>{inline(item.body ?? item.text ?? "")}</span> : null}
+          <p>
+            {item.title ? <strong className="ss-points__title">{item.title}</strong> : null}
+            {item.title && (item.body || item.text) ? " " : null}
+            {item.body || item.text ? inline(item.body ?? item.text ?? "") : null}
+          </p>
         </li>
       ))}
     </Tag>

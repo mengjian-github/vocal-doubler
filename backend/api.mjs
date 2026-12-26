@@ -291,8 +291,10 @@ async function handleCheckout(request, env) {
   if (!user) {
     const wanted = `/api/pay/checkout?plan=${encodeURIComponent(tierId)}&next=${encodeURIComponent(backTo)}`;
     if (wantsJson(request)) return json({ error: "sign_in_required", next: wanted }, 401);
-    // A browser navigation must land once on a page, never loop back into checkout.
-    return Response.redirect(`${origin}/pricing/?checkout=sign_in_required&plan=${encodeURIComponent(tierId)}`, 302);
+    // An unsigned buyer goes straight into sign-in with the checkout as its
+    // return, so the sign-in return lands back on /api/pay/checkout and the
+    // selected plan reaches Stripe without a second click on the pricing page.
+    return Response.redirect(`${origin}/api/auth/google/start?returnTo=${encodeURIComponent(wanted)}`, 302);
   }
   if (!env.DB) return json({ error: "db_missing" }, 503);
   await ensureTables(env);
