@@ -303,16 +303,16 @@ a:focus-visible {
 }
 .vd-chip.is-on,
 .vd-chip[aria-checked="true"] {
-  color: #f2f5f4;
-  background-color: #17302e;
-  border-color: #f2a03d;
+  color: #12211f;
+  background-color: #e3ece8;
+  border-color: #17302e;
   box-shadow: 0 0 0 2px #f2a03d;
 }
 .vd-chip.is-on:hover,
 .vd-chip[aria-checked="true"]:hover {
-  color: #ffffff;
-  background-color: #0e2220;
-  border-color: #f2a03d;
+  color: #12211f;
+  background-color: #d7e3de;
+  border-color: #17302e;
 }
 .vd-chip:focus-visible {
   outline: 3px solid #1d6f63;
@@ -441,6 +441,20 @@ a:focus-visible {
 
 .ss-closing a {
   color: var(--accent);
+}
+
+/* One reading measure for body text: paragraphs and list items keep a
+   45-90 character line (A3/A9/A16/A22/A26/A29), whatever container they
+   sit in. Frames set 880px for leads; body copy inside wider sections
+   follows the same measure. */
+.ss-section .ss-body :where(p, li),
+.ss-tool .ss-body :where(p, li) {
+  max-inline-size: 80ch;
+}
+/* Keep list lines reading as one paragraph: no looser-than-copy rhythm. */
+.ss-points > li,
+.ss-points > li :where(p, li) {
+  line-height: 1.55;
 }
 
 @media (prefers-reduced-motion: reduce) {

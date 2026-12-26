@@ -14,7 +14,7 @@
     {
       "id": "how-it-works",
       "title": "How the doubling works",
-      "body": "Double tracking is the technique of singing the same part twice, so the two takes drift apart by a hair in time and pitch. That drift is what makes a single voice sound thick instead of loud: Sound on Sound describes the thicker texture of double tracking as coming from minute pitch and timing differences between the takes ([Doubling For Thicker Sounds](https://www.soundonsound.com/techniques/doubling-thicker-sounds)). Vocal Doubler builds those differences from your own take instead of asking you to sing it again. It reads your file, writes a left copy and a right copy, then nudges each one independently, so the two channels hold genuinely different samples rather than one signal played twice.",
+      "body": "Double tracking is the technique of singing the same part twice, so the two takes drift apart by a hair in time and pitch. That drift is what makes a single voice sound thick instead of loud: Sound on Sound describes the thicker texture of double tracking as coming from minute pitch and timing differences between the takes ([Doubling For Thicker Sounds](https://www.soundonsound.com/techniques/doubling-thicker-sounds)).\n\nVocal Doubler builds those differences from your own take instead of asking you to sing it again. It reads your file, writes a left copy and a right copy, then nudges each one independently, so the two channels hold genuinely different samples rather than one signal played twice.",
       "items": [
         {
           "title": "Subtle timing variation",
@@ -110,8 +110,7 @@
             "observedAt": "2026-12-24",
             "sourceUrl": "https://www.soundonsound.com/techniques/doubling-thicker-sounds"
           }
-        ],
-        "lastCheckedAt": "2026-12-24"
+        ]
       }
     },
     {
@@ -122,7 +121,7 @@
     {
       "id": "presets-and-controls",
       "title": "Presets, fine-tuning and the bypass",
-      "body": "Start from one of three presets and adjust from there. Tight keeps the doubles close for a thick centre; natural sits between glued and wide; wide pushes the left and right copies apart for a broad stereo image. Delay, detune cents, stereo width and mix are editable after any preset, so the preset is a starting point rather than a lock. When you want to prove the effect to yourself, the matched-level bypass plays your dry take at the same loudness as the doubled version, so louder is not mistaken for better. Reset returns every control to the preset's values."
+      "body": "Start from one of three presets and adjust from there. Tight keeps the doubles close for a thick centre; natural sits between glued and wide; wide pushes the left and right copies apart for a broad stereo image. Delay, detune cents, stereo width and mix are editable after any preset, so the preset is a starting point rather than a lock.\n\nWhen you want to prove the effect to yourself, the matched-level bypass plays your dry take at the same loudness as the doubled version, so louder is not mistaken for better. Reset returns every control to the preset's values."
     },
     {
       "id": "exports",
@@ -132,7 +131,7 @@
     {
       "id": "limits",
       "title": "Free limits and what a paid plan adds",
-      "body": "The free version handles any single file up to 3 minutes with all three presets, every editable control, mono compatibility preview, matched-level bypass and the full-length stereo WAV download, with no account and no watermark. Files longer than 3 minutes, more than one file at a time, and presets saved across visits belong to the paid plans, which start at $12 a month. Free processing and free export are never gated behind a sign-in.",
+      "body": "The free version handles any single file up to 3 minutes with all three presets, every editable control, mono compatibility preview, matched-level bypass and the full-length stereo WAV download, with no account and no watermark.\n\nFiles longer than 3 minutes, more than one file at a time, and presets saved across visits belong to the paid plans, which start at $12 a month. Free processing and free export are never gated behind a sign-in.",
       "items": [
         {
           "title": "Free, no sign-up",
@@ -159,7 +158,7 @@
         "caption": "Free, Pro and Studio at a glance",
         "columns": [
           "Plan",
-          "Monthly price",
+          "Price",
           "File length",
           "Files at once",
           "Runs per month",
@@ -181,7 +180,7 @@
           {
             "cells": [
               "Pro",
-              "$12 a month",
+              "$12/mo",
               "Up to 15 minutes",
               "5",
               "500",
@@ -193,7 +192,7 @@
           {
             "cells": [
               "Pro yearly",
-              "$120 a year",
+              "$120/yr",
               "Up to 15 minutes",
               "5",
               "500",
@@ -205,7 +204,7 @@
           {
             "cells": [
               "Studio",
-              "$24 a month",
+              "$24/mo",
               "Up to 1 hour",
               "25",
               "3000",
@@ -217,7 +216,7 @@
           {
             "cells": [
               "Studio yearly",
-              "$240 a year",
+              "$240/yr",
               "Up to 1 hour",
               "25",
               "3000",
@@ -226,14 +225,24 @@
             "status": "working",
             "observedAt": "2026-12-24"
           }
-        ],
-        "lastCheckedAt": "2026-12-24"
+        ]
       }
     },
     {
       "id": "plugins-comparison",
       "title": "Why a browser tool instead of a plugin",
-      "body": "The doubling plugins in this category are installable software. [iZotope's Vocal Doubler](https://izotope.com/en/products/vocal-doubler.html) is a free plug-in for AAX, AU, VST2 and VST3 hosts, which means a download and a DAW before you hear anything. The commercial options charge for the same job (prices below as of 24 Dec 2026): [Waves Doubler](https://www.waves.com/plugins/doubler) ships through a Creative Access subscription at $14.99 a month or $149.99 a year (Essential) and $24.99 a month or $249.99 a year (Ultimate), each with a 7-day trial, [Sonnox VoxDoubler](https://www.sonnox.com/products/voxdoubler) is a one-time $92.99 purchase with two activations, and [Soundtoys MicroShift](https://www.soundtoys.com/product/MicroShift) is listed at $99 with a promotional $39. Vocal Doubler needs no install, no account and no subscription, and it runs where the file already is: your browser. If you later decide a plugin belongs in your template, you will know what the sound should be, because you will have mixed it here first."
+      "body": "The doubling plugins in this category are installable software. [iZotope's Vocal Doubler](https://izotope.com/en/products/vocal-doubler.html) is a free plug-in for AAX, AU, VST2 and VST3 hosts, which means a download and a DAW before you hear anything, and the commercial options charge a subscription or a one-time licence for the same job.\n\nVocal Doubler needs no install, no account and no subscription, and it runs where the file already is: your browser. If you later decide a plugin belongs in your template, you will know what the sound should be, because you will have mixed it here first.",
+      "table": {
+        "caption": "What the doubling plugins cost (prices as of 24 Dec 2026)",
+        "columns": ["Plugin", "Price", "How you run it"],
+        "rows": [
+          { "cells": ["[iZotope Vocal Doubler](https://izotope.com/en/products/vocal-doubler.html)", "Free", "AAX, AU, VST2, VST3 plug-in in a DAW"] },
+          { "cells": ["[Waves Doubler](https://www.waves.com/plugins/doubler)", "$14.99/mo or $149.99/yr (Essential); $24.99/mo or $249.99/yr (Ultimate), each with a 7-day trial", "Creative Access subscription"] },
+          { "cells": ["[Sonnox VoxDoubler](https://www.sonnox.com/products/voxdoubler)", "$92.99 one-time, two activations", "Plug-in in a DAW"] },
+          { "cells": ["[Soundtoys MicroShift](https://www.soundtoys.com/product/MicroShift)", "$99, promotional $39", "Plug-in in a DAW"] },
+          { "cells": ["Vocal Doubler (this tool)", "Free, no account, no subscription", "In your browser, nothing to install"] }
+        ]
+      }
     }
   ],
   "faq": [

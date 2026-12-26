@@ -12,7 +12,6 @@ export type CopyTable = {
   caption?: string;
   columns?: string[];
   rows?: { cells: string[] }[];
-  lastCheckedAt?: string;
 };
 export type CopySection = {
   id: string;
@@ -69,11 +68,6 @@ function Table({ table }: { table?: CopyTable }) {
           ))}
         </tbody>
       </table>
-      {table.lastCheckedAt ? (
-        <p className="ss-table__checked">
-          Prices checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
-        </p>
-      ) : null}
     </div>
   );
 }

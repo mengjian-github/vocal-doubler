@@ -14,7 +14,7 @@ export function ContactPage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={siteConfig} currentPath="/contact/" />
       <main id="main">
-        <Container>
+        <Container className="ss-doc">
           <h1>{content.h1}</h1>
           <p className="ss-lead">{inline(content.heroText)}</p>
         </Container>
