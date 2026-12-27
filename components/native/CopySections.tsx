@@ -78,11 +78,19 @@ function Table({ table }: { table?: CopyTable }) {
 export function CopySectionBlock({ section }: { section: CopySection }) {
   return (
     <section className="ss-section" id={section.id}>
-      <h2 className="ss-section__title">{section.title}</h2>
-      <div className="ss-section__body">{paragraphs(section.body)}</div>
-      <List items={section.items} />
-      <List items={section.steps} ordered />
-      <Table table={section.table} />
+      <div className="ss-container">
+        <div className="ss-head">
+          <h2 className="ss-section__title">{section.title}</h2>
+        </div>
+        <div className="ss-body">
+          <div className="ss-flow">
+            {paragraphs(section.body)}
+            <List items={section.items} />
+            <List items={section.steps} ordered />
+            <Table table={section.table} />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

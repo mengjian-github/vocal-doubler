@@ -83,7 +83,21 @@
     {
       "id": "what-we-cannot-help-with",
       "title": "What this page cannot help with",
-      "body": "Vocal Doubler runs one job: widening a single vocal take in your browser. It does not mix full songs, separate stems, generate harmonies, or restore damaged recordings, and support cannot do any of those for you. It also cannot answer questions about another product's plugin, licence or refund, and it is not affiliated with the brands named on this site: Waves, Sonnox, Soundtoys and iZotope are their own products. If your message is about one of them, contact its maker instead. What the tool runs, which file lengths it accepts and which limits follow from it are set out on the home page, which links to the plans there."
+      "body": "Vocal Doubler runs one job: widening a single vocal take in your browser.",
+      "items": [
+        {
+          "title": "Out of scope for support",
+          "body": "It does not mix full songs, separate stems, generate harmonies, or restore damaged recordings, and support cannot do any of those for you."
+        },
+        {
+          "title": "Other products",
+          "body": "It also cannot answer questions about another product's plugin, licence or refund, and it is not affiliated with the brands named on this site: Waves, Sonnox, Soundtoys and iZotope are their own products. If your message is about one of them, contact its maker instead."
+        },
+        {
+          "title": "Limits",
+          "body": "What the tool runs, which file lengths it accepts and which limits follow from it are set out on the home page, which links to the plans there."
+        }
+      ]
     }
   ],
   "schema": {

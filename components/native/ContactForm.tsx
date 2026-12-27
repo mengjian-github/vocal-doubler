@@ -28,7 +28,7 @@ export default function ContactForm({ t }: { t: Record<string, string> }) {
         }),
       });
       if (!response.ok) throw new Error(`http_${response.status}`);
-      setStatus({ state: "sent", text: t.contactSent });
+      setStatus({ state: "sent", text: t.contactStored });
       form.reset();
     } catch {
       setStatus({ state: "error", text: t.contactFailed });
@@ -39,15 +39,15 @@ export default function ContactForm({ t }: { t: Record<string, string> }) {
     <form className="ss-form" data-shipsite-contact onSubmit={onSubmit} noValidate={false}>
       <div className="ss-field">
         <label className="ss-field-label" htmlFor="contact-topic">
-          {t.contactTopic}
+          {t.contactSubject}
         </label>
         <div className="ss-field-control">
           <select id="contact-topic" name="topic" className="ss-input" defaultValue="A result that looks wrong">
-            <option>{t.contactTopicResult}</option>
-            <option>{t.contactTopicFeature}</option>
-            <option>{t.contactTopicBilling}</option>
-            <option>{t.contactTopicPrivacy}</option>
-            <option>{t.contactTopicOther}</option>
+            <option>{t.contactSubjectResult}</option>
+            <option>{t.contactSubjectFeature}</option>
+            <option>{t.contactSubjectBilling}</option>
+            <option>{t.contactSubjectPrivacy}</option>
+            <option>{t.contactSubjectOther}</option>
           </select>
         </div>
       </div>

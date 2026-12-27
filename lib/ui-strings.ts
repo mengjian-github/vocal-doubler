@@ -69,6 +69,7 @@ const primary = {
   contactFormTitle: "Send a message",
   contactFormLead: "Fill this in and it reaches the site's owner directly. A reply comes by email.",
   contactEmail: "Your email",
+  contactName: "Your name (optional)",
   contactEmailHint: "The address a reply should go to.",
   contactSubject: "What is this about?",
   contactSubjectResult: "A result that looks wrong",

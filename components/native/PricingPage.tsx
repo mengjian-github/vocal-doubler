@@ -132,7 +132,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
         <Container className="ss-copy">
           <section className="ss-section" id="plans">
             <h2 className="ss-section__title">{plansSection?.title ?? "Plans"}</h2>
-            <div className="ss-section__body">{plansSection?.body}</div>
+            <div className="ss-body"><div className="ss-flow">{plansSection?.body}</div></div>
             <BillingToggle
               monthlyLabel="Monthly billing"
               yearlyLabel="Yearly billing"

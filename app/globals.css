@@ -451,6 +451,15 @@ a:focus-visible {
 .ss-tool .ss-body :where(p, li) {
   max-inline-size: 80ch;
 }
+/* Tables scroll inside .ss-scroll; their columns never crush below a
+   readable width on a 390px phone (the scroll area absorbs the overflow). */
+.ss-scroll > table {
+  min-inline-size: min-content;
+}
+.ss-scroll > table th,
+.ss-scroll > table td {
+  min-inline-size: 11rem;
+}
 /* Keep list lines reading as one paragraph: no looser-than-copy rhythm. */
 .ss-points > li,
 .ss-points > li :where(p, li) {

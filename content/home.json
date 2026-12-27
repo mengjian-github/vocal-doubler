@@ -14,22 +14,16 @@
     {
       "id": "how-it-works",
       "title": "How the doubling works",
-      "body": "Double tracking is the technique of singing the same part twice, so the two takes drift apart by a hair in time and pitch. That drift is what makes a single voice sound thick instead of loud: Sound on Sound describes the thicker texture of double tracking as coming from minute pitch and timing differences between the takes ([Doubling For Thicker Sounds](https://www.soundonsound.com/techniques/doubling-thicker-sounds)).\n\nVocal Doubler builds those differences from your own take instead of asking you to sing it again, so the two channels hold genuinely different samples rather than one signal played twice.",
-      "steps": [
-        {
-          "title": "Read",
-          "body": "It reads your file in the browser."
-        },
-        {
-          "title": "Split",
-          "body": "It writes a left copy and a right copy."
-        },
-        {
-          "title": "Nudge",
-          "body": "It nudges each copy independently in time and pitch."
-        }
-      ],
+      "body": "Double tracking is the technique of singing the same part twice, so the two takes drift apart by a hair in time and pitch. That drift is what makes a single voice sound thick instead of loud.",
       "items": [
+        {
+          "title": "Where the drift comes from",
+          "body": "Sound on Sound describes the thicker texture of double tracking as coming from minute pitch and timing differences between the takes ([Doubling For Thicker Sounds](https://www.soundonsound.com/techniques/doubling-thicker-sounds))."
+        },
+        {
+          "title": "Where Vocal Doubler gets it",
+          "body": "It builds those differences from your own take instead of asking you to sing it again, so the two channels hold genuinely different samples rather than one signal played twice."
+        },
         {
           "title": "Subtle timing variation",
           "body": "The two doubles sit a few milliseconds apart, each side nudged on its own, which is how a second singer never lands exactly with the first."
@@ -49,6 +43,20 @@
         {
           "title": "Three starting presets",
           "body": "Tight, natural and wide presets set timing, detune and width together, so you can start near the sound you want."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Read",
+          "body": "It reads your file in the browser."
+        },
+        {
+          "title": "Split",
+          "body": "It writes a left copy and a right copy."
+        },
+        {
+          "title": "Nudge",
+          "body": "It nudges each copy independently in time and pitch."
         }
       ],
       "table": {
@@ -325,7 +333,17 @@
     {
       "id": "plugins-comparison",
       "title": "Why a browser tool instead of a plugin",
-      "body": "The doubling plugins in this category are installable software. [iZotope's Vocal Doubler](https://izotope.com/en/products/vocal-doubler.html) is a free plug-in for AAX, AU, VST2 and VST3 hosts, which means a download and a DAW before you hear anything, and the commercial options charge a subscription or a one-time licence for the same job.\n\nVocal Doubler needs no install, no account and no subscription, and it runs where the file already is: your browser. If you later decide a plugin belongs in your template, you will know what the sound should be, because you will have mixed it here first.",
+      "body": "The doubling plugins in this category are installable software, and Vocal Doubler runs where your file already is.",
+      "items": [
+        {
+          "title": "The plugins",
+          "body": "[iZotope's Vocal Doubler](https://izotope.com/en/products/vocal-doubler.html) is a free plug-in for AAX, AU, VST2 and VST3 hosts, which means a download and a DAW before you hear anything, and the commercial options charge a subscription or a one-time licence for the same job."
+        },
+        {
+          "title": "This tool",
+          "body": "No install, no account and no subscription: it runs in your browser. If you later decide a plugin belongs in your template, you will know what the sound should be, because you will have mixed it here first."
+        }
+      ],
       "table": {
         "caption": "What the doubling plugins cost (prices as of 24 Dec 2026)",
         "columns": [
