@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-27 · QA keeps finding: real-use-run:vocal-doubler-widen: no tool surface [data-capability="vocal-doubler-widen"] on /, in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_7006e34d-c70-infra-qa)
 - 2026-12-26 · QA keeps finding: commerce:site-payment-redirect: Stripe preview scope mismatch — Stop checkout. Verify the preview deployment, selected provider, project and test mode before changing any binding. Do not change credenti — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_75175385-3ae-infra-qa)
 
 ## Lessons

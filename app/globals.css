@@ -407,6 +407,31 @@ a:focus-visible {
   color: #a1261d;
   font-weight: 600;
 }
+.vd-limit {
+  display: grid;
+  gap: 0.75rem;
+  max-inline-size: 80ch;
+  padding: 1.25rem;
+  border: 1px solid #17302e;
+  border-radius: 0.75rem;
+  background: #f6f3ec;
+  color: #17302e;
+}
+.vd-limit__title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+.vd-limit p {
+  margin: 0;
+  max-inline-size: 72ch;
+}
+.vd-limit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
 .vd-link {
   appearance: none;
   border: 0;

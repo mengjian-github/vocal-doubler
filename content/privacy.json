@@ -79,7 +79,22 @@
     {
       "id": "processors-and-retention",
       "title": "Who processes it and for how long",
-      "body": "Processing is split three ways, and each holder keeps its data for its own stated period. Your browser does the audio work and keeps nothing; the sign-in provider holds your account email while the account is open; the hosted payment provider holds payment details under its own terms. This site stores no copy of your recording and holds no card data at any point."
+      "body": "Processing is split three ways, and each holder keeps its data for its own stated period. Your browser does the audio work and keeps nothing; the sign-in provider holds your account email while the account is open; the hosted payment provider holds payment details under its own terms. This site stores no copy of your recording and holds no card data at any point.",
+      "table": {
+        "caption": "Who handles each kind of data and for how long",
+        "columns": ["Holder", "What it handles", "How long it keeps it"],
+        "rows": [
+          {
+            "cells": ["Your browser", "Your audio and all doubling work, on your device", "Nothing is kept after processing and no recording is stored"]
+          },
+          {
+            "cells": ["The site's sign-in provider", "Your account email for sign-in, purchases and receipts", "While the account is open, then deleted on request"]
+          },
+          {
+            "cells": ["The hosted payment provider", "Payment details under its own terms", "Held by that provider, never by this site"]
+          }
+        ]
+      }
     },
     {
       "id": "your-rights",

@@ -37,7 +37,22 @@
           "title": "Service changes",
           "body": "We may maintain, update or limit features to keep the service reliable. Paid-plan limits and current features are stated on the pricing page when you buy."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What shapes a result and what to keep in mind",
+        "columns": ["Setting or term", "What it does"],
+        "rows": [
+          {
+            "cells": ["Stereo width, delay ms offsets and dry/wet mix", "Shape the two channels rendered locally from your original take"]
+          },
+          {
+            "cells": ["Timing, pitch variation and channel balance", "Change with the source performance; a wider sound is not guaranteed to suit every arrangement or playback system"]
+          },
+          {
+            "cells": ["Paid-plan limits and features", "Maintained or updated for reliability and stated on the pricing page when you buy"]
+          }
+        ]
+      }
     },
     {
       "id": "subscriptions-and-termination",

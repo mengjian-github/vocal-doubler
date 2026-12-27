@@ -85,9 +85,9 @@ export function CopySectionBlock({ section }: { section: CopySection }) {
         <div className="ss-body">
           <div className="ss-flow">
             {paragraphs(section.body)}
+            <Table table={section.table} />
             <List items={section.items} />
             <List items={section.steps} ordered />
-            <Table table={section.table} />
           </div>
         </div>
       </div>

@@ -85,6 +85,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
   const [fraction, setFraction] = useState(0);
   const [result, setResult] = useState<{ url: string; dryUrl: string; dryRms: number; wetRms: number; name: string; bytes: number; durationSeconds: number; format: DoublerFormat; peakDb: number; rmsDb: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [lengthLimited, setLengthLimited] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -109,6 +110,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
     release();
     setResult(null);
     setError(null);
+    setLengthLimited(false);
     setStage(null);
     setFraction(0);
     modeRef.current = "wide";
@@ -176,6 +178,14 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
     } catch (e) {
       if (key !== revision.current) return;
       const code = e instanceof Error ? e.message : "error";
+      if (code === "length_limit") {
+        // A plan limit at the start button is a paywall moment (pricing.md LimitCard),
+        // not a broken-tool error state.
+        setLengthLimited(true);
+        setStage(null);
+        setFraction(0);
+        return;
+      }
       const message =
         code === "length_limit" ? t.errorLength :
         code === "encoder_unavailable" ? t.errorLoadEncoder :
@@ -438,6 +448,40 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
             <span className="vd-progress__bar" style={{ width: `${percent}%` }} />
             <span className="vd-progress__text">{STAGE_LABEL[stage]}</span>
           </div>
+        ) : null}
+
+        {lengthLimited ? (
+          <section
+            className="vd-limit"
+            data-shipsite-paywall
+            data-shipsite-moment="limit"
+            data-shipsite-offer="pro"
+            data-limit="length_limit"
+            aria-label="Free take length limit"
+          >
+            <p className="vd-limit__title">This take is over the free 3:00 limit.</p>
+            <p className="vd-limit__body">
+              {t.errorLength} Free processing covers takes up to 3:00 (180 seconds) on your device.
+              Pro covers takes up to 15:00 and Studio up to 60:00, with audio still processed only in your browser.
+            </p>
+            <div className="vd-limit__actions">
+              <a
+                className="vd-button vd-button--primary"
+                href="/api/pay/checkout?plan=pro"
+                data-shipsite-checkout
+                data-shipsite-cta
+              >
+                Get Pro — $5 first month, then $12/month
+              </a>
+              <a className="vd-link" href="/pricing/">Compare plans</a>
+            </div>
+            <p className="vd-limit__free">
+              To stay free, choose a take of 3:00 (180 seconds) or less, or sign in to an active Pro or Studio plan for longer takes.{" "}
+              <button type="button" className="vd-link" onClick={() => setLengthLimited(false)}>
+                Dismiss
+              </button>
+            </p>
+          </section>
         ) : null}
 
         {error ? (
