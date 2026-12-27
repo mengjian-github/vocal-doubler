@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { CopySections, CopyFaq, type CopySection } from "./CopySections";
 import { BillingToggle } from "./BillingToggle";
+import { PriceView } from "./PriceView";
 import type { NativeRouteProps } from "./registry";
 
 /**
@@ -43,6 +44,7 @@ const MONTHLY_CARDS: PlanCard[] = [
     id: "pro",
     name: "Pro",
     price: "$5 first month",
+    strike: "$12/mo",
     priceNote: "then $12/mo",
     billNote: "New customers only",
     offer: "pro-first-month",
@@ -132,6 +134,33 @@ export function PricingPage({ content, config }: NativeRouteProps) {
           <section className="ss-section" id="plans">
             <h2 className="ss-section__title">{plansSection?.title ?? "Plans"}</h2>
             <div className="ss-body"><div className="ss-flow">{plansSection?.body}</div></div>
+            <PriceView where="pricing" />
+            <div className="ss-body" id="verify">
+              <h3>Check it yourself before you pay</h3>
+              <p>
+                The paid outcome is the free tool's own result, on longer audio. Open{" "}
+                <a href="/#tool">the free doubler</a>, press <strong>Try a sample</strong>, and
+                listen to the before/after: the same widening you get on a paid plan, on a file you
+                can verify in one play. Nothing about the processing changes when you pay — only how
+                much audio one run may carry:
+              </p>
+              <div className="ss-scroll">
+                <table>
+                  <thead>
+                    <tr><th>Plan</th><th>One file, per run</th><th>Files per batch</th><th>Runs / month</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Free</td><td>up to 3:00</td><td>1</td><td>30</td></tr>
+                    <tr><td>Pro</td><td>up to 15:00</td><td>5</td><td>500</td></tr>
+                    <tr><td>Studio</td><td>up to 60:00</td><td>5</td><td>3000</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                These are the limits the tool itself enforces — a longer file is declined before
+                processing, on every tier, including paid ones.
+              </p>
+            </div>
             <BillingToggle
               monthlyLabel="Monthly billing"
               yearlyLabel="Yearly billing"
@@ -156,6 +185,13 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             </BillingToggle>
             <p className="ss-plan-fine">Already subscribed? <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your subscription</a></p>
             <p className="ss-plan-fine">Prices are shown in US dollars.</p>
+            <p className="ss-plan-fine">
+              Cancelling and refunds: see{" "}
+              <a href="/pricing/#faq">Can I cancel a subscription without calling support?</a>{" "}
+              and{" "}
+              <a href="/pricing/#faq">Are payments refundable after a renewal or monthly charge?</a>{" "}
+              — both answered in the FAQ below.
+            </p>
           </section>
           <CopySections sections={sections} />
           <CopyFaq faq={content.faq} />

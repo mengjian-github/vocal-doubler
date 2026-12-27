@@ -29,7 +29,9 @@ const presetSettings = {
 };
 
 // Audio never leaves the device. Only a take above the anonymous allowance
-// needs to read this site's active file-length entitlement.
+// needs to read this site's active file-length entitlement. The tier that
+// answered is kept so a paid run can be attributed to the plan that allowed it.
+let lastPaidTier: string | null = null;
 async function checkLength(seconds: number) {
   if (!Number.isFinite(seconds) || seconds <= 0 || seconds > 3600) return false;
   if (seconds <= 180) return true;
@@ -44,7 +46,9 @@ async function checkLength(seconds: number) {
   // Keep either billing period, and never promote an unverified response.
   const limit = plan.tier === "pro" || plan.tier === "pro-annual" ? 900
     : plan.tier === "studio" || plan.tier === "studio-annual" ? 3600 : 0;
-  return limit > 0 && plan.limits?.max_file_seconds === limit && seconds <= limit;
+  if (!(limit > 0 && plan.limits?.max_file_seconds === limit && seconds <= limit)) return false;
+  lastPaidTier = plan.tier;
+  return true;
 }
 
 const FORMAT_LABELS: Record<DoublerFormat, string> = {
@@ -133,8 +137,12 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
     setMix(50);
   };
 
+  const fileSource = useRef<"own" | "sample">("own");
+  const firstPaidReported = useRef(false);
+
   const accept = (picked: File | null) => {
     if (!picked) return;
+    fileSource.current = "own";
     invalidate();
     setFile(null);
     if (!picked.type.startsWith("audio/") && !/\.(mp3|wav|ogg|flac|m4a|aac|opus)$/i.test(picked.name)) {
@@ -154,7 +162,8 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
     if (!file || stage) return;
     invalidate();
     const key = revision.current;
-    track("task_start", { tool: "vocal-doubler-widen" });
+    lastPaidTier = null;
+    track("task_start", { tool: "vocal-doubler-widen", source: fileSource.current });
     setStage("decode");
     setFraction(0.04);
     setError(null);
@@ -180,6 +189,16 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
       setStage(null);
       setFraction(0);
       track("task_complete", { tool: "vocal-doubler-widen", format: out.sample.format });
+      if (fileSource.current === "own") {
+        // orq_rivd9jg1wc: a distinct "used the tool" event — the visitor ran the
+        // tool on their own audio (not a sample replay, not a page view).
+        track("used_tool", { tool: "vocal-doubler-widen" });
+        const paidSeconds = lastPaidTier && out.sample.durationSeconds > 180;
+        if (paidSeconds && !firstPaidReported.current) {
+          firstPaidReported.current = true;
+          track("first_paid_use", { plan: lastPaidTier ?? "pro" });
+        }
+      }
     } catch (e) {
       if (key !== revision.current) return;
       const code = e instanceof Error ? e.message : "error";
@@ -225,6 +244,8 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
       if (key !== revision.current) return;
       accept(new File([blob], sampleName || "sample-vocal.wav", { type: blob.type || "audio/wav" }));
       applyPreset("natural");
+      fileSource.current = "sample";
+      track("sample_replay", { tool: "vocal-doubler-widen" });
     } catch {
       if (key === revision.current) setError(t.errorRead);
     }
@@ -359,7 +380,11 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
           </p>
         ) : null}
 
-        <details className="vd-more" open={more} onToggle={(event) => setMore((event.target as HTMLDetailsElement).open)}>
+        <details className="vd-more" open={more} onToggle={(event) => {
+          const open = (event.target as HTMLDetailsElement).open;
+          setMore(open);
+          if (open) track("expand_options", { tool: "vocal-doubler-widen" });
+        }}>
           <summary>{t.more}</summary>
           <div className="vd-more__body">
             <div className="vd-settings">
@@ -479,7 +504,6 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
               >
                 Get Pro — $5 first month, then $12/month
               </a>
-              <a className="vd-link" href="/pricing/">Compare plans</a>
             </div>
             <p className="vd-limit__free">
               To stay free, choose a take of 3:00 (180 seconds) or less, or sign in to an active Pro or Studio plan for longer takes.{" "}

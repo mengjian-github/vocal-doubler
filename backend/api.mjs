@@ -427,24 +427,27 @@ async function handleWebhook(request, env) {
 }
 
 async function handlePayPlan(request, env) {
+  const plans = Object.fromEntries(
+    Object.entries(TIERS).map(([id, t]) => [id, { limits: t.limits }])
+  );
   try {
     const url = new URL(request.url);
     const sessionId = url.searchParams.get("session_id") || "";
     if (sessionId) {
-      if (!env.DB) return json({ status: "pending", plan: null, paid: false });
+      if (!env.DB) return json({ status: "pending", plan: null, paid: false, plans });
       await ensureTables(env);
       const order = await env.DB.prepare("SELECT status,tier FROM shipsite_orders WHERE stripe_session_id=?").bind(sessionId).first();
       const status = order ? order.status : "pending";
       const granted = status === "paid" || status === "refunded" || status === "canceled";
-      return json({ status: status === "paid" ? "active" : status, plan: granted ? order.tier : null, paid: granted });
+      return json({ status: status === "paid" ? "active" : status, plan: granted ? order.tier : null, paid: granted, plans });
     }
     const user = await sessionUser(request, env);
     if (!user) {
-      return json({ tier: "free", status: "free", limits: TIERS.free.limits, runs_used: 0, runs_reset_at: nextResetIso() });
+      return json({ tier: "free", status: "free", limits: TIERS.free.limits, runs_used: 0, runs_reset_at: nextResetIso(), plans });
     }
-    return json(await planForUser(env, user.userSub));
+    return json({ ...(await planForUser(env, user.userSub)), plans });
   } catch {
-    return json({ tier: "free", status: "free", limits: TIERS.free.limits, runs_used: 0, runs_reset_at: nextResetIso() });
+    return json({ tier: "free", status: "free", limits: TIERS.free.limits, runs_used: 0, runs_reset_at: nextResetIso(), plans });
   }
 }
 
