@@ -43,17 +43,16 @@ const MONTHLY_CARDS: PlanCard[] = [
     id: "pro",
     name: "Pro",
     price: "$5 first month",
-    strike: "$12/mo",
     priceNote: "then $12/mo",
     billNote: "New customers only",
     offer: "pro-first-month",
-    body: "500 files per month, up to 900 seconds each, batches of 5 and 20 saved presets. For solo singers and home recording projects.",
+    body: "For solo singers and home recording projects.",
   },
   {
     id: "studio",
     name: "Studio",
     price: "$24/mo",
-    body: "3000 files per month, up to 3600 seconds each, batches of 25 and 200 saved presets. For producers handling many takes, long sessions or frequent recording batches.",
+    body: "For producers handling many takes, long sessions or frequent recording batches.",
   },
 ];
 
@@ -63,17 +62,17 @@ const YEARLY_CARDS: PlanCard[] = [
     name: "Pro yearly",
     price: "$10/mo",
     priceNote: "billed $120 yearly",
-    billNote: "Save 17%",
+    billNote: "Save 17% vs the monthly price",
     recommended: true,
-    body: "500 files per month, up to 900 seconds each, batches of 5 and 20 saved presets. Recommended for steady monthly use.",
+    body: "Recommended for steady monthly use.",
   },
   {
     id: "studio-annual",
     name: "Studio yearly",
     price: "$20/mo",
     priceNote: "billed $240 yearly",
-    billNote: "Save 17%",
-    body: "3000 files per month, up to 3600 seconds each, batches of 25 and 200 saved presets. Yearly Studio billing for regular studio workloads.",
+    billNote: "Save 17% vs the monthly price",
+    body: "Yearly Studio billing for regular studio workloads.",
   },
 ];
 
@@ -136,7 +135,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             <BillingToggle
               monthlyLabel="Monthly billing"
               yearlyLabel="Yearly billing"
-              saveNote="save 17%"
+              saveNote="save 17% vs the monthly price"
               monthly={
                 <div className="ss-plan-row ss-plan-row--monthly">
                   <Card card={FREE_CARD} cta="Start free" />

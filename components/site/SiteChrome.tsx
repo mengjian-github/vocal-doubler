@@ -63,7 +63,11 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config: SiteC
     </>
   );
   return (
-    <div className="ss-container ss-masthead">
+    <>
+      <a className="ss-skip" href="#main">
+        Skip to main content
+      </a>
+      <div className="ss-container ss-masthead">
       <Header
         brand={<Brand name={config.brandName} logo={config.brandLogo} />}
         links={links}
@@ -72,7 +76,8 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config: SiteC
         menuLabel="Menu"
       />
       <SiteEvents />
-    </div>
+      </div>
+    </>
   );
 }
 

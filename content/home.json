@@ -23,26 +23,6 @@
         {
           "title": "Where Vocal Doubler gets it",
           "body": "It builds those differences from your own take instead of asking you to sing it again, so the two channels hold genuinely different samples rather than one signal played twice."
-        },
-        {
-          "title": "Subtle timing variation",
-          "body": "The two doubles sit a few milliseconds apart, each side nudged on its own, which is how a second singer never lands exactly with the first."
-        },
-        {
-          "title": "Subtle pitch variation in cents",
-          "body": "One cent is a hundredth of a semitone; shifting each copy by a handful of cents is the detune that stops the double sounding like a copy."
-        },
-        {
-          "title": "Stereo width",
-          "body": "Left and right copies spread apart, and the width setting decides how far they sit from the centre of the mix."
-        },
-        {
-          "title": "Mix and matched level",
-          "body": "The mix control sets how much doubled signal blends with your original take."
-        },
-        {
-          "title": "Three starting presets",
-          "body": "Tight, natural and wide presets set timing, detune and width together, so you can start near the sound you want."
         }
       ],
       "steps": [
@@ -205,25 +185,7 @@
             ]
           }
         ]
-      },
-      "items": [
-        {
-          "title": "Start from a preset",
-          "body": "Tight, Natural and Wide each set the delay, detune, width and mix to a balanced starting point."
-        },
-        {
-          "title": "Adjust from there",
-          "body": "Delay, detune cents, stereo width and mix stay editable after any preset."
-        },
-        {
-          "title": "Prove it with the bypass",
-          "body": "The matched-level bypass plays your dry take at the same loudness as the doubled version, so louder is not mistaken for better."
-        },
-        {
-          "title": "Reset",
-          "body": "Reset returns every control to the preset values."
-        }
-      ]
+      }
     },
     {
       "id": "exports",
@@ -234,28 +196,6 @@
       "id": "limits",
       "title": "Free limits and what a paid plan adds",
       "body": "The free version handles any single file up to 3 minutes with all three presets, every editable control, mono compatibility preview, matched-level bypass and the full-length stereo WAV download, with no account and no watermark.\n\nFiles longer than 3 minutes, more than one file at a time, and presets saved across visits belong to the paid plans, which start at $12 a month. Free processing and free export are never gated behind a sign-in.",
-      "items": [
-        {
-          "title": "Free, no sign-up",
-          "body": "Up to 3 minutes per file, one file at a time, with the full control set and the stereo WAV download."
-        },
-        {
-          "title": "Pro, $12 a month",
-          "body": "Files up to 15 minutes, 5 files at a time, 500 runs a month and 20 saved presets. $5 for your first month for new customers, then $12/mo."
-        },
-        {
-          "title": "Studio, $24 a month",
-          "body": "Files up to an hour, 25 files at a time, 3000 runs a month and 200 saved presets."
-        },
-        {
-          "title": "Annual options",
-          "body": "Pro is $120 a year and Studio is $240 a year, with the same monthly allowances."
-        },
-        {
-          "title": "The same audio engine",
-          "body": "Every plan runs the same doubling on your device; paid plans buy file length, batch size and saved presets."
-        }
-      ],
       "table": {
         "caption": "Free, Pro and Studio at a glance",
         "columns": [
@@ -405,22 +345,6 @@
       "answer": "It widens one take into a stereo double. Instead of singing the part twice, you get a left copy and a right copy that drift apart slightly in timing and pitch, which is what makes double tracking sound thick rather than loud."
     },
     {
-      "question": "What are detune cents?",
-      "answer": "A cent is a hundredth of a semitone. The detune setting shifts each copy by a few cents, so the double is close enough to blend and different enough to widen the voice."
-    },
-    {
-      "question": "Why check the result in mono?",
-      "answer": "Summed to one speaker, closely spaced copies can cancel each other out through phase cancellation and leave the vocal thin. The mono compatibility preview plays that summed version so you can widen or pull back before you export."
-    },
-    {
-      "question": "What does the matched-level bypass do?",
-      "answer": "It plays your dry take at the same loudness as the doubled version. That removes the loudness advantage, so the comparison tells you whether the width is actually helping."
-    },
-    {
-      "question": "Can I edit the presets?",
-      "answer": "Yes. Tight, natural and wide presets set timing, detune and width, and every one of those stays editable after you pick it, so a preset is a starting point rather than a lock."
-    },
-    {
       "question": "What file do I download?",
       "answer": "A real stereo WAV with the left and right doubles already separated, keeping your original length, with smoothed edges and no clipping. It opens in any DAW as a stereo file."
     }
@@ -456,38 +380,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "It widens one take into a stereo double. Instead of singing the part twice, you get a left copy and a right copy that drift apart slightly in timing and pitch, which is what makes double tracking sound thick rather than loud."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are detune cents?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A cent is a hundredth of a semitone. The detune setting shifts each copy by a few cents, so the double is close enough to blend and different enough to widen the voice."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why check the result in mono?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Summed to one speaker, closely spaced copies can cancel each other out through phase cancellation and leave the vocal thin. The mono compatibility preview plays that summed version so you can widen or pull back before you export."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What does the matched-level bypass do?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It plays your dry take at the same loudness as the doubled version. That removes the loudness advantage, so the comparison tells you whether the width is actually helping."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I edit the presets?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Tight, natural and wide presets set timing, detune and width, and every one of those stays editable after you pick it, so a preset is a starting point rather than a lock."
           }
         },
         {

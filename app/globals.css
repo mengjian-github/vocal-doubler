@@ -474,7 +474,22 @@ a:focus-visible {
    follows the same measure. */
 .ss-section .ss-body :where(p, li),
 .ss-tool .ss-body :where(p, li) {
-  max-inline-size: 80ch;
+  max-inline-size: 72ch;
+}
+
+/* Skip link: off-canvas until a keyboard visitor focuses it; it lands on #main. */
+.ss-skip {
+  position: absolute;
+  left: -100vw;
+  top: 0.5rem;
+  z-index: 60;
+  padding: 0.5rem 1rem;
+  background: var(--ss-accent, #17302e);
+  color: #fff;
+  border-radius: 0.25rem;
+}
+.ss-skip:focus {
+  left: 0.5rem;
 }
 /* Tables scroll inside .ss-scroll; their columns never crush below a
    readable width on a 390px phone (the scroll area absorbs the overflow). */

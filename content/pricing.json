@@ -41,7 +41,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Prices are shown in US dollars. The billing selector switches between monthly and yearly views, and each card shows what you pay today.",
+      "body": "The billing selector switches between monthly and yearly views, and each card shows what you pay today.",
       "items": [
         {
           "title": "Free",
@@ -49,19 +49,19 @@
         },
         {
           "title": "Pro",
-          "body": "$5 first month · ~~$12/mo~~ · then $12/mo (new customers only). 500 files per month, up to 900 seconds each, batches of 5 and 20 saved presets. For solo singers and home recording projects."
+          "body": "$5 first month · ~~$12/mo~~ · then $12/mo (new customers only). For solo singers and home recording projects."
         },
         {
           "title": "Pro yearly",
-          "body": "$10/mo · billed $120 yearly · save 17%. 500 files per month, up to 900 seconds each, batches of 5 and 20 saved presets. Recommended for steady monthly use."
+          "body": "$10/mo · billed $120 yearly · save 17% vs the regular monthly price. Recommended for steady monthly use."
         },
         {
           "title": "Studio",
-          "body": "$24/mo. 3000 files per month, up to 3600 seconds each, batches of 25 and 200 saved presets. For producers handling many takes, long sessions or frequent recording batches."
+          "body": "$24/mo. For producers handling many takes, long sessions or frequent recording batches."
         },
         {
           "title": "Studio yearly",
-          "body": "$20/mo · billed $240 yearly · save 17%. 3000 files per month, up to 3600 seconds each, batches of 25 and 200 saved presets. Yearly Studio billing for regular studio workloads."
+          "body": "$20/mo · billed $240 yearly · save 17% vs the regular monthly price. Yearly Studio billing for regular studio workloads."
         }
       ]
     },
@@ -128,11 +128,11 @@
   "faq": [
     {
       "question": "How does the Pro first-month offer work?",
-      "answer": "New customers pay $5 for the first monthly period of Pro. At renewal, the plan continues at $12/mo unless cancelled before the renewal date. The introductory offer is for new customers only."
+      "answer": "The introductory offer applies to a new customer's first monthly billing period of Pro; at renewal, the plan continues at the regular monthly price unless cancelled before the renewal date. The card above shows both amounts."
     },
     {
       "question": "How do yearly plans charge and renew?",
-      "answer": "A yearly plan charges one upfront annual amount at purchase and renews after twelve months at the then-current yearly price unless cancelled. Your account keeps the selected plan's allowance until the paid period ends."
+      "answer": "A yearly plan charges one upfront annual amount at purchase and renews after twelve months at the then-current yearly price unless cancelled. Your account keeps the selected plan's allowance until the paid period ends. The 17% saving is against the regular monthly price ($144 a year for Pro, $288 for Studio). Against a new customer's actual first year on the monthly offer — $137 for Pro, with the $5 first month — yearly Pro still saves $17."
     },
     {
       "question": "Can I cancel a subscription without calling support?",

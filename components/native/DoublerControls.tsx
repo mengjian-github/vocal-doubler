@@ -357,45 +357,44 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
           </p>
         ) : null}
 
-        <div className="vd-settings">
-          <Field label={t.preset}>
-            <div className="vd-chips" role="radiogroup" aria-label={t.preset}>
-              {DOUBLER_PRESET_IDS.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="radio"
-                  aria-checked={preset === id}
-                  className={`vd-chip${preset === id ? " is-on" : ""}`}
-                  onClick={() => applyPreset(id)}
-                >
-                  {PRESET_LABELS[id]}
-                </button>
-              ))}
-            </div>
-          </Field>
-
-          <Field label={t.width} htmlFor={`${id}-width`} value={`${width}%`}>
-            <input
-              id={`${id}-width`}
-              className="vd-range"
-              type="range"
-              min={0}
-              max={100}
-              step={1}
-              value={width}
-              aria-valuetext={`${width}%`}
-              onChange={(event) => {
-                invalidate();
-                setWidth(Number(event.target.value));
-              }}
-            />
-          </Field>
-        </div>
-
         <details className="vd-more" open={more} onToggle={(event) => setMore((event.target as HTMLDetailsElement).open)}>
           <summary>{t.more}</summary>
           <div className="vd-more__body">
+            <div className="vd-settings">
+              <Field label={t.preset}>
+                <div className="vd-chips" role="radiogroup" aria-label={t.preset}>
+                  {DOUBLER_PRESET_IDS.map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      role="radio"
+                      aria-checked={preset === id}
+                      className={`vd-chip${preset === id ? " is-on" : ""}`}
+                      onClick={() => applyPreset(id)}
+                    >
+                      {PRESET_LABELS[id]}
+                    </button>
+                  ))}
+                </div>
+              </Field>
+
+              <Field label={t.width} htmlFor={`${id}-width`} value={`${width}%`}>
+                <input
+                  id={`${id}-width`}
+                  className="vd-range"
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={1}
+                  value={width}
+                  aria-valuetext={`${width}%`}
+                  onChange={(event) => {
+                    invalidate();
+                    setWidth(Number(event.target.value));
+                  }}
+                />
+              </Field>
+            </div>
             <Field label={t.mix} htmlFor={id + "-mix"} value={mix + "%"}>
               <input id={id + "-mix"} data-mix className="vd-range" type="range" min={0} max={100} value={mix}
                 onChange={e => { invalidate(); setMix(Number(e.target.value)); }} />
