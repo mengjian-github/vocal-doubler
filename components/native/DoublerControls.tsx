@@ -292,7 +292,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
       id={`${id}-panel`}
       data-capability="vocal-doubler-widen"
       data-operation="tool-spec"
-      data-state={stage ? "working" : (error || fileError) ? "error" : result ? "success" : "idle"}
+      data-state={stage ? "working" : (error || fileError || lengthLimited) ? "error" : result ? "success" : "idle"}
     >
       <form
         className="vd-tool__controls"
@@ -463,11 +463,13 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
             data-limit="length_limit"
             aria-label="Free take length limit"
           >
-            <p className="vd-limit__title">This take is over the free 3:00 limit.</p>
-            <p className="vd-limit__body">
-              {t.errorLength} Free processing covers takes up to 3:00 (180 seconds) on your device.
-              Pro covers takes up to 15:00 and Studio up to 60:00, with audio still processed only in your browser.
-            </p>
+            <div role="alert" data-tool-error data-tool-output="vocal-doubler-widen">
+              <p className="vd-limit__title">This take is over the free 3:00 limit.</p>
+              <p className="vd-limit__body">
+                {t.errorLength} Free processing covers takes up to 3:00 (180 seconds) on your device.
+                Pro covers takes up to 15:00 and Studio up to 60:00, with audio still processed only in your browser.
+              </p>
+            </div>
             <div className="vd-limit__actions">
               <a
                 className="vd-button vd-button--primary"
