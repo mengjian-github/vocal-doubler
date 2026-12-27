@@ -1,0 +1,60 @@
+{
+  "title": "Vocal Doubler Cookie Policy - Browser Storage and Audio",
+  "description": "How Vocal Doubler uses necessary browser storage, payment cookies and local audio processing, plus how to clear cookies in your browser.",
+  "h1": "Cookie Policy",
+  "heroText": "Vocal Doubler uses browser storage only where the site needs it to work, keep a session secure or complete an account and billing action. Your recordings and rendered vocals are not stored in cookies.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-cookies-do",
+      "title": "What cookies and browser storage do",
+      "body": "Cookies are small text records a website can place in your browser. Local browser storage can keep non-cookie preferences on your device without sending the audio file to a remote server.",
+      "items": [
+        {
+          "title": "Essential site functions",
+          "body": "Necessary cookies or equivalent browser records can maintain sign-in state, protect against forged requests and remember a session across pages. The core anonymous tool does not require you to accept advertising cookies."
+        },
+        {
+          "title": "Checkout and payment security",
+          "body": "When you choose a paid plan, Stripe and our payment flow may set cookies needed for checkout security, fraud prevention and payment session continuity."
+        }
+      ]
+    },
+    {
+      "id": "audio-and-tracking",
+      "title": "Audio and tracking",
+      "body": "When you [open Vocal Doubler](/) for a take, local audio processing keeps the core vocal-doubling work in your browser, and cookie records never contain your WAV files, stereo width values or dry wet mix settings. We do not place audio content or listening history into advertising profiles."
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies",
+      "body": "You can block or delete cookies in your browser's privacy settings, including site-specific records for vocaldoubler.com. Blocking strictly necessary cookies may prevent account sign-in or checkout from completing.",
+      "items": [
+        {
+          "title": "Clearing site data",
+          "body": "Clearing cookies and site data for Vocal Doubler can sign you out or reset stored preferences, but it does not delete files you already downloaded to your computer."
+        },
+        {
+          "title": "Further reading",
+          "body": "Our [privacy policy](/privacy/) explains wider data handling, and you can [write to the owner](/contact/) if a browser privacy setting prevents the site from working as expected."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie Policy",
+    "name": "Cookie Policy — Vocal Doubler",
+    "url": "https://vocaldoubler.com/cookies/",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "Vocal Doubler"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Doubler"
+    }
+  }
+}

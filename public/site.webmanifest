@@ -1,0 +1,16 @@
+{
+  "name": "Vocal Doubler",
+  "short_name": "Vocal Doubler",
+  "description": "Drop a vocal take and hear a dry/wide compare in seconds. Local browser doubling with presets, mono check and stereo WAV export. No install, audio never leaves your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0e1a1b",
+  "theme_color": "#0e1a1b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
