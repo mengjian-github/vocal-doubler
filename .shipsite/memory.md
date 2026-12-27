@@ -8,7 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-27 · 保留原分库、定价、权益和免费三分钟本地处理，不改定价与免费额度。 — owner's words: "保留原分库、定价、权益和免费三分钟本地处理" — examples, not rules: 181秒免费; 180秒应能处理 — why: 操作者要求在修复缺陷的同时不动已有的商业设定。 (from owner)
+- 2026-12-27 · 导出测试沿用原稿，用真实音频核对：混合为零时结果应匹配原采样，181秒免费、坏音频报错、180秒可处理。 — owner's words: "沿原稿用真实音频核对导出，混合为零时应匹配原采样，181秒免费及坏音频应报错，180秒应能处理。" — examples, not rules: 混合为零时匹配原采样; 181秒报错; 180秒可处理 — why: 修复导出与参数问题时必须用真实音频验证既有验收标准仍然成立。 (from owner)
 
 ## Never do
 _(none yet)_

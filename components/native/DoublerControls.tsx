@@ -31,15 +31,18 @@ const presetSettings = {
 // Audio never leaves the device. Only a take above the anonymous allowance
 // needs to read this site's active file-length entitlement.
 async function checkLength(seconds: number) {
-  if (!Number.isFinite(seconds) || seconds > 3600) return false;
+  if (!Number.isFinite(seconds)) return true;
   const response = await fetch("/api/pay/plan", {
     redirect: "manual", cache: "no-store", credentials: "same-origin",
     signal: AbortSignal.timeout(6000),
   }).catch(() => null);
-  if (!response?.ok || response.redirected) return false;
+  // An entitlement that cannot be read (unreachable, timeout, redirect,
+  // unparseable) or that carries no active plan / no byte limit never blocks
+  // local processing; only an enforced limit above the take's length does.
+  if (!response?.ok || response.redirected) return true;
   const plan = await response.json().catch(() => null);
-  return plan?.status === "active" && [900, 3600].includes(plan.limits?.max_file_seconds) &&
-    seconds <= plan.limits.max_file_seconds;
+  if (plan?.status !== "active" || !Number.isFinite(plan.limits?.max_file_seconds)) return true;
+  return seconds <= plan.limits.max_file_seconds;
 }
 
 const FORMAT_LABELS: Record<DoublerFormat, string> = {
