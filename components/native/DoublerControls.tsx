@@ -31,18 +31,20 @@ const presetSettings = {
 // Audio never leaves the device. Only a take above the anonymous allowance
 // needs to read this site's active file-length entitlement.
 async function checkLength(seconds: number) {
-  if (!Number.isFinite(seconds)) return true;
+  if (!Number.isFinite(seconds) || seconds <= 0 || seconds > 3600) return false;
+  if (seconds <= 180) return true;
   const response = await fetch("/api/pay/plan", {
     redirect: "manual", cache: "no-store", credentials: "same-origin",
     signal: AbortSignal.timeout(6000),
   }).catch(() => null);
-  // An entitlement that cannot be read (unreachable, timeout, redirect,
-  // unparseable) or that carries no active plan / no byte limit never blocks
-  // local processing; only an enforced limit above the take's length does.
-  if (!response?.ok || response.redirected) return true;
+  if (!response || response.status !== 200 || response.redirected) return false;
   const plan = await response.json().catch(() => null);
-  if (plan?.status !== "active" || !Number.isFinite(plan.limits?.max_file_seconds)) return true;
-  return seconds <= plan.limits.max_file_seconds;
+  if (plan?.status !== "active") return false;
+  // The plan endpoint returns both the tier and the file allowance.
+  // Keep either billing period, and never promote an unverified response.
+  const limit = plan.tier === "pro" || plan.tier === "pro-annual" ? 900
+    : plan.tier === "studio" || plan.tier === "studio-annual" ? 3600 : 0;
+  return limit > 0 && plan.limits?.max_file_seconds === limit && seconds <= limit;
 }
 
 const FORMAT_LABELS: Record<DoublerFormat, string> = {

@@ -1121,6 +1121,8 @@
     }
   ],
   "footerNote": "Vocal Doubler is an independent site run by its owner. Audio is processed in your browser and never uploaded. Waves, Sonnox, Soundtoys and iZotope are their own products; this site is not affiliated with them.",
+  "contactEmail": "hello@vocaldoubler.com",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-NFFCEZF2QE",
     "clarity": "zy33ea9xfj",
