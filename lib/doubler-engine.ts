@@ -352,7 +352,7 @@ export async function runDoubler(
   const source = await decodeAudioBytes(bytes, mime);
   if (!source.frames) throw new Error("no_audio");
   const seconds = source.frames / source.sampleRate;
-  if (seconds > 180 && (!longerTakeAllowed || !(await longerTakeAllowed(seconds)))) throw new Error("length_limit");
+  if (seconds > 300 && (!longerTakeAllowed || !(await longerTakeAllowed(seconds)))) throw new Error("length_limit");
   report("decode", 0.3);
 
   const ratio = clamp(settings?.mix ?? 50, 0, 100) / 50;

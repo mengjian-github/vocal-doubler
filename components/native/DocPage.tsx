@@ -21,8 +21,10 @@ export function DocPage({ content, config, current }: NativeRouteProps & { curre
           <p className="ss-lead">{inline(content.heroText)}</p>
         </Container>
         <Container className="ss-copy">
-          <CopySections sections={content.sections} />
-          <CopyFaq faq={content.faq} />
+          <article>
+            <CopySections sections={content.sections} />
+            <CopyFaq faq={content.faq} />
+          </article>
           <Closing
             id="widen-again"
             title={t.closingTitle}

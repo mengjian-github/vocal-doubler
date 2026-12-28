@@ -18,7 +18,11 @@ export function HomePage({ content, config }: NativeRouteProps) {
           <DoublerControls t={t} id="tool" />
         </HeroTool>
         <Container className="ss-copy">
-          <CopySections sections={content.sections} />
+          <CopySections
+            sections={content.sections.map((s) =>
+              s.id === "tool" ? { ...s, id: "tool-guide" } : s,
+            )}
+          />
           <CopyFaq faq={content.faq} />
           <Closing
             id="widen-again"

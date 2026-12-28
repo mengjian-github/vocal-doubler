@@ -59,7 +59,7 @@ const primary = {
   mix: "Mix",
   delay: "Delay",
   detune: "Detune",
-  errorLength: "The free tool accepts 3 minutes per take. For longer takes, sign in to a plan that covers the full length.",
+  errorLength: "The free tool accepts 5 minutes per take. For longer takes, sign in to a plan that covers the full length.",
   errorRetry: "Try again",
   errorRead: "This audio file could not be read. Try a WAV, MP3, OGG or FLAC up to 100 MB.",
   errorDecode: "This browser could not decode the audio file. Try a WAV or MP3.",

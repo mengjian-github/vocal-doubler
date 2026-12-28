@@ -33,8 +33,8 @@ const presetSettings = {
 // answered is kept so a paid run can be attributed to the plan that allowed it.
 let lastPaidTier: string | null = null;
 async function checkLength(seconds: number) {
-  if (!Number.isFinite(seconds) || seconds <= 0 || seconds > 3600) return false;
-  if (seconds <= 180) return true;
+  if (!Number.isFinite(seconds) || seconds <= 0 || seconds > 5400) return false;
+  if (seconds <= 300) return true;
   const response = await fetch("/api/pay/plan", {
     redirect: "manual", cache: "no-store", credentials: "same-origin",
     signal: AbortSignal.timeout(6000),
@@ -44,8 +44,8 @@ async function checkLength(seconds: number) {
   if (plan?.status !== "active") return false;
   // The plan endpoint returns both the tier and the file allowance.
   // Keep either billing period, and never promote an unverified response.
-  const limit = plan.tier === "pro" || plan.tier === "pro-annual" ? 900
-    : plan.tier === "studio" || plan.tier === "studio-annual" ? 3600 : 0;
+  const limit = plan.tier === "creator" || plan.tier === "creator_yearly" || plan.tier === "creator-annual" ? 1800
+    : plan.tier === "studio" || plan.tier === "studio_yearly" || plan.tier === "studio-annual" ? 5400 : 0;
   if (!(limit > 0 && plan.limits?.max_file_seconds === limit && seconds <= limit)) return false;
   lastPaidTier = plan.tier;
   return true;
@@ -193,10 +193,10 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
         // orq_rivd9jg1wc: a distinct "used the tool" event — the visitor ran the
         // tool on their own audio (not a sample replay, not a page view).
         track("used_tool", { tool: "vocal-doubler-widen" });
-        const paidSeconds = lastPaidTier && out.sample.durationSeconds > 180;
+        const paidSeconds = lastPaidTier && out.sample.durationSeconds > 300;
         if (paidSeconds && !firstPaidReported.current) {
           firstPaidReported.current = true;
-          track("first_paid_use", { plan: lastPaidTier ?? "pro" });
+          track("first_paid_use", { plan: lastPaidTier ?? "creator" });
         }
       }
     } catch (e) {
@@ -484,29 +484,30 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
             className="vd-limit"
             data-shipsite-paywall
             data-shipsite-moment="limit"
-            data-shipsite-offer="pro"
+            data-shipsite-offer="creator"
             data-limit="length_limit"
             aria-label="Free take length limit"
           >
             <div role="alert" data-tool-error data-tool-output="vocal-doubler-widen">
-              <p className="vd-limit__title">This take is over the free 3:00 limit.</p>
+              <p className="vd-limit__title">This take is over the free 5:00 limit.</p>
               <p className="vd-limit__body">
-                {t.errorLength} Free processing covers takes up to 3:00 (180 seconds) on your device.
-                Pro covers takes up to 15:00 and Studio up to 60:00, with audio still processed only in your browser.
+                {t.errorLength} Free processing covers takes up to 5:00 (300 seconds) on your device.
+                Creator covers takes up to 30:00 and Studio up to 90:00, with audio still processed only in your browser.
               </p>
             </div>
             <div className="vd-limit__actions">
               <a
                 className="vd-button vd-button--primary"
-                href="/api/pay/checkout?plan=pro"
+                href="/api/pay/checkout?plan=creator"
                 data-shipsite-checkout
                 data-shipsite-cta
+                data-shipsite-moment="limit"
               >
-                Get Pro — $5 first month, then $12/month
+                Get Creator — $8/month, takes up to 30:00
               </a>
             </div>
             <p className="vd-limit__free">
-              To stay free, choose a take of 3:00 (180 seconds) or less, or sign in to an active Pro or Studio plan for longer takes.{" "}
+              To stay free, choose a take of 5:00 (300 seconds) or less, or sign in to an active Creator or Studio plan for longer takes.{" "}
               <button type="button" className="vd-link" onClick={() => setLengthLimited(false)}>
                 Dismiss
               </button>

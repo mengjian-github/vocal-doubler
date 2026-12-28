@@ -10,26 +10,22 @@ import type { NativeRouteProps } from "./registry";
 
 /**
  * Pricing: the conventional page — cards side by side, a billing toggle whose
- * both sets stay in the HTML, one comparison table, then the FAQ. The entry
- * offer (Pro's first month at $5) leads; higher tiers compare beside it.
+ * both sets stay in the HTML, one comparison table (the approved one), then the
+ * FAQ. The entry offer leads: Creator monthly, the cheapest paid way in.
  */
 
-const CHECKOUT = (plan: string, offer?: string) =>
-  offer
-    ? `/api/pay/checkout?plan=${plan}&offer=${offer}`
-    : `/api/pay/checkout?plan=${plan}`;
+const CHECKOUT = (plan: string) => `/api/pay/checkout?plan=${plan}`;
 
 type PlanCard = {
   id: string;
   name: string;
   price: string;
-  strike?: string;
   priceNote?: string;
   billNote?: string;
-  offer?: string;
   recommended?: boolean;
   body: string;
   features?: string;
+  product: string;
 };
 
 const FREE_CARD: PlanCard = {
@@ -37,50 +33,57 @@ const FREE_CARD: PlanCard = {
   name: "Free",
   price: "$0",
   priceNote: "no account needed",
-  body: "Process one vocal file up to 3 minutes with all three presets, editable doubling settings, mono compatibility preview and stereo WAV export. No account required for the core tool.",
+  body: "Core doubling and stereo WAV export in your browser, with no account required.",
+  features:
+    "5-minute max file · 1 file per batch · 30 runs/month · delay, detune, width and mix controls · 16-bit WAV.",
+  product: "",
 };
 
 const MONTHLY_CARDS: PlanCard[] = [
   {
-    id: "pro",
-    name: "Pro",
-    price: "$5 first month",
-    strike: "$12/mo",
-    priceNote: "then $12/mo",
-    billNote: "New customers only",
-    offer: "pro-first-month",
-    body: "For solo singers and home recording projects.",
+    id: "creator",
+    product: "creator",
+    name: "Creator",
+    price: "$8/mo",
+    recommended: true,
+    body: "For solo singers and home producers who record regularly.",
     features:
-      "15-minute max file · 5 files per batch · 500 files/month · 20 saved presets. After the $5 first month the plan renews at $12/month — cancel anytime before renewal. Checkout requires signing in, then continues straight to Stripe checkout.",
+      "30-minute max file · 5 files per batch · 150 runs/month · 20 saved presets · 24-bit WAV export.",
   },
   {
     id: "studio",
+    product: "studio",
     name: "Studio",
-    price: "$24/mo",
-    body: "For producers handling many takes, long sessions or frequent recording batches.",
-    features: "60-minute max file · 25 files per batch · 3000 files/month · 200 saved presets.",
+    price: "$15/mo",
+    body: "For producers handling longer takes and heavier multi-track workloads.",
+    features:
+      "90-minute max file · 20 files per batch · 600 runs/month · 200 saved presets · 24-bit WAV export.",
   },
 ];
 
 const YEARLY_CARDS: PlanCard[] = [
   {
-    id: "pro-annual",
-    name: "Pro yearly",
-    price: "$10/mo",
-    priceNote: "billed $120 yearly",
-    billNote: "Save 17% vs the monthly price",
+    id: "creator-annual",
+    product: "creator_yearly",
+    name: "Creator yearly",
+    price: "$6.67/mo",
+    priceNote: "billed $80 yearly",
+    billNote: "Save 17% vs twelve monthly payments",
     recommended: true,
-    body: "Recommended for steady monthly use.",
-    features: "15-minute max file · 5 files per batch · 500 files/month · 20 saved presets. Renews at $120/year — cancel anytime before renewal.",
+    body: "The same Creator allowances, billed once a year.",
+    features:
+      "30-minute max file · 5 files per batch · 150 runs/month · 20 saved presets · 24-bit WAV export. Renews at $80/year.",
   },
   {
     id: "studio-annual",
+    product: "studio_yearly",
     name: "Studio yearly",
-    price: "$20/mo",
-    priceNote: "billed $240 yearly",
-    billNote: "Save 17% vs the monthly price",
-    body: "Yearly Studio billing for regular studio workloads.",
-    features: "60-minute max file · 25 files per batch · 3000 files/month · 200 saved presets.",
+    price: "$12.50/mo",
+    priceNote: "billed $150 yearly",
+    billNote: "Save 17% vs twelve monthly payments",
+    body: "The same Studio allowances, billed once a year.",
+    features:
+      "90-minute max file · 20 files per batch · 600 runs/month · 200 saved presets · 24-bit WAV export. Renews at $150/year.",
   },
 ];
 
@@ -92,7 +95,6 @@ function Card({ card, cta }: { card: PlanCard; cta: string }) {
       <h3 className="ss-plan__name">{card.name}</h3>
       <p className="ss-plan__price">
         <span className="ss-plan__amount">{card.price}</span>
-        {card.strike ? <s className="ss-plan__strike">{card.strike}</s> : null}
       </p>
       {card.priceNote ? <p className="ss-plan__note">{card.priceNote}</p> : null}
       {card.billNote ? <p className="ss-plan__note ss-plan__note--badge">{card.billNote}</p> : null}
@@ -101,13 +103,12 @@ function Card({ card, cta }: { card: PlanCard; cta: string }) {
       {paid ? (
         <a
           className="ss-btn ss-btn-accent ss-btn--full"
-          href={CHECKOUT(card.id, card.offer)}
+          href={CHECKOUT(card.id)}
           data-shipsite-checkout
-          data-product={card.id}
+          data-product={card.product}
           data-shipsite-cta
           data-shipsite-moment="page"
-          data-shipsite-offer={card.offer}
-          data-offer={card.offer}
+          data-shipsite-offer={card.product}
           rel="nofollow"
         >
           {cta}
@@ -142,32 +143,6 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             <h2 className="ss-section__title">{plansSection?.title ?? "Plans"}</h2>
             <div className="ss-body"><div className="ss-flow">{plansSection?.body}</div></div>
             <PriceView where="pricing" />
-            <div className="ss-body" id="verify">
-              <h3>Check it yourself before you pay</h3>
-              <p>
-                The paid outcome is the free tool's own result, on longer audio. Open{" "}
-                <a href="/#tool">the free doubler</a>, press <strong>Try a sample</strong>, and
-                listen to the before/after: the same widening you get on a paid plan, on a file you
-                can verify in one play. Nothing about the processing changes when you pay — only how
-                much audio one run may carry:
-              </p>
-              <div className="ss-scroll">
-                <table>
-                  <thead>
-                    <tr><th>Plan</th><th>One file, per run</th><th>Files per batch</th><th>Runs / month</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>Free</td><td>up to 3:00</td><td>1</td><td>30</td></tr>
-                    <tr><td>Pro</td><td>up to 15:00</td><td>5</td><td>500</td></tr>
-                    <tr><td>Studio</td><td>up to 60:00</td><td>25</td><td>3000</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p>
-                These are the limits the tool itself enforces — a longer file is declined before
-                processing, on every tier, including paid ones.
-              </p>
-            </div>
             <BillingToggle
               monthlyLabel="Monthly billing"
               yearlyLabel="Yearly billing"
@@ -194,13 +169,15 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             <p className="ss-plan-fine">Prices are shown in US dollars.</p>
             <p className="ss-plan-fine">
               Cancelling and refunds: see{" "}
-              <a href="/pricing/#faq">Can I cancel a subscription without calling support?</a>{" "}
+              <a href="/pricing/#faq">How do I cancel a Vocal Doubler subscription?</a>{" "}
               and{" "}
-              <a href="/pricing/#faq">Are payments refundable after a renewal or monthly charge?</a>{" "}
+              <a href="/pricing/#faq">Can I request a refund for a charge?</a>{" "}
               — both answered in the FAQ below.
             </p>
           </section>
-          <CopySections sections={sections} />
+          <CopySections
+            sections={sections.map((s) => (s.id === "faq" ? { ...s, id: "faq-detail" } : s))}
+          />
           <CopyFaq faq={content.faq} />
           <Closing
             id="widen-again"

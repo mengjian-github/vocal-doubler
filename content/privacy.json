@@ -63,6 +63,11 @@
           "body": "You can block or delete cookies and site storage in your browser. Anonymous doubling still works, although sign-in or checkout sessions may require browser storage to function."
         }
       ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

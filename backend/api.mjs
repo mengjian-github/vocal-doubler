@@ -10,19 +10,19 @@ const readyDb = new WeakMap();
 
 const TIERS = {
   free: { name: "Free", checkout: "disabled",
-    limits: { usage_per_month: 30, max_file_seconds: 180, max_batch_files: 1, saved_presets: 0 } },
-  pro: { name: "Pro", price_usd: 12, period: "month", productEnv: "STRIPE_PRODUCT_PRO",
-    priceEnv: "STRIPE_PRICE_PRO", promoEnv: "STRIPE_PROMO_FIRST_MONTH", intro_usd: 5,
-    limits: { usage_per_month: 500, max_file_seconds: 900, max_batch_files: 5, saved_presets: 20 } },
-  "pro-annual": { name: "Pro", price_usd: 120, period: "year", productEnv: "STRIPE_PRODUCT_PRO",
-    priceEnv: "STRIPE_PRICE_PRO_ANNUAL",
-    limits: { usage_per_month: 500, max_file_seconds: 900, max_batch_files: 5, saved_presets: 20 } },
-  studio: { name: "Studio", price_usd: 24, period: "month", productEnv: "STRIPE_PRODUCT_STUDIO",
+    limits: { usage_per_month: 30, max_file_seconds: 300, max_batch_files: 1, saved_presets: 0 } },
+  creator: { name: "Creator", price_usd: 8, period: "month", productEnv: "STRIPE_PRODUCT_CREATOR",
+    priceEnv: "STRIPE_PRICE_CREATOR",
+    limits: { usage_per_month: 150, max_file_seconds: 1800, max_batch_files: 5, saved_presets: 20 } },
+  "creator-annual": { name: "Creator", price_usd: 80, period: "year", productEnv: "STRIPE_PRODUCT_CREATOR",
+    priceEnv: "STRIPE_PRICE_CREATOR_ANNUAL",
+    limits: { usage_per_month: 150, max_file_seconds: 1800, max_batch_files: 5, saved_presets: 20 } },
+  studio: { name: "Studio", price_usd: 15, period: "month", productEnv: "STRIPE_PRODUCT_STUDIO",
     priceEnv: "STRIPE_PRICE_STUDIO",
-    limits: { usage_per_month: 3000, max_file_seconds: 3600, max_batch_files: 25, saved_presets: 200 } },
-  "studio-annual": { name: "Studio", price_usd: 240, period: "year", productEnv: "STRIPE_PRODUCT_STUDIO",
+    limits: { usage_per_month: 600, max_file_seconds: 5400, max_batch_files: 20, saved_presets: 200 } },
+  "studio-annual": { name: "Studio", price_usd: 150, period: "year", productEnv: "STRIPE_PRODUCT_STUDIO",
     priceEnv: "STRIPE_PRICE_STUDIO_ANNUAL",
-    limits: { usage_per_month: 3000, max_file_seconds: 3600, max_batch_files: 25, saved_presets: 200 } },
+    limits: { usage_per_month: 600, max_file_seconds: 5400, max_batch_files: 20, saved_presets: 200 } },
 };
 
 function json(body, status = 200, headers = {}) {
@@ -320,7 +320,7 @@ async function handleCheckout(request, env) {
   await ensureTables(env);
 
   const orderId = "ord_" + crypto.randomUUID().replace(/-/g, "");
-  const useIntro = tierId === "pro" && funnel.offer !== "none";
+  const useIntro = false;
   const params = {
     mode: "subscription",
     "line_items[0][price]": env[tier.priceEnv] || "",

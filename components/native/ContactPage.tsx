@@ -19,10 +19,19 @@ export function ContactPage({ content, config }: NativeRouteProps) {
           <p className="ss-lead">{inline(content.heroText)}</p>
         </Container>
         <Section id="write" title={t.contactFormTitle} lead={t.contactFormLead} band>
-          <ContactForm t={t} />
+          <div className="ss-contact-row">
+            <div className="ss-contact-form">
+              <ContactForm t={t} />
+            </div>
+            <div className="ss-contact-side">
+              <CopySections sections={content.sections.slice(0, 1)} />
+            </div>
+          </div>
+          <div className="ss-contact-limits">
+            <CopySections sections={content.sections.slice(1)} />
+          </div>
         </Section>
         <Container className="ss-copy">
-          <CopySections sections={content.sections} />
           <CopyFaq faq={content.faq} />
           <Closing
             id="widen-again"

@@ -1,20 +1,29 @@
 /* The site's own tokens and look, layered on app/frame.css (the kit's lines,
-// spacing, type scale and control sizes, read-only). One palette, one type
-// treatment, one radius; every page and the chrome read from here.
+// spacing, type scale and control sizes, read-only) and the design stage's
+// recipe (components/native/recipe-styles.ts). One palette — midnight
+// control room in dark plum, one crimson accent — one type treatment
+// (Space Grotesk headings, Inter body), one radius; every page and the
+// chrome read from here.
 
 :root {
-  --background: #0e1a1b;
-  --surface: #ffffff;
-  --surface-alt: #f1f4f2;
-  --text: #12211f;
-  --text-on-dark: #f2f5f4;
-  --accent: #f2a03d;
-  --accent-ink: #1a1206;
-  --secondary: #17302e;
-  --line: #2a4441;
+  --background: #1b1420;
+  --surface: #271b2f;
+  --surface-alt: #31223b;
+  --text: #f2ecf0;
+  --text-dim: #9a8fa6;
+  --text-on-dark: #f2ecf0;
+  --text-on-light: #f2ecf0;
+  --accent: #e5484d;
+  --accent-press: #c93a3f;
+  --accent-active: #b43236;
+  --accent-ink: #1b1420;
+  --on-accent: #1b1420;
+  --secondary: #31223b;
+  --line: #5c4a68;
+  --line-strong: #8a7596;
   --radius: 14px;
   --radius-control: 9px;
-  --font-heading: "Instrument Sans", system-ui, sans-serif;
+  --font-heading: "Space Grotesk", Inter, system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
 }
 
@@ -33,6 +42,8 @@ h2,
 h3,
 h4 {
   font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: inherit;
   text-wrap: balance;
 }
@@ -42,19 +53,24 @@ p {
 }
 
 a {
-  color: var(--accent);
+  color: var(--text);
   text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--text);
+  color: var(--accent);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* The header and footer sit on the page ground with the brand's own rule;
    links are spaced, not stretched. */
 .ss-header {
   background: var(--background);
-  color: var(--text-on-dark);
+  color: var(--text);
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
@@ -63,7 +79,7 @@ a:hover {
 
 .ss-header a,
 .ss-header summary {
-  color: var(--text-on-dark);
+  color: var(--text);
 }
 
 .ss-header a:hover,
@@ -78,13 +94,13 @@ a:hover {
 }
 
 .ss-footer {
-  background: var(--secondary);
-  color: var(--text-on-dark);
+  background: var(--surface);
+  color: var(--text-dim);
   border-top: 1px solid var(--line);
 }
 
 .ss-footer a {
-  color: var(--text-on-dark);
+  color: var(--text);
 }
 
 .ss-footer a:hover {
@@ -109,60 +125,81 @@ a:hover {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  color: var(--text-on-light);
+  color: var(--text);
 }
 
 .ss-drop {
-  border: 2px dashed var(--line);
+  border: 2px dashed var(--line-strong);
   border-radius: var(--radius-control);
   background: var(--surface-alt);
   min-height: 12rem;
 }
 
-.ss-drop[data-over] {
+.ss-drop[data-over],
+.ss-drop.is-dragover {
   border-color: var(--accent);
-  background: #fdf3e6;
+  border-style: solid;
+  background: var(--surface);
 }
 
 .ss-primary {
   background: var(--accent);
   color: var(--on-accent);
-  border: 1px solid var(--accent);
+  border: 0;
   border-radius: var(--radius-control);
   font-family: var(--font-heading);
   font-weight: 600;
-  min-height: 48px;
+  min-height: 52px;
 }
 
 .ss-primary:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: #e08f2b;
-  border-color: #e08f2b;
-  color: var(--on-accent);
+  background: var(--accent-press);
 }
 
 .ss-primary:active:not(:disabled):not([aria-disabled="true"]) {
-  background: #c97c1f;
-  border-color: #c97c1f;
+  background: var(--accent-active);
+  transform: translateY(1px);
 }
 
 .ss-primary:disabled,
 .ss-primary[aria-disabled="true"] {
-  background: #e7d3b4;
-  border-color: #d9c4a3;
-  color: #6a5533;
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .ss-secondary {
-  background: var(--surface);
-  color: var(--text-on-light);
-  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--line);
   border-radius: var(--radius-control);
-  min-height: 44px;
+  font-weight: 600;
+  min-height: 48px;
 }
 
-.ss-secondary:hover {
+.ss-secondary:hover:not([aria-disabled="true"]):not(:disabled) {
   background: var(--surface-alt);
-  border-color: var(--secondary);
+  border-color: var(--text);
+}
+
+.ss-secondary:active:not([aria-disabled="true"]):not(:disabled) {
+  background: var(--surface);
+}
+
+.ss-secondary:disabled,
+.ss-secondary[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ss-quiet {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ss-quiet:hover {
+  color: var(--accent);
 }
 
 .ss-field-label {
@@ -172,11 +209,17 @@ a:hover {
 .ss-field input,
 .ss-field select,
 .ss-field textarea {
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: var(--radius-control);
-  background: var(--surface);
-  color: var(--text-on-light);
-  min-height: 44px;
+  background: var(--surface-alt);
+  color: var(--text);
+  min-height: 48px;
+}
+
+.ss-field input:hover,
+.ss-field select:hover,
+.ss-field textarea:hover {
+  border-color: var(--text);
 }
 
 .ss-field input:focus-visible,
@@ -192,19 +235,157 @@ a:focus-visible {
 
 /* Sections: one seam, told apart by a tone step, no divider rules. */
 .ss-band {
-  background: var(--surface-alt);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .ss-plan {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  color: var(--text-on-light);
+  color: var(--text);
 }
 
 .ss-plan[data-featured] {
   border-color: var(--accent);
   border-width: 2px;
+}
+
+/* Pricing: the billing toggle, the plan cards side by side, the fine print. */
+.ss-billing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+
+.ss-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.ss-toggle:hover {
+  border-color: var(--accent);
+}
+
+.ss-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ss-toggle-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.ss-toggle-on:hover {
+  background: var(--accent-press);
+}
+
+.ss-toggle-note {
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.ss-toggle-on .ss-toggle-note {
+  color: var(--on-accent);
+}
+
+.ss-plan-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.ss-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 20px;
+}
+
+.ss-plan--reco {
+  border-color: var(--accent);
+  border-width: 2px;
+}
+
+.ss-plan__reco-note {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.ss-plan__name {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.ss-plan__price {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ss-plan__amount {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ss-plan__note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted, #b9aec4);
+}
+
+.ss-plan__note--badge {
+  font-weight: 600;
+}
+
+.ss-plan__body {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.ss-plan-features {
+  margin: 4px 0 8px;
+  font-size: 0.9rem;
+  color: var(--muted, #b9aec4);
+  flex: 1;
+}
+
+.ss-plan-fine {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted, #b9aec4);
+}
+
+.ss-plan-fine a {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .ss-plan-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .ss-faq-item {
@@ -216,27 +397,39 @@ a:focus-visible {
 }
 
 .ss-closing {
-  background: var(--secondary);
-  color: var(--text-on-dark);
+  background: var(--surface-alt);
+  color: var(--text);
 }
 
-/* The doubler's dropzone sits on a light surface (surface-alt), so its title takes the
-   config's dark ink instead of the on-dark near-white it inherits from the frame layer. */
+.ss-closing a {
+  color: var(--text);
+}
+
+.ss-closing a:hover {
+  color: var(--accent);
+}
+
+.ss-field-label {
+  color: inherit;
+}
+
+/* The doubler's dropzone sits on the tool's surface, so its title takes the
+   page ink it inherits from the frame layer. */
 .vd-dropzone__title {
-  color: #12211f;
+  color: var(--text);
 }
 
-/* The tool is one bounded work area: a single bordered card on a light surface
-   with dark ink, so every control reads as part of the same panel on mobile and desktop. */
+/* The tool is one bounded work area: a single bordered card on the dark plum
+   surface, so every control reads as part of the same panel on mobile and desktop. */
 .vd-tool {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   width: 100%;
-  background: #ffffff;
-  color: #12211f;
-  border: 1px solid #c6d3cf;
-  border-radius: var(--radius-control, 9px);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
   padding: clamp(1rem, 2.4vw, 1.5rem);
   box-sizing: border-box;
   text-align: left;
@@ -257,10 +450,10 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #17302e;
+  color: var(--text);
 }
 .vd-dropzone__meta {
-  color: #3b524e;
+  color: var(--text-dim);
   font-size: 0.875rem;
 }
 .vd-settings {
@@ -275,8 +468,8 @@ a:focus-visible {
   gap: 0.5rem;
   margin-block-start: 0.4rem;
 }
-/* Preset and format chips are secondary choice controls: outline when off,
-   deep teal with an amber ring when on — never filled primary buttons. */
+/* Preset and format chips are secondary choice controls: outline on the dark
+   surface when off, a crimson ring when on — never filled primary buttons. */
 .vd-chip {
   appearance: none;
   display: inline-flex;
@@ -290,48 +483,49 @@ a:focus-visible {
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
-  color: #12211f;
-  background-color: #f1f4f2;
-  border: 1.5px solid #8aa39e;
+  color: var(--text);
+  background-color: var(--surface-alt);
+  border: 1.5px solid var(--line);
   border-radius: 999px;
   box-shadow: none;
   transition: none;
 }
 .vd-chip:hover {
-  background-color: #e3ece8;
-  border-color: #17302e;
+  border-color: var(--text);
 }
 .vd-chip.is-on,
 .vd-chip[aria-checked="true"] {
-  color: #12211f;
-  background-color: #e3ece8;
-  border-color: #17302e;
-  box-shadow: 0 0 0 2px #f2a03d;
+  color: var(--text);
+  background-color: var(--surface-alt);
+  border-color: var(--text);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 .vd-chip.is-on:hover,
 .vd-chip[aria-checked="true"]:hover {
-  color: #12211f;
-  background-color: #d7e3de;
-  border-color: #17302e;
+  background-color: var(--surface);
+  border-color: var(--text);
 }
 .vd-chip:focus-visible {
-  outline: 3px solid #1d6f63;
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 .vd-range {
   width: 100%;
-  accent-color: #17302e;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 .vd-more {
-  border-block-start: 1px solid #dbe4e1;
+  border-block-start: 1px solid var(--line);
   padding-block-start: 0.6rem;
 }
 .vd-more > summary {
   cursor: pointer;
   font-weight: 600;
-  color: #17302e;
+  color: var(--text);
   padding-block: 0.25rem;
+}
+.vd-more > summary:hover {
+  color: var(--accent);
 }
 .vd-more__body {
   padding-block-start: 0.6rem;
@@ -342,36 +536,36 @@ a:focus-visible {
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  background: #f1f4f2;
-  border-radius: var(--radius-control, 9px);
+  background: var(--surface-alt);
+  border-radius: var(--radius-control);
 }
 .vd-progress__bar {
   display: block;
   block-size: 0.4rem;
   min-inline-size: 1rem;
-  background: #17302e;
+  background: var(--accent);
   border-radius: 999px;
 }
 .vd-progress__text {
   font-size: 0.875rem;
-  color: #17302e;
+  color: var(--text);
 }
 .vd-result {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
   padding: 1rem 1.1rem;
-  background: #f1f4f2;
-  color: #12211f;
-  border: 1px solid #b7c7c3;
-  border-radius: var(--radius-control, 9px);
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
 }
 .vd-result__title {
   font-size: 1.15rem;
-  color: #12211f;
+  color: var(--text);
 }
 .vd-result__meta {
-  color: #2c423e;
+  color: var(--text-dim);
   font-size: 0.925rem;
   margin: 0.2rem 0 0;
 }
@@ -381,7 +575,7 @@ a:focus-visible {
 .vd-result__feedback {
   margin: 0;
   font-size: 0.875rem;
-  color: #2c423e;
+  color: var(--text-dim);
 }
 .vd-player {
   display: flex;
@@ -397,39 +591,47 @@ a:focus-visible {
   block-size: 2.75rem;
   flex: 0 0 auto;
   border-radius: 50%;
-  border: 1px solid #17302e;
-  background: #17302e;
-  color: #ffffff;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
   cursor: pointer;
+}
+.vd-player__button:hover {
+  background: var(--accent-press);
+  border-color: var(--accent-press);
 }
 .vd-player__seek {
   flex: 1 1 10rem;
   min-inline-size: 0;
-  accent-color: #17302e;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 .vd-field__error {
-  color: #a1261d;
+  color: var(--accent);
   font-weight: 600;
 }
+/* The in-tool offer card: the tool's own surface lifted one tone step, the
+   crimson edge carrying it, dark plum ink on the accent button. */
 .vd-limit {
   display: grid;
   gap: 0.75rem;
   max-inline-size: 80ch;
   padding: 1.25rem;
-  border: 1px solid #17302e;
-  border-radius: 0.75rem;
-  background: #f6f3ec;
-  color: #17302e;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  color: var(--text);
 }
 .vd-limit__title {
   margin: 0;
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-weight: 600;
   font-size: 1.125rem;
 }
 .vd-limit p {
   margin: 0;
   max-inline-size: 72ch;
+  color: var(--text-dim);
 }
 .vd-limit__actions {
   display: flex;
@@ -442,11 +644,14 @@ a:focus-visible {
   border: 0;
   background: none;
   padding: 0;
-  color: #17302e;
+  color: var(--text);
   font: inherit;
   font-weight: 600;
   text-decoration: underline;
   cursor: pointer;
+}
+.vd-link:hover {
+  color: var(--accent);
 }
 
 @media (max-width: 640px) {
@@ -455,28 +660,9 @@ a:focus-visible {
   }
 }
 
-/* A light section band (surface-alt) needs dark ink: the on-dark near-white inherited
-   from the dark page ground measured 1.00:1 there and was invisible to a reader.
-   (--text is near-white in the injected recipe layer, so use the on-light ink.) */
-.ss-band {
-  color: var(--text-on-light, #12211f);
-}
-/* The dark closing band keeps the on-dark ink its surface was painted for. */
-.ss-band.ss-closing {
-  color: var(--text-on-dark, #f2f5f4);
-}
-.ss-field-label {
-  color: inherit;
-}
-
-.ss-closing a {
-  color: var(--accent);
-}
-
 /* One reading measure for body text: paragraphs and list items keep a
-   45-90 character line (A3/A9/A16/A22/A26/A29), whatever container they
-   sit in. Frames set 880px for leads; body copy inside wider sections
-   follows the same measure. */
+   45-90 character line, whatever container they sit in. Frames set 880px
+   for leads; body copy inside wider sections follows the same measure. */
 .ss-section .ss-body :where(p, li),
 .ss-tool .ss-body :where(p, li) {
   max-inline-size: 72ch;
@@ -489,8 +675,8 @@ a:focus-visible {
   top: 0.5rem;
   z-index: 60;
   padding: 0.5rem 1rem;
-  background: var(--ss-accent, #17302e);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   border-radius: 0.25rem;
 }
 .ss-skip:focus {
@@ -518,4 +704,300 @@ a:focus-visible {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Contact page: form and guidance side by side, limits directly below. */
+.ss-contact-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.ss-contact-side .ss-section-title,
+.ss-contact-limits .ss-section-title {
+  margin-top: 0;
+}
+.ss-contact-limits {
+  margin-top: 2.5rem;
+}
+@media (max-width: 900px) {
+  .ss-contact-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* Buttons: one family for links and buttons across the chrome and the pages.
+   Quiet secondary fill at rest, crimson filled accent for the one primary. */
+.ss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: 0 1.1rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line-strong);
+  background: var(--secondary);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.ss-btn:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+  border-color: var(--accent);
+}
+.ss-btn:active {
+  background: var(--surface);
+  border-color: var(--accent-active);
+}
+.ss-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.ss-btn[aria-disabled="true"],
+.ss-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.ss-btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.ss-btn-accent:hover {
+  background: var(--accent-press);
+  border-color: var(--accent-press);
+  color: var(--on-accent);
+}
+.ss-btn-accent:active {
+  background: var(--accent-active);
+  border-color: var(--accent-active);
+}
+.ss-btn--full {
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+.ss-btn-sm {
+  min-block-size: 44px;
+  padding: 0 0.9rem;
+  font-size: 0.9rem;
+}
+
+/* The header's "More" menu: quiet summary, floating panel with the remaining pages. */
+.ss-menu {
+  position: relative;
+}
+.ss-menu > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.ss-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.ss-menu > summary::after {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline-start: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.ss-menu[open] > summary::after {
+  transform: translateY(1px) rotate(225deg);
+}
+.ss-menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-inline-size: 12rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.4);
+}
+.ss-menu-panel a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 0 0.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.ss-menu-panel a:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.ss-menu-panel a[aria-current="page"] {
+  color: var(--accent);
+}
+
+/* Footer layout: brand on the left, link groups right, fine print beneath. */
+.ss-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.ss-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 2.5rem 1.5rem;
+}
+.ss-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+}
+.ss-footer-links h3 {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+}
+.ss-footer-fine {
+  margin: 0;
+  padding-block: 1rem 2rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  border-top: 1px solid var(--line);
+}
+.ss-footer-fine a {
+  color: var(--text);
+}
+@media (max-width: 700px) {
+  .ss-footer-top {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .ss-footer-links {
+    gap: 1.5rem 2rem;
+  }
+}
+
+/* Header: one row at every width. The account control reads as a quiet
+   secondary next to the primary action, and the primary hides on narrow
+   phones where brand, account and the drawer are the row. */
+.ss-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+}
+.ss-header-actions [data-shipsite-account] {
+  display: flex;
+  align-items: center;
+}
+.ss-header-actions [data-shipsite-account] > button,
+.ss-header-actions [data-shipsite-account] > a {
+  background: transparent !important;
+  color: var(--text) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+}
+.ss-header-actions [data-shipsite-account] > button:hover,
+.ss-header-actions [data-shipsite-account] > a:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+@media (max-width: 600px) {
+  .ss-header-actions > a.ss-btn {
+    display: none;
+  }
+}
+
+/* Document-style pages: the lead sits clear of the h1. */
+.ss-doc .ss-lead {
+  margin-block-start: 0.75rem;
+  max-width: 62ch;
+}
+
+/* Contact: the guidance beside the form starts on the form's top line. */
+.ss-contact-row {
+  align-items: start;
+}
+.ss-contact-side .ss-section:first-child,
+.ss-contact-side .ss-section:first-child > :first-child {
+  margin-top: 0;
+}
+
+/* ---- Pass fixes: contrast, borders, shadows, duplicate-free anchors ---- */
+.ss-btn-accent,
+.ss-header a.ss-btn-accent,
+.ss-header a.ss-btn-accent:hover,
+.ss-header a.ss-btn-accent:active,
+.vd-button--primary {
+  background: #bd3237;
+  border-color: #bd3237;
+  color: #ffffff;
+}
+.ss-btn-accent:hover,
+.ss-header a.ss-btn-accent:hover,
+.vd-button--primary:hover {
+  background: #a5292e;
+  border-color: #a5292e;
+  color: #ffffff;
+}
+.ss-btn-accent:active,
+.vd-button--primary:active {
+  background: #8f2327;
+  border-color: #8f2327;
+}
+.ss-plan__reco-note,
+a[aria-current="page"] {
+  color: #ff9c9f;
+}
+.ss-footer-fine a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* Separate bands by tone, not hairline rules. */
+.ss-header,
+.ss-hero.ss-lines,
+.ss-footer,
+.ss-footer-fine,
+.vd-more,
+.ss-faq-item,
+.ss-faq-q {
+  border-top: 0;
+  border-bottom: 0;
+}
+.ss-footer {
+  background: var(--surface);
+}
+/* Shadows only on what really floats, and only while open. */
+.ss-menu-panel {
+  box-shadow: none;
+}
+.ss-menu[open] > .ss-menu-panel {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.4);
+}
+.ss-header-drop {
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+.vd-chip.is-on {
+  box-shadow: none;
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
