@@ -162,14 +162,18 @@ async function stripeCall(env, path, params, method = "POST") {
 }
 
 // Grant a paid plan from a verified order, atomically and idempotently.
-async function grantPlan(env, order) {
-  await ensureTables(env);
-  await env.DB.prepare(
+function grantPlanStmt(env, order) {
+  return env.DB.prepare(
     `INSERT INTO shipsite_plans (user_sub,tier,status,period,runs_used,runs_reset_at,updated_at)
      VALUES (?,?,?,?,0,?,datetime('now'))
      ON CONFLICT(user_sub) DO UPDATE SET tier=excluded.tier, status=excluded.status,
        period=excluded.period, updated_at=datetime('now')`
-  ).bind(order.user_sub, order.tier, "active", order.period, nextResetIso()).run();
+  ).bind(order.user_sub, order.tier, "active", order.period, nextResetIso());
+}
+
+async function grantPlan(env, order) {
+  await ensureTables(env);
+  await grantPlanStmt(env, order).run();
 }
 
 async function endPlan(env, userSub) {
@@ -200,16 +204,32 @@ export async function fulfillStripeEvent(event, env) {
     const order = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE id=?").bind(orderId).first();
     if (!order || order.status === "paid" || order.status === "refunded") return { handled: true, already: true };
     const paid = object.payment_status === "paid" || object.status === "complete";
-    await env.DB.prepare(
-      `UPDATE shipsite_orders SET status=?, stripe_session_id=?, stripe_subscription_id=?, stripe_customer_id=?, updated_at=datetime('now') WHERE id=?`
-    ).bind(paid ? "paid" : "pending", object.id || null, object.subscription || null, object.customer || null, orderId).run();
-    if (paid && order.user_sub) {
-      await grantPlan(env, order);
-      await writeEvent(env, "purchase", "/api/pay/webhook", {
-        plan: order.tier, amount_usd: order.amount_usd, order_id: await sha256Hex(orderId), test: !event.livemode,
-      });
+    if (paid) {
+      // Verify the provider session against the saved checkout before granting anything.
+      if (metadata.shipsite_tier_id && metadata.shipsite_tier_id !== order.tier) return { handled: false, reason: "tier_mismatch" };
+      if (typeof object.amount_total === "number" && Number(order.amount_usd) !== Math.round(object.amount_total / 100)) {
+        return { handled: false, reason: "amount_mismatch" };
+      }
+      if (!object.customer) return { handled: false, reason: "no_customer" };
+      if (order.stripe_customer_id && order.stripe_customer_id !== object.customer) return { handled: false, reason: "buyer_mismatch" };
+      // Commit the receipt and the access grant in one atomic transaction; a failure
+      // throws so the receiver answers retryable and Stripe re-delivers the event.
+      const stmts = [env.DB.prepare(
+        `UPDATE shipsite_orders SET status='paid', stripe_session_id=?, stripe_subscription_id=?, stripe_customer_id=?, updated_at=datetime('now') WHERE id=?`
+      ).bind(object.id || null, object.subscription || null, object.customer || null, orderId)];
+      if (order.user_sub) stmts.push(grantPlanStmt(env, order));
+      await env.DB.batch(stmts);
+      try {
+        await writeEvent(env, "purchase", "/api/pay/webhook", {
+          plan: order.tier, amount_usd: order.amount_usd, order_id: await sha256Hex(orderId), test: !event.livemode,
+        });
+      } catch { /* analytics only — never hold fulfillment hostage */ }
+      return { handled: true, granted: paid && Boolean(order.user_sub) };
     }
-    return { handled: true, granted: paid && Boolean(order.user_sub) };
+    await env.DB.prepare(
+      `UPDATE shipsite_orders SET status='pending', stripe_session_id=?, stripe_subscription_id=?, stripe_customer_id=?, updated_at=datetime('now') WHERE id=?`
+    ).bind(object.id || null, object.subscription || null, object.customer || null, orderId).run();
+    return { handled: true, granted: false };
   }
 
   if (type === "customer.subscription.deleted" || type === "customer.subscription.canceled") {
@@ -365,19 +385,39 @@ async function handleReturn(request, env) {
     return Response.redirect(`${url.origin}/pricing/?checkout=error`, 302);
   }
   await ensureTables(env);
-  const order = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE id=?").bind(orderId).first();
+  let order;
+  try {
+    order = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE id=?").bind(orderId).first();
+  } catch {
+    // D1 unavailable: treat as pending so the signed webhook remains the grant path.
+    if (wantsJson(request)) return json({ status: "pending", plan: null, paid: false });
+    return Response.redirect(`${url.origin}/pricing/?checkout=pending`, 302);
+  }
   if (!order || order.stripe_session_id && order.stripe_session_id !== sessionId) {
     return Response.redirect(`${url.origin}/pricing/?checkout=error`, 302);
   }
   const session = await stripeCall(env, `checkout/sessions/${sessionId}`, {}, "GET");
-  const paid = session && !session.error && (session.payment_status === "paid" || session.status === "complete");
+  let paid = session && !session.error && (session.payment_status === "paid" || session.status === "complete");
   if (paid) {
-    await env.DB.prepare(
-      `UPDATE shipsite_orders SET status='paid', stripe_session_id=?, stripe_subscription_id=?, stripe_customer_id=?, updated_at=datetime('now') WHERE id=? AND status='pending'`
-    ).bind(sessionId, session.subscription || null, session.customer || null, orderId).run();
-    if (order.user_sub) {
-      const plan = await env.DB.prepare("SELECT status FROM shipsite_plans WHERE user_sub=?").bind(order.user_sub).first();
-      if (!plan || plan.status !== "active" || true) await grantPlan(env, order); // idempotent upsert
+    // Verify this session belongs to this project's saved order before granting.
+    const meta = session.metadata || {};
+    if (meta.order_id !== orderId || meta.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) {
+      return Response.redirect(`${url.origin}/pricing/?checkout=error`, 302);
+    }
+    try {
+      // Commit the paid order and the plan grant atomically; on failure the order
+      // stays pending and the signed webhook grants instead.
+      const update = env.DB.prepare(
+        `UPDATE shipsite_orders SET status='paid', stripe_session_id=?, stripe_subscription_id=?, stripe_customer_id=?, updated_at=datetime('now') WHERE id=? AND status='pending'`
+      ).bind(sessionId, session.subscription || null, session.customer || null, orderId);
+      if (order.user_sub) {
+        await env.DB.batch([update, grantPlanStmt(env, order)]);
+      } else {
+        await update.run();
+      }
+    } catch {
+      // Leave the order pending; the webhook is the retryable path.
+      paid = false;
     }
   }
   const backTo = safeSitePath(order.return_to, "/pricing/");
@@ -405,8 +445,20 @@ async function handleWebhook(request, env) {
   if (!verified) return json({ error: "invalid_signature" }, 400);
   let event;
   try { event = JSON.parse(bodyText); } catch { return json({ error: "invalid_body" }, 400); }
+  // Fulfillment must be committed before acknowledging: any failure here answers
+  // 500 so the provider re-delivers and the grant is retried (never lost).
+  let outcome;
   try {
-    await fulfillStripeEvent(event, env);
+    outcome = await fulfillStripeEvent(event, env);
+  } catch {
+    return json({ error: "retryable_fulfillment_failure" }, 500);
+  }
+  if (outcome && outcome.handled === false) {
+    // Verified but conflicting with the saved checkout (project, tier, amount, buyer):
+    // acknowledge without side effects and leave the order ungranted.
+    return json({ received: true, rejected: outcome.reason || "mismatch" }, 200);
+  }
+  try {
     if (event?.type === "checkout.session.completed" && event?.data?.object?.metadata?.shipsite_project_id === env.SHIPSITE_PROJECT_ID) {
       // checkout_completed is written once, after verified payment (orders.md).
       const obj = event.data.object;

@@ -29,6 +29,7 @@ type PlanCard = {
   offer?: string;
   recommended?: boolean;
   body: string;
+  features?: string;
 };
 
 const FREE_CARD: PlanCard = {
@@ -49,12 +50,15 @@ const MONTHLY_CARDS: PlanCard[] = [
     billNote: "New customers only",
     offer: "pro-first-month",
     body: "For solo singers and home recording projects.",
+    features:
+      "15-minute max file · 5 files per batch · 500 files/month · 20 saved presets. After the $5 first month the plan renews at $12/month — cancel anytime before renewal. Checkout requires signing in, then continues straight to Stripe checkout.",
   },
   {
     id: "studio",
     name: "Studio",
     price: "$24/mo",
     body: "For producers handling many takes, long sessions or frequent recording batches.",
+    features: "60-minute max file · 25 files per batch · 3000 files/month · 200 saved presets.",
   },
 ];
 
@@ -67,6 +71,7 @@ const YEARLY_CARDS: PlanCard[] = [
     billNote: "Save 17% vs the monthly price",
     recommended: true,
     body: "Recommended for steady monthly use.",
+    features: "15-minute max file · 5 files per batch · 500 files/month · 20 saved presets. Renews at $120/year — cancel anytime before renewal.",
   },
   {
     id: "studio-annual",
@@ -75,6 +80,7 @@ const YEARLY_CARDS: PlanCard[] = [
     priceNote: "billed $240 yearly",
     billNote: "Save 17% vs the monthly price",
     body: "Yearly Studio billing for regular studio workloads.",
+    features: "60-minute max file · 25 files per batch · 3000 files/month · 200 saved presets.",
   },
 ];
 
@@ -91,6 +97,7 @@ function Card({ card, cta }: { card: PlanCard; cta: string }) {
       {card.priceNote ? <p className="ss-plan__note">{card.priceNote}</p> : null}
       {card.billNote ? <p className="ss-plan__note ss-plan__note--badge">{card.billNote}</p> : null}
       <p className="ss-plan__body">{inline(card.body)}</p>
+      {card.features ? <p className="ss-plan-features">{card.features}</p> : null}
       {paid ? (
         <a
           className="ss-btn ss-btn-accent ss-btn--full"
@@ -152,7 +159,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                   <tbody>
                     <tr><td>Free</td><td>up to 3:00</td><td>1</td><td>30</td></tr>
                     <tr><td>Pro</td><td>up to 15:00</td><td>5</td><td>500</td></tr>
-                    <tr><td>Studio</td><td>up to 60:00</td><td>5</td><td>3000</td></tr>
+                    <tr><td>Studio</td><td>up to 60:00</td><td>25</td><td>3000</td></tr>
                   </tbody>
                 </table>
               </div>

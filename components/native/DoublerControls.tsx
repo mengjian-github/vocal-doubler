@@ -592,6 +592,13 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
           </div>
 
           <p className="vd-result__note">{t.compareHint}</p>
+
+          {fileSource.current === "own" ? (
+            <p className="vd-result__feedback">
+              How did the doubled vocal sound?{" "}
+              <a className="vd-link" href="/contact/">Send feedback</a>
+            </p>
+          ) : null}
         </div>
       ) : null}
     </div>

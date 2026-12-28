@@ -378,6 +378,11 @@ a:focus-visible {
 .vd-result__audio {
   display: none;
 }
+.vd-result__feedback {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #2c423e;
+}
 .vd-player {
   display: flex;
   flex-wrap: wrap;
