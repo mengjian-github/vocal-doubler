@@ -15,7 +15,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
       <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool id="tool" title={content.h1} intro={content.heroText}>
-          <DoublerControls t={t} id="tool" />
+          <DoublerControls t={t} id="tool" sampleSrc="/audio/sample-vocal-take.wav" sampleName="sample-vocal-take.wav" />
         </HeroTool>
         <div className="ss-copy">
           <CopySections

@@ -6,420 +6,319 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Vocal Doubler — Double Your Vocals Online, Free",
-    "description": "Free browser vocal doubler with Tight, Natural and Wide presets, mono compatibility check and stereo WAV export. No install, sign-in or audio upload.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Vocal Doubler",
-    "role": "tool",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:017be43cf16d2e2aa646602a634d919b7ebb9bcd22024a9891606287ed930307",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Vocal Doubler Pricing — Free and Paid Plans",
-    "description": "Compare Vocal Doubler's free browser tool with Creator and Studio plans, including monthly and yearly billing, file limits, batch sizes and 24-bit WAV export.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "a69f2ab6031211743e6199ce1ca3ab233157250db8cc41a307d5389ecf7b2631",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:3e457697038f8226c1090319f82c966e9747b6e26492eca02d99d8d8adb4a40b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Vocal Doubler Contact — Send a Message",
-    "description": "Contact Vocal Doubler about a wrong audio result, a missing feature, billing, privacy or data deletion. Include the details that let us check your message.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "590be7d35075fffa649d24f85348c54191136063bdc74a65cfc616126d68ce29",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:dda54e11a51e28c585ae2426dd3032a3f3f7c1f7116d4b54fb04e4bb26e8c357",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Vocal Doubler Privacy Policy — Local Audio",
-    "description": "How Vocal Doubler handles local audio, browser storage, accounts, support messages and payment data, plus how to request deletion.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "3b39449b9c6523aabe508efc100e8692d8e8fcfc38f3707400ea7e782575f8ad",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:d79cf64bfc1b2072b64d4980f0e72596df44f2d6c4dcd57fe83f201849e555ec",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Vocal Doubler Terms of Use — Site Rules",
-    "description": "The terms governing Vocal Doubler's browser audio tool, user-owned recordings, paid plans, acceptable use and independent operation.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5d5aada741fe5e68e2e1bf896ea62b04fbb08e5610b9acf3cd113adb2b24b355",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:7ddf81e344d9064f25a8dd83ae343f4575c6e22b07791630a12e72ef50b03648",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Vocal Doubler Cookie Policy — Browser Storage",
-    "description": "What cookies and browser storage Vocal Doubler uses for sessions, security and checkout, and how to control them in your browser.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1ed725b9bdf03885d98a95a894fec44cf1a305545a386fd40fe195439152c405",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:953f294b471d96aa625632384cd2b8867defb101df7f3e45af3134f7918459a3",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Vocal Doubler Refund Policy — Requests and Cancellation",
-    "description": "How to cancel a Vocal Doubler subscription, what happens to paid time after cancellation and how to ask us to review a refund request.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "69ee944a6d5eaf8d9694c2639a7143955138139f84fa7cea728a03b076ade47f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:20c0fc5d8299591174f078dc2de2b2dbb40ebdbcf8703707910ef8f60a2d54c6",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Vocal Doubler — Double Your Vocals Online, Free",
+      "description": "Free browser vocal doubler with Tight, Natural and Wide presets, mono compatibility check and stereo WAV export. No install, sign-in or audio upload.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Vocal Doubler",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:017be43cf16d2e2aa646602a634d919b7ebb9bcd22024a9891606287ed930307",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Vocal Doubler Pricing — Free and Paid Plans",
+      "description": "Compare Vocal Doubler's free browser tool with Creator and Studio plans, including monthly and yearly billing, file limits, batch sizes and 24-bit WAV export.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "a69f2ab6031211743e6199ce1ca3ab233157250db8cc41a307d5389ecf7b2631",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:3e457697038f8226c1090319f82c966e9747b6e26492eca02d99d8d8adb4a40b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Vocal Doubler Contact — Send a Message",
+      "description": "Contact Vocal Doubler about a wrong audio result, a missing feature, billing, privacy or data deletion. Include the details that let us check your message.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "590be7d35075fffa649d24f85348c54191136063bdc74a65cfc616126d68ce29",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:dda54e11a51e28c585ae2426dd3032a3f3f7c1f7116d4b54fb04e4bb26e8c357",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Vocal Doubler Privacy Policy — Local Audio",
+      "description": "How Vocal Doubler handles local audio, browser storage, accounts, support messages and payment data, plus how to request deletion.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3b39449b9c6523aabe508efc100e8692d8e8fcfc38f3707400ea7e782575f8ad",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d79cf64bfc1b2072b64d4980f0e72596df44f2d6c4dcd57fe83f201849e555ec",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Vocal Doubler Terms of Use — Site Rules",
+      "description": "The terms governing Vocal Doubler's browser audio tool, user-owned recordings, paid plans, acceptable use and independent operation.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5d5aada741fe5e68e2e1bf896ea62b04fbb08e5610b9acf3cd113adb2b24b355",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7ddf81e344d9064f25a8dd83ae343f4575c6e22b07791630a12e72ef50b03648",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Vocal Doubler Cookie Policy — Browser Storage",
+      "description": "What cookies and browser storage Vocal Doubler uses for sessions, security and checkout, and how to control them in your browser.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1ed725b9bdf03885d98a95a894fec44cf1a305545a386fd40fe195439152c405",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:953f294b471d96aa625632384cd2b8867defb101df7f3e45af3134f7918459a3",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Vocal Doubler Refund Policy — Requests and Cancellation",
+      "description": "How to cancel a Vocal Doubler subscription, what happens to paid time after cancellation and how to ask us to review a refund request.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "69ee944a6d5eaf8d9694c2639a7143955138139f84fa7cea728a03b076ade47f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:20c0fc5d8299591174f078dc2de2b2dbb40ebdbcf8703707910ef8f60a2d54c6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    }
+  ],
   "nav": [
-  {
-    "label": "Vocal Doubler",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Vocal Doubler",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#1b1420",
-  "surface": "#271b2f",
-  "text": "#f2ecf0",
-  "accent": "#e5484d",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "tool",
-    "how-it-works",
-    "listen-checks",
-    "free-limits",
-    "browser-or-plugin",
-    "daw-workflow",
-    "limits-and-inputs",
-    "faq",
-    "closing-action"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 66,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#1b1420",
     "surface": "#271b2f",
     "text": "#f2ecf0",
     "accent": "#e5484d",
-    "secondary": "#9a8fa6",
-    "gradient": {
-      "angle": 195,
-      "from": "#331a25",
-      "to": "#58242e"
-    },
-    "font": "'Inter', system-ui, sans-serif",
-    "headingFont": "'Space Grotesk', 'Segoe UI', sans-serif"
+    "font": "system-ui, sans-serif"
   },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "cards": "",
-    "faq": "",
-    "form": "",
-    "input": "",
-    "select": "",
-    "slider": "",
-    "primary": "",
-    "secondary": "",
-    "statusStrip": "",
-    "table": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.25
-    },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "One take, two voices.",
-    "lede": "Drop a dry vocal take and leave with a wider stereo double — mixed in your browser, never uploaded."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "listen-checks",
+      "free-limits",
+      "browser-or-plugin",
+      "daw-workflow",
+      "limits-and-inputs",
+      "faq",
+      "closing-action"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 66,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#1b1420",
+      "surface": "#271b2f",
+      "text": "#f2ecf0",
+      "accent": "#e5484d",
+      "secondary": "#9a8fa6",
+      "gradient": {
+        "angle": 195,
+        "from": "#331a25",
+        "to": "#58242e"
       },
-      {
-        "type": "stack",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "一行紧凑标题贴内容左缘，无导语、无眉标、无徽章、无图片",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "一整块有边界的深色通道条控制台横贯内容宽（#271B2F、2px #8A7596 边、14px 圆角，根元素带 data",
-            "capability": "vocal-doubler-widen",
-            "motion": "阶段切换时结果双走带读数自中线向两侧展开（transform+opacity，250ms）"
-          },
-          {
-            "type": "statusStrip",
-            "variant": "贴控制台底边的一行 role=status 活文本：空闲『Drop a vocal take to begin』、逐阶段"
-          },
-          {
-            "type": "prose",
-            "label": "冻结短答（HeroTool intro）渲染在工具正下方",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "steps",
-                    "variant": "五拍编号步骤：普通数字与正文同字号、强调色，标题在上一句在下；不用零填充编号",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "栏宽双走带示意图 figure：台面色底、无框，图下小字图注与主走带列共享左缘",
-                    "source": "how-it-works"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "cards",
-            "variant": "无框题文行：核对项标题在上、一句做法在下，左缘与正文列对齐",
-            "source": "listen-checks"
-          },
-          {
-            "type": "cards",
-            "variant": "无框诚实边界行，整组落在井底色阶上；免费额度在此说一次",
-            "source": "free-limits"
-          },
-          {
-            "type": "cards",
-            "variant": "无框题文行；涉及第三方插件的句子带来源链接与阅读日期",
-            "source": "browser-or-plugin"
-          },
-          {
-            "type": "steps",
-            "variant": "四拍编号步骤：从浏览器导出的 WAV 拖回 DAW 的工作流",
-            "source": "daw-workflow"
-          },
-          {
-            "type": "cards",
-            "variant": "无框定义行：输入格式、大小与已知症状，每条症状给一句修法",
-            "source": "limits-and-inputs"
-          },
-          {
-            "type": "faq",
-            "variant": "单列问上答下折叠，无框无底色无分割线，点击区 ≥44px",
-            "source": "faq"
-          },
-          {
-            "type": "actions",
-            "variant": "夜场收尾带：唯一一条带下划线的工具动词『Double a vocal now』链到本页 #tool，可点区 ≥44px",
-            "source": "closing-action"
-          },
-          {
-            "type": "footer"
-          }
-        ]
+      "font": "'Inter', system-ui, sans-serif",
+      "headingFont": "'Space Grotesk', 'Segoe UI', sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "cards": "",
+      "faq": "",
+      "form": "",
+      "input": "",
+      "select": "",
+      "slider": "",
+      "primary": "",
+      "secondary": "",
+      "statusStrip": "",
+      "table": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.25
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "One take, two voices.",
+      "lede": "Drop a dry vocal take and leave with a wider stereo double — mixed in your browser, never uploaded."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -431,46 +330,22 @@
           "children": [
             {
               "type": "hero",
-              "variant": "夜场短题带上一行紧凑标题加一句冻结导语",
+              "variant": "一行紧凑标题贴内容左缘，无导语、无眉标、无徽章、无图片",
               "emphasis": "lead"
             },
             {
-              "type": "cards",
-              "variant": "三张方案卡并排：Free 更安静（描边按钮）、Creator 为推荐档（强调色顶带与全站唯一实心按钮）、Studio 作",
-              "source": "plans",
-              "motion": "切换月付/年付时价格、节省说明与按钮文字一同更新"
+              "type": "tool",
+              "variant": "一整块有边界的深色通道条控制台横贯内容宽（#271B2F、2px #8A7596 边、14px 圆角，根元素带 data",
+              "capability": "vocal-doubler-widen",
+              "motion": "阶段切换时结果双走带读数自中线向两侧展开（transform+opacity，250ms）"
             },
             {
-              "type": "table",
-              "variant": "对比表：表头下一条 2px 强调线，偶数行井底，推荐列淡染，数字 tabular-nums 右对齐；手机重排为带标签行卡",
-              "source": "comparison"
+              "type": "statusStrip",
+              "variant": "贴控制台底边的一行 role=status 活文本：空闲『Drop a vocal take to begin』、逐阶段"
             },
             {
-              "type": "faq",
-              "variant": "单列问上答下折叠，只答取消、退款、续费与免费下载，链接退款政策页",
-              "source": "faq"
-            },
-            {
-              "type": "footer"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "夜场短题带上一行紧凑标题",
+              "type": "prose",
+              "label": "冻结短答（HeroTool intro）渲染在工具正下方",
               "emphasis": "lead"
             },
             {
@@ -478,12 +353,23 @@
               "children": [
                 {
                   "type": "group",
+                  "span": 7,
+                  "children": [
+                    {
+                      "type": "steps",
+                      "variant": "五拍编号步骤：普通数字与正文同字号、强调色，标题在上一句在下；不用零填充编号",
+                      "source": "how-it-works"
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
                   "span": 5,
                   "children": [
                     {
-                      "type": "cards",
-                      "variant": "无框求助清单行：出错时附文件格式/时长/浏览器，计费问题附邮箱，数据删除请求怎么提",
-                      "source": "what-to-write"
+                      "type": "media",
+                      "variant": "栏宽双走带示意图 figure：台面色底、无框，图下小字图注与主走带列共享左缘",
+                      "source": "how-it-works"
                     }
                   ]
                 }
@@ -491,8 +377,38 @@
             },
             {
               "type": "cards",
-              "variant": "无框边界行，安静一档：不支持的范围一次说清",
-              "source": "limits-of-support"
+              "variant": "无框题文行：核对项标题在上、一句做法在下，左缘与正文列对齐",
+              "source": "listen-checks"
+            },
+            {
+              "type": "cards",
+              "variant": "无框诚实边界行，整组落在井底色阶上；免费额度在此说一次",
+              "source": "free-limits"
+            },
+            {
+              "type": "cards",
+              "variant": "无框题文行；涉及第三方插件的句子带来源链接与阅读日期",
+              "source": "browser-or-plugin"
+            },
+            {
+              "type": "steps",
+              "variant": "四拍编号步骤：从浏览器导出的 WAV 拖回 DAW 的工作流",
+              "source": "daw-workflow"
+            },
+            {
+              "type": "cards",
+              "variant": "无框定义行：输入格式、大小与已知症状，每条症状给一句修法",
+              "source": "limits-and-inputs"
+            },
+            {
+              "type": "faq",
+              "variant": "单列问上答下折叠，无框无底色无分割线，点击区 ≥44px",
+              "source": "faq"
+            },
+            {
+              "type": "actions",
+              "variant": "夜场收尾带：唯一一条带下划线的工具动词『Double a vocal now』链到本页 #tool，可点区 ≥44px",
+              "source": "closing-action"
             },
             {
               "type": "footer"
@@ -502,541 +418,651 @@
       ]
     }
   },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "夜场短题带上一行紧凑标题",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "source": "audio-processing"
-            },
-            {
-              "type": "prose",
-              "source": "service-data"
-            },
-            {
-              "type": "prose",
-              "source": "retention-rights"
-            },
-            {
-              "type": "footer"
-            }
-          ]
-        }
-      ]
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "夜场短题带上一行紧凑标题加一句冻结导语",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "三张方案卡并排：Free 更安静（描边按钮）、Creator 为推荐档（强调色顶带与全站唯一实心按钮）、Studio 作",
+                "source": "plans",
+                "motion": "切换月付/年付时价格、节省说明与按钮文字一同更新"
+              },
+              {
+                "type": "table",
+                "variant": "对比表：表头下一条 2px 强调线，偶数行井底，推荐列淡染，数字 tabular-nums 右对齐；手机重排为带标签行卡",
+                "source": "comparison"
+              },
+              {
+                "type": "faq",
+                "variant": "单列问上答下折叠，只答取消、退款、续费与免费下载，链接退款政策页",
+                "source": "faq"
+              },
+              {
+                "type": "footer"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "夜场短题带上一行紧凑标题",
+                "emphasis": "lead"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 5,
+                    "children": [
+                      {
+                        "type": "cards",
+                        "variant": "无框求助清单行：出错时附文件格式/时长/浏览器，计费问题附邮箱，数据删除请求怎么提",
+                        "source": "what-to-write"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "cards",
+                "variant": "无框边界行，安静一档：不支持的范围一次说清",
+                "source": "limits-of-support"
+              },
+              {
+                "type": "footer"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "夜场短题带上一行紧凑标题",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "audio-processing"
+              },
+              {
+                "type": "prose",
+                "source": "service-data"
+              },
+              {
+                "type": "prose",
+                "source": "retention-rights"
+              },
+              {
+                "type": "footer"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "夜场短题带上一行紧凑标题",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "using-tool"
+              },
+              {
+                "type": "prose",
+                "source": "accounts-paid"
+              },
+              {
+                "type": "prose",
+                "source": "acceptable-use"
+              },
+              {
+                "type": "footer"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "夜场短题带上一行紧凑标题",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "storage-types"
+              },
+              {
+                "type": "prose",
+                "source": "managing-storage"
+              },
+              {
+                "type": "footer"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "夜场短题带上一行紧凑标题",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "cancellation"
+              },
+              {
+                "type": "prose",
+                "source": "refund-review"
+              },
+              {
+                "type": "footer"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "夜场短题带上一行紧凑标题",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "source": "using-tool"
-            },
-            {
-              "type": "prose",
-              "source": "accounts-paid"
-            },
-            {
-              "type": "prose",
-              "source": "acceptable-use"
-            },
-            {
-              "type": "footer"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "夜场短题带上一行紧凑标题",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "source": "storage-types"
-            },
-            {
-              "type": "prose",
-              "source": "managing-storage"
-            },
-            {
-              "type": "footer"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "夜场短题带上一行紧凑标题",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "source": "cancellation"
-            },
-            {
-              "type": "prose",
-              "source": "refund-review"
-            },
-            {
-              "type": "footer"
-            }
-          ]
-        }
-      ]
-    }
-  }
-},
   "capabilities": [
-  {
-    "id": "send-support-message",
-    "title": "Send a message to Vocal Doubler",
-    "summary": "客户端校验联系表单（姓名、邮箱、正文去空白与换行规整），通过站点联系表单通道发送并回显一行发送状态。",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace"
-      ]
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "消息仅用于回复访客；表单数据走站点联系通道，不进入任何营销列表。",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Your name",
-        "required": true
+    {
+      "id": "send-support-message",
+      "title": "Send a message to Vocal Doubler",
+      "summary": "客户端校验联系表单（姓名、邮箱、正文去空白与换行规整），通过站点联系表单通道发送并回显一行发送状态。",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ]
       },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email",
-        "required": true
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Message",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Send status line"
-      }
-    ],
-    "states": {
-      "idle": "空字段：主按钮降对比并点名『Write your message』",
-      "working": "『Sending…』状态行",
-      "success": "状态行确认已发出并说明回复预期",
-      "error": "状态行指出未通过的字段，保留已填内容",
-      "empty": "同 idle"
-    },
-    "validation": [
-      {
-        "id": "email-format",
-        "rule": "邮箱含 @ 与域名",
-        "message": "Enter a valid email address"
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20000,
-      "notes": "正文过长时提示分段发送"
-    },
-    "telemetry": [
-      "send-support-message-run"
-    ]
-  }
-],
-  "toolSpecs": [
-  {
-    "id": "vocal-doubler-widen",
-    "title": "Vocal Doubler",
-    "jtbd": "Decode the user's audio file in the browser, build independent left and right doubled copies (per-side delay and detune), mix with the dry take at the set width and wet level, and encode a stereo WAV of the original duration, no clipping.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Vocal take",
-        "required": true,
-        "typical": {
-          "kind": "speech"
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "消息仅用于回复访客；表单数据走站点联系通道，不进入任何营销列表。",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Message",
+          "required": true
         }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Send status line"
+        }
+      ],
+      "states": {
+        "idle": "空字段：主按钮降对比并点名『Write your message』",
+        "working": "『Sending…』状态行",
+        "success": "状态行确认已发出并说明回复预期",
+        "error": "状态行指出未通过的字段，保留已填内容",
+        "empty": "同 idle"
       },
-      {
-        "id": "preset",
-        "kind": "select",
-        "label": "Preset",
-        "options": [
-          {
-            "value": "neutral",
-            "label": "Neutral (dry)"
-          },
-          {
-            "value": "tight",
-            "label": "Tight"
-          },
-          {
-            "value": "natural",
-            "label": "Natural"
-          },
-          {
-            "value": "wide",
-            "label": "Wide"
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "邮箱含 @ 与域名",
+          "message": "Enter a valid email address"
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "正文过长时提示分段发送"
+      },
+      "telemetry": [
+        "send-support-message-run"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "vocal-doubler-widen",
+      "title": "Vocal Doubler",
+      "jtbd": "Decode the user's audio file in the browser, build independent left and right doubled copies (per-side delay and detune), mix with the dry take at the set width and wet level, and encode a stereo WAV of the original duration, no clipping.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Vocal take",
+          "required": true,
+          "typical": {
+            "kind": "speech"
           }
-        ]
+        },
+        {
+          "id": "preset",
+          "kind": "select",
+          "label": "Preset",
+          "options": [
+            {
+              "value": "neutral",
+              "label": "Neutral (dry)"
+            },
+            {
+              "value": "tight",
+              "label": "Tight"
+            },
+            {
+              "value": "natural",
+              "label": "Natural"
+            },
+            {
+              "value": "wide",
+              "label": "Wide"
+            }
+          ]
+        },
+        {
+          "id": "delay-ms",
+          "kind": "number",
+          "label": "Delay (ms)"
+        },
+        {
+          "id": "detune-cents",
+          "kind": "number",
+          "label": "Detune (cents)"
+        },
+        {
+          "id": "width",
+          "kind": "number",
+          "label": "Width (%)"
+        },
+        {
+          "id": "wet",
+          "kind": "number",
+          "label": "Wet mix (%)"
+        }
+      ],
+      "output": {
+        "label": "Stereo double WAV",
+        "description": "结果面板内：干/宽 A/B 对比播放（电平匹配旁通）、Mono OK / Mono risk 单声道检查读数、双走带结果图与『Download stereo WAV』按钮；导出与原声等长、峰值不削波；中性设置与 0% 湿声保留干声采样。无效文件时结果区只渲染错误行，原文写死：This file is not an audio take. Choose a WAV, MP3, M4A or FLAC"
       },
-      {
-        "id": "delay-ms",
-        "kind": "number",
-        "label": "Delay (ms)"
-      },
-      {
-        "id": "detune-cents",
-        "kind": "number",
-        "label": "Detune (cents)"
-      },
-      {
-        "id": "width",
-        "kind": "number",
-        "label": "Width (%)"
-      },
-      {
-        "id": "wet",
-        "kind": "number",
-        "label": "Wet mix (%)"
-      }
+      "acceptance": [
+        {
+          "id": "invalid-input-is-safe",
+          "given": {
+            "preset": "wide"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "not an audio take"
+            },
+            {
+              "kind": "not-contains",
+              "value": "Download stereo WAV"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "not-audio.txt",
+              "mimeType": "text/plain",
+              "base64": "dGhpcyBpcyBub3QgYXVkaW8sIGp1c3QgcGxhaW4gdGV4dA=="
+            }
+          },
+          "expectedState": "error"
+        },
+        {
+          "id": "neutral-zero-wet-is-dry",
+          "given": {
+            "preset": "neutral",
+            "wet": "0"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Mono OK"
+            },
+            {
+              "kind": "contains",
+              "value": "Download stereo WAV"
+            }
+          ]
+        },
+        {
+          "id": "wide-renders-stereo-export",
+          "given": {
+            "preset": "wide",
+            "wet": "50"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Stereo"
+            },
+            {
+              "kind": "contains",
+              "value": "Download stereo WAV"
+            }
+          ]
+        },
+        {
+          "id": "source-test-music",
+          "given": {},
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          },
+          "expectedState": "success",
+          "platformNote": "Added by Shipsite: no successful case uploaded a file to source, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "音频在本机解码、渲染与导出，全程不上传；导出文件在浏览器内生成。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Decode the user's audio file in the browser, build independent left and right doubled copies (per-side delay and detune), mix with the dry take at the set width and wet level, and encode a stereo WAV of the original duration, no clipping."
     ],
-    "output": {
-      "label": "Stereo double WAV",
-      "description": "结果面板内：干/宽 A/B 对比播放（电平匹配旁通）、Mono OK / Mono risk 单声道检查读数、双走带结果图与『Download stereo WAV』按钮；导出与原声等长、峰值不削波；中性设置与 0% 湿声保留干声采样。无效文件时结果区只渲染错误行，原文写死：This file is not an audio take. Choose a WAV, MP3, M4A or FLAC"
-    },
-    "acceptance": [
-      {
-        "id": "invalid-input-is-safe",
-        "given": {
-          "preset": "wide"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "not an audio take"
-          },
-          {
-            "kind": "not-contains",
-            "value": "Download stereo WAV"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "not-audio.txt",
-            "mimeType": "text/plain",
-            "base64": "dGhpcyBpcyBub3QgYXVkaW8sIGp1c3QgcGxhaW4gdGV4dA=="
-          }
-        },
-        "expectedState": "error"
-      },
-      {
-        "id": "neutral-zero-wet-is-dry",
-        "given": {
-          "preset": "neutral",
-          "wet": "0"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Mono OK"
-          },
-          {
-            "kind": "contains",
-            "value": "Download stereo WAV"
-          }
-        ]
-      },
-      {
-        "id": "wide-renders-stereo-export",
-        "given": {
-          "preset": "wide",
-          "wet": "50"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Stereo"
-          },
-          {
-            "kind": "contains",
-            "value": "Download stereo WAV"
-          }
-        ]
-      },
-      {
-        "id": "source-test-music",
-        "given": {},
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        },
-        "expectedState": "success",
-        "platformNote": "Added by Shipsite: no successful case uploaded a file to source, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "音频在本机解码、渲染与导出，全程不上传；导出文件在浏览器内生成。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Decode the user's audio file in the browser, build independent left and right doubled copies (per-side delay and detune), mix with the dry take at the set width and wet level, and encode a stereo WAV of the original duration, no clipping."],"requiresAuth":true,"requiresBilling":true},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "cf8f663e5fabed556d8209ae8b05dcf16d21e66fefd2031cec8a2551b29c1374",
   "assetPlan": [
-  {
-    "path": "/images/entities/preset-tight.svg",
-    "subject": "Tight",
-    "purpose": "",
-    "alt": "Tight",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "preset-tight",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/preset-natural.svg",
-    "subject": "Natural",
-    "purpose": "",
-    "alt": "Natural",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "preset-natural",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/preset-wide.svg",
-    "subject": "Wide",
-    "purpose": "",
-    "alt": "Wide",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "preset-wide",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/monthly-usage.svg",
-    "subject": "Monthly usage",
-    "purpose": "",
-    "alt": "Monthly usage",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Monthly usage",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/maximum-file-length.svg",
-    "subject": "Maximum file length",
-    "purpose": "",
-    "alt": "Maximum file length",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Maximum file length",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/batch-files.svg",
-    "subject": "Batch files",
-    "purpose": "",
-    "alt": "Batch files",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Batch files",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/paid-wav-bit-depth.svg",
-    "subject": "Paid WAV bit depth",
-    "purpose": "",
-    "alt": "Paid WAV bit depth",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Paid WAV bit depth",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/preset-tight.svg",
+      "subject": "Tight",
+      "purpose": "",
+      "alt": "Tight",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "preset-tight",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/preset-natural.svg",
+      "subject": "Natural",
+      "purpose": "",
+      "alt": "Natural",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "preset-natural",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/preset-wide.svg",
+      "subject": "Wide",
+      "purpose": "",
+      "alt": "Wide",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "preset-wide",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/monthly-usage.svg",
+      "subject": "Monthly usage",
+      "purpose": "",
+      "alt": "Monthly usage",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Monthly usage",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/maximum-file-length.svg",
+      "subject": "Maximum file length",
+      "purpose": "",
+      "alt": "Maximum file length",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Maximum file length",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch-files.svg",
+      "subject": "Batch files",
+      "purpose": "",
+      "alt": "Batch files",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Batch files",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/paid-wav-bit-depth.svg",
+      "subject": "Paid WAV bit depth",
+      "purpose": "",
+      "alt": "Paid WAV bit depth",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Paid WAV bit depth",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#1B1420;--surface:#271B2F;--surface-alt:#31223B;--text:#F2ECF0;--text-dim:#9A8FA6;--accent:#E5484D;--accent-press:#C93A3F;--accent-active:#B43236;--on-accent:#1B1420;--line:#8A7596;--radius:14px;--radius-quiet:9px}\nbody{background:var(--background);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.65;font-size:17px}\nh1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;letter-spacing:-0.01em;text-wrap:balance}\na{color:var(--text)}\n::selection{background:var(--accent);color:var(--on-accent)}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n\n \n.ss-primary{background:var(--accent);color:var(--on-accent);font-weight:600;height:52px;padding:0 24px;border:0;border-radius:var(--radius-quiet);cursor:pointer}\n.ss-primary:hover{background:var(--accent-press)}\n.ss-primary:active{background:var(--accent-active);transform:translateY(1px)}\n.ss-primary[aria-disabled=\"true\"],.ss-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}\n\n \n.ss-secondary{background:transparent;color:var(--text);border:2px solid var(--line);height:48px;padding:0 20px;border-radius:var(--radius-quiet);font-weight:600;cursor:pointer}\n.ss-secondary:hover{border-color:var(--text);background:var(--surface-alt)}\n.ss-secondary:active{background:var(--surface)}\n.ss-secondary[aria-disabled=\"true\"],.ss-secondary:disabled{opacity:.45;cursor:not-allowed}\n\n \n.ss-quiet{color:var(--text);text-decoration:underline;text-underline-offset:3px;padding:10px 4px;display:inline-block}\n.ss-quiet:hover{color:var(--accent)}\n\n \n.ss-select{position:relative;display:inline-flex}\n.ss-select select{appearance:none;height:48px;background:var(--surface-alt);border:2px solid var(--line);border-radius:var(--radius-quiet);color:var(--text);padding:0 40px 0 14px;font:inherit;cursor:pointer}\n.ss-select select:hover{border-color:var(--text)}\n.ss-select::after{content:\"\";position:absolute;right:14px;top:50%;width:9px;height:9px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}\n\n \ninput[type=\"range\"].ss-slider{appearance:none;width:100%;height:6px;border-radius:3px;background:var(--surface-alt);border:1px solid var(--line);accent-color:var(--accent)}\ninput[type=\"range\"].ss-slider::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--text);border:2px solid var(--accent);cursor:grab}\ninput[type=\"range\"].ss-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--text);border:2px solid var(--accent)}\n\n \n.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:var(--radius-quiet);padding:24px;text-align:center}\n.ss-drop:hover,.ss-drop.is-dragover{border-color:var(--accent);border-style:solid}\n.ss-drop.is-dragover{background:var(--surface)}\n\n \n.ss-status{font-size:15px;color:var(--text-dim)}\n.ss-status[data-tone=\"error\"]{color:var(--accent)}\n\ninput,textarea{background:var(--surface-alt);border:2px solid var(--line);border-radius:var(--radius-quiet);color:var(--text);height:48px;padding:0 14px;font:inherit}\ninput:hover,textarea:hover{border-color:var(--text)}\n@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}",
-  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
+  },
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "send-support-message",
-    "vocal-doubler-widen"
+    "executableCapabilityIds": [
+      "send-support-message",
+      "vocal-doubler-widen"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Vocal Doubler",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
-    ]
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Vocal Doubler",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Vocal Doubler is an independent site run by its owner and is not affiliated with iZotope, Waves or Sonnox. Your audio is processed in your browser and never uploaded.",
+  "analyticsTags": {
+    "ga4": "G-NFFCEZF2QE",
+    "clarity": "zy33ea9xfj",
+    "gtm": "GTM-KT764962",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "vocaldoubler.com"
+    }
   }
-],
-  "footerNote": "Vocal Doubler is an independent site run by its owner and is not affiliated with iZotope, Waves or Sonnox. Your audio is processed in your browser and never uploaded."
 }
