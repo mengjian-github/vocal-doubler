@@ -1,101 +1,56 @@
 {
-  "title": "Contact Vocal Doubler - Questions About the Tool",
-  "description": "Reach Vocal Doubler: send a note about a result that looks wrong, a feature you want, a paid plan or a privacy request through the message form on this page.",
+  "title": "Vocal Doubler Contact — Send a Message",
+  "description": "Contact Vocal Doubler about a wrong audio result, a missing feature, billing, privacy or data deletion. Include the details that let us check your message.",
   "h1": "Contact Vocal Doubler",
-  "heroText": "Vocal Doubler is run by its owner, and this page is how you reach them. Write through the message form on this page with enough detail to act on: which file, which setting, what you heard and what you expected. Messages are read by the owner in the order they arrive. There is no phone line or public inbox for this address; the form is the way in.",
+  "heroText": "Use the message form on this page to reach the owner of Vocal Doubler. Write a clear subject and include enough detail for the question to be checked without guessing.",
   "ctas": [
     {
-      "label": "See the plans",
+      "label": "Read the pricing details",
       "href": "/pricing/",
       "primary": false
+    },
+    {
+      "label": "Open the vocal doubler",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-write-about",
-      "title": "What visitors write about",
-      "body": "Four subjects come up most, and each one is easier to answer when you say which it is up front. Pick the closest match and put the details in the message, so the first reply can solve it instead of asking for them again.",
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "A useful message gives the specific setting, charge or browser behavior involved rather than only saying that something failed.",
       "items": [
         {
-          "title": "A result that looks wrong",
-          "body": "For a doubled file that sounds off, include the input you used, the preset and settings you had, and the result you expected to hear instead."
+          "title": "An unexpected result",
+          "body": "Tell us the input file type and approximate length, your delay, detune, width and mix settings, what you expected, and what the downloaded WAV sounded like. A level matched bypass comparison is especially helpful."
         },
         {
-          "title": "A missing feature",
-          "body": "Describe the job you were trying to finish and where the tool stopped short of it, with an example of what you wanted to happen."
+          "title": "A feature request",
+          "body": "Describe the workflow you want to finish, including whether you are preparing a take for a DAW or comparing double tracking inside a session."
         },
         {
-          "title": "A paid plan or billing question",
-          "body": "Name the plan, what you were charged and when, so the payment record can be matched to your message."
+          "title": "Billing or plan help",
+          "body": "Include the plan name, charge date and the email used for the account or receipt. Never include full card numbers. Our [pricing page](/pricing/) lists plan allowances."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Say what should be removed and which account it belongs to; requests are handled under the [privacy policy](/privacy/)."
+          "title": "Privacy or deletion",
+          "body": "State whether your request concerns local browser data, an account, a support message or billing records so the correct records can be located."
         }
-      ],
-      "table": {
-        "caption": "What to include so your message can be acted on",
-        "columns": [
-          "Subject",
-          "What to include",
-          "Who handles it"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "A result that looks wrong",
-              "The input and the settings you used, plus the result you expected",
-              "The site's owner"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-24"
-          },
-          {
-            "cells": [
-              "A missing feature",
-              "The job you were doing and where the tool fell short",
-              "The site's owner"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-24"
-          },
-          {
-            "cells": [
-              "A paid plan or billing question",
-              "The plan, the charge and its date",
-              "The site's owner"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-24"
-          },
-          {
-            "cells": [
-              "A privacy or deletion request",
-              "What to delete and the account it belongs to",
-              "The site's owner"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-24"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What this page cannot help with",
-      "body": "Vocal Doubler runs one job: widening a single vocal take in your browser.",
+      "id": "limits-of-support",
+      "title": "What we cannot help with",
+      "body": "Vocal Doubler processes audio on your device, so recordings never reach our server for us to retrieve, inspect or restore.",
       "items": [
         {
-          "title": "Out of scope for support",
-          "body": "It does not mix full songs, separate stems, generate harmonies, or restore damaged recordings, and support cannot do any of those for you."
+          "title": "Lost local files",
+          "body": "We cannot recover a recording that disappeared from your browser or device. Keep your original file before starting a new session."
         },
         {
-          "title": "Other products",
-          "body": "It also cannot answer questions about another product's plugin, licence or refund, and it is not affiliated with the brands named on this site: Waves, Sonnox, Soundtoys and iZotope are their own products. If your message is about one of them, contact its maker instead."
-        },
-        {
-          "title": "Limits",
-          "body": "What the tool runs, which file lengths it accepts and which limits follow from it are set out on the home page, which links to the plans there."
+          "title": "Rights and mixing services",
+          "body": "We cannot clear song rights, supply vocal performances or mix a track for you. For copyright questions about your own recording, consult a qualified adviser."
         }
       ]
     }
@@ -104,7 +59,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Contact Vocal Doubler",
-    "url": "https://vocaldoubler.com/contact/",
-    "description": "Reach the owner of Vocal Doubler: send a note about a result that looks wrong, a feature you want, a paid plan or a privacy request through the message form on this page."
+    "url": "https://vocaldoubler.com/contact/"
   }
 }

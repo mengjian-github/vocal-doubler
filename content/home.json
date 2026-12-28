@@ -1,364 +1,337 @@
 {
-  "path": "/",
-  "index": true,
-  "primary_keyword": "Vocal Doubler",
-  "title": "Vocal Doubler Online - Free Stereo Doubling in Your Browser",
-  "description": "Vocal Doubler widens one vocal take into a stereo double in your browser. Free, no plugin, no sign-up, audio never uploaded. Compare dry and doubled.",
-  "h1": "Vocal Doubler - Double Your Vocals Online, Free",
-  "heroText": "Vocal Doubler turns one recorded vocal take into a wide stereo double, right in your browser. Drop a file and the doubled version plays next to your original dry take, so you can hear the difference before you commit to anything. Nothing is uploaded: the whole effect runs on your device, and the download is a real stereo WAV that keeps your original length. It is free and needs no account, and it saves you re-recording a second take by ear until the consonants line up.",
+  "title": "Vocal Doubler — Double Your Vocals Online, Free",
+  "description": "Free browser vocal doubler with Tight, Natural and Wide presets, mono compatibility check and stereo WAV export. No install, sign-in or audio upload.",
+  "h1": "Vocal Doubler: Free Online Vocal Doubling",
+  "heroText": "Drop a dry vocal take and hear a wider stereo version in seconds. This free browser vocal doubler needs no install or sign-in: compare dry and processed sound, then download a real stereo WAV for your mix.",
   "ctas": [
     {
-      "label": "See the plans",
+      "label": "Double a vocal now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See free and paid limits",
       "href": "/pricing/",
-      "primary": false,
-      "action": "link"
+      "primary": false
     }
   ],
   "sections": [
     {
+      "id": "tool",
+      "title": "Shape the double",
+      "body": "Start with a doubling preset, then adjust how far the added voices sit from the lead. Every setting changes the rendered sound rather than applying a cosmetic label.",
+      "items": [
+        {
+          "title": "Tight for dense mixes",
+          "body": "A close, restrained double for rap, pop lead stacks or busy arrangements where consonants must stay sharp and centred."
+        },
+        {
+          "title": "Natural for lead width",
+          "body": "A balanced starting point when you want the main vocal to feel broader without announcing an obvious effect."
+        },
+        {
+          "title": "Wide for hooks and stacks",
+          "body": "A more obvious left-right spread suited to choruses, backing vocals and moments that can carry extra ambience."
+        },
+        {
+          "title": "Delay, detune and width",
+          "body": "Delay time separates the sides in time; detune cents adds slight pitch spread; stereo width controls placement beyond the centre."
+        },
+        {
+          "title": "Dry wet mix and reset",
+          "body": "The dry wet mix sets how much processed sound sits beside the original. Reset returns the current take to neutral settings."
+        }
+      ],
+      "table": {
+        "caption": "Choosing a starting preset by musical job",
+        "columns": [
+          "Preset",
+          "Best fit",
+          "Listen for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Tight",
+              "Fast lead lines and crisp diction",
+              "Syllables remaining locked together"
+            ],
+            "status": "working",
+            "recordKey": "preset-tight"
+          },
+          {
+            "cells": [
+              "Natural",
+              "Everyday lead-vocal widening",
+              "A fuller centre without watery tails"
+            ],
+            "status": "working",
+            "recordKey": "preset-natural"
+          },
+          {
+            "cells": [
+              "Wide",
+              "Hooks, choruses and background stacks",
+              "A broad image that still folds down cleanly"
+            ],
+            "status": "working",
+            "recordKey": "preset-wide"
+          }
+        ]
+      }
+    },
+    {
       "id": "how-it-works",
-      "title": "How the doubling works",
-      "body": "Double tracking is the technique of singing the same part twice, so the two takes drift apart by a hair in time and pitch. That drift is what makes a single voice sound thick instead of loud: Sound on Sound describes the thicker texture of double tracking as coming from minute pitch and timing differences between the takes ([Doubling For Thicker Sounds](https://www.soundonsound.com/techniques/doubling-thicker-sounds)). Vocal Doubler builds those differences from your own take instead of asking you to sing it again. It reads your file, writes a left copy and a right copy, then nudges each one independently, so the two channels hold genuinely different samples rather than one signal played twice.",
+      "title": "How vocal doubling works",
+      "body": "Vocal Doubler derives two independent variations from your own performance and mixes them with the dry signal. The whole render is local audio processing inside your browser.",
+      "steps": [
+        {
+          "title": "Decode the take in page memory",
+          "body": "Drop one audio file onto the work area or choose it from your device. The browser decodes the waveform directly; your source file is not modified, renamed or sent to a server. Only the page session holds that decoded audio, and the handling of account or checkout data is described separately in the [privacy policy](/privacy/)."
+        },
+        {
+          "title": "Build separate left and right voices",
+          "body": "Each side receives its own small timing offset and pitch variation, so the result is a stereo double rather than one waveform copied louder or hard-panned. Subtle differences between sides create the sense of space while the dry centre anchor keeps the lyric intelligible."
+        },
+        {
+          "title": "Combine at the chosen balance",
+          "body": "The renderer mixes the dry take with the two derived sides at the selected width and wet level. A 0% wet setting removes the added layer entirely. Neutral parameters are designed to leave the dry signal unchanged, which gives you a clean reference point before dialling in character."
+        },
+        {
+          "title": "Render an equal-length stereo WAV",
+          "body": "Export runs an offline render and encodes a stereo WAV from the rendered samples. The output keeps the original duration and sample count instead of trimming or stretching the performance. Short edge fades smooth the start and end, and peak control prevents the summed voices from exceeding the digital ceiling."
+        },
+        {
+          "title": "Verify the result, not the promise",
+          "body": "A wide export should contain different left and right sample values while matching the input's length. A silent or neutral render should match the dry samples when wet is at zero. Peak level stays at or below 0 dBFS, giving you a stereo wav export that can sit beside the original without clipping or hidden time shifts."
+        }
+      ]
+    },
+    {
+      "id": "listen-checks",
+      "title": "Hear width, not loudness",
+      "body": "A louder signal often sounds better for the first few seconds. Two checks separate genuine stereo spread from extra volume and from phase problems that only appear later.",
+      "steps": [
+        {
+          "title": "Use level matched bypass",
+          "body": "Turn on level matched bypass before judging a preset. Matched-level switching compensates for loudness between the dry and processed paths, so a gain jump cannot masquerade as depth. Flip back and forth during a consonant-heavy phrase: you should hear placement and thickness change while overall weight stays comparable."
+        },
+        {
+          "title": "Check mono compatibility early",
+          "body": "Mono compatibility preview sums left and right into one channel. Listen for the lead dropping in level, losing body or becoming hollow compared with stereo playback. Some cancellation is normal when pitch-shifted sides meet, but a dramatic hole means the doubling is fighting the lead rather than supporting it."
+        },
+        {
+          "title": "Recover weight without losing focus",
+          "body": "If mono playback sounds thin, reduce dry wet mix or stereo width slightly instead of piling on more detune. Keep the original centred in your DAW and treat the rendered file as support. On a lead with heavy vibrato, smaller pitch offsets generally preserve intonation better than an aggressive spread."
+        },
+        {
+          "title": "Reset before chasing a problem",
+          "body": "When several edits compound into a chorus-like or phasey result, use Reset and build again from one preset. Change one parameter at a time and repeat the bypass test at the same listening level. That makes it clear which adjustment improved the sound and which merely made it louder."
+        }
+      ]
+    },
+    {
+      "id": "free-limits",
+      "title": "What free includes",
+      "body": "The Free plan is $0 and covers the complete listening and export workflow for occasional single-take work. Its boundaries are explicit rather than a locked effect that only demos the sound.",
       "items": [
         {
-          "title": "Subtle timing variation",
-          "body": "The two doubles sit a few milliseconds apart, each side nudged on its own, which is how a second singer never lands exactly with the first."
+          "title": "Monthly export allowance",
+          "body": "You can complete up to 30 exports a month. Previewing, comparing dry and wide sound, using mono check and applying presets do not require payment."
         },
         {
-          "title": "Subtle pitch variation in cents",
-          "body": "One cent is a hundredth of a semitone; shifting each copy by a handful of cents is the detune that stops the double sounding like a copy."
+          "title": "Length and batch size",
+          "body": "Free accepts one take at a time and files up to 5 minutes long. Longer recordings and multi-file batches belong to the paid workflow."
         },
         {
-          "title": "Stereo width",
-          "body": "Left and right copies spread apart, and the width setting decides how far they sit from the centre of the mix."
+          "title": "Download quality",
+          "body": "The free download is a 16-bit stereo WAV with the original duration retained. Paid tiers add 24-bit exports for sessions that need extra mixing headroom."
         },
         {
-          "title": "Mix and matched level",
-          "body": "The mix control sets how much doubled signal blends with your original take."
-        },
-        {
-          "title": "Three starting presets",
-          "body": "Tight, natural and wide presets set timing, detune and width together, so you can start near the sound you want."
+          "title": "Preset storage",
+          "body": "Free includes Tight, Natural and Wide plus manual adjustments, with no saved preset library. When repeat sessions make saved settings, larger batches or longer files worthwhile, compare the [Vocal Doubler pricing options](/pricing/)."
         }
-      ],
-      "table": {
-        "caption": "What each control changes in the doubled result",
-        "columns": [
-          "Control",
-          "What it changes",
-          "What to listen for"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Delay",
-              "How far apart the two copies sit in time",
-              "Nearer sounds glued; further sounds like two singers."
-            ],
-            "status": "working",
-            "evidenceRefs": [
-              "ev_215"
-            ],
-            "observedAt": "2026-12-24",
-            "sourceUrl": "https://www.soundonsound.com/techniques/doubling-thicker-sounds"
-          },
-          {
-            "cells": [
-              "Detune cents",
-              "The pitch offset applied to each copy, measured in cents",
-              "A few cents adds width; too much sounds out of tune."
-            ],
-            "status": "working",
-            "evidenceRefs": [
-              "ev_215"
-            ],
-            "observedAt": "2026-12-24",
-            "sourceUrl": "https://www.soundonsound.com/techniques/doubling-thicker-sounds"
-          },
-          {
-            "cells": [
-              "Stereo width",
-              "How far left and right copies sit from the centre",
-              "Wider spread across the stereo field."
-            ],
-            "status": "working",
-            "evidenceRefs": [
-              "ev_215"
-            ],
-            "observedAt": "2026-12-24",
-            "sourceUrl": "https://www.soundonsound.com/techniques/doubling-thicker-sounds"
-          },
-          {
-            "cells": [
-              "Mix",
-              "How much doubled signal blends with the original",
-              "Drier keeps the take honest; wetter sounds fuller."
-            ],
-            "status": "working",
-            "evidenceRefs": [
-              "ev_215"
-            ],
-            "observedAt": "2026-12-24",
-            "sourceUrl": "https://www.soundonsound.com/techniques/doubling-thicker-sounds"
-          },
-          {
-            "cells": [
-              "Presets",
-              "Tight, natural and wide starting points for timing, detune and width",
-              "Start near your target, then fine-tune."
-            ],
-            "status": "working",
-            "evidenceRefs": [
-              "ev_215"
-            ],
-            "observedAt": "2026-12-24",
-            "sourceUrl": "https://www.soundonsound.com/techniques/doubling-thicker-sounds"
-          }
-        ],
-        "lastCheckedAt": "2026-12-24"
-      }
+      ]
     },
     {
-      "id": "mono-compatibility",
-      "title": "Check it in mono first",
-      "body": "A wide vocal can sound enormous on headphones and then thin out on one speaker. Mono compatibility is the check for that: sum the left and right channels to a single speaker and listen for what disappears. Two copies that sit too close together cancel each other out through phase cancellation, and the vocal loses body exactly where it matters. The mono compatibility preview plays that summed result beside the stereo version, so you can back the width off before the mix leaves your studio."
-    },
-    {
-      "id": "presets-and-controls",
-      "title": "Presets, fine-tuning and the bypass",
-      "body": "Start from one of three presets and adjust from there. Tight keeps the doubles close for a thick centre; natural sits between glued and wide; wide pushes the left and right copies apart for a broad stereo image. Delay, detune cents, stereo width and mix are editable after any preset, so the preset is a starting point rather than a lock. When you want to prove the effect to yourself, the matched-level bypass plays your dry take at the same loudness as the doubled version, so louder is not mistaken for better. Reset returns every control to the preset's values."
-    },
-    {
-      "id": "exports",
-      "title": "What you get out",
-      "body": "The download is a real stereo WAV built from the two channels: it keeps your original duration to the sample, smooths the edges so the file does not click at the start or end, and is written at a level that avoids clipping. Nothing is stripped, watermarked or trimmed. Open the file in any DAW and the left and right channels already sit apart in the stereo field."
-    },
-    {
-      "id": "limits",
-      "title": "Free limits and what a paid plan adds",
-      "body": "The free version handles any single file up to 3 minutes with all three presets, every editable control, mono compatibility preview, matched-level bypass and the full-length stereo WAV download, with no account and no watermark. Files longer than 3 minutes, more than one file at a time, and presets saved across visits belong to the paid plans, which start at $12 a month. Free processing and free export are never gated behind a sign-in.",
+      "id": "browser-or-plugin",
+      "title": "Browser or DAW plugin",
+      "body": "A browser tool suits a quick render from one finished take; a daw plugin suits automation and live adjustments inside a session. Neither format is automatically better for every mix.",
       "items": [
         {
-          "title": "Free, no sign-up",
-          "body": "Up to 3 minutes per file, one file at a time, with the full control set and the stereo WAV download."
+          "title": "Choose browser for zero setup",
+          "body": "Stay here when you want to audition width before opening a project, avoid another licence activation or render a file you can place on a spare stereo track."
         },
         {
-          "title": "Pro, $12 a month",
-          "body": "Files up to 15 minutes, 5 files at a time, 500 runs a month and 20 saved presets. $5 for your first month for new customers, then $12/mo."
+          "title": "Choose a plugin for live recall",
+          "body": "Use a DAW plug-in when you want the effect on a channel strip during mix moves, parameter automation or instant changes to an edited arrangement. For example, iZotope's free download page describes a plug-in workflow, and its official product page was read on 28 December 2026: [iZotope Vocal Doubler](https://www.izotope.com/en/products/vocal-doubler.html)."
         },
         {
-          "title": "Studio, $24 a month",
-          "body": "Files up to an hour, 25 files at a time, 3000 runs a month and 200 saved presets."
+          "title": "Watch upload-based online models",
+          "body": "Some browser services process on remote servers and meter exports with credits. Selekt Audio's pricing page, read on 28 December 2026, lists a three-credit signup grant and paid credit tiers: [Selekt Audio pricing](https://selektaudio.com/pricing/). Check that trade-off before uploading unreleased vocals."
         },
         {
-          "title": "Annual options",
-          "body": "Pro is $120 a year and Studio is $240 a year, with the same monthly allowances."
-        },
-        {
-          "title": "The same audio engine",
-          "body": "Every plan runs the same doubling on your device; paid plans buy file length, batch size and saved presets."
+          "title": "Independent and unaffiliated",
+          "body": "Vocal Doubler is an independent site and is not affiliated with, sponsored by or endorsed by iZotope, Selekt Audio, Waves or Sonnox. Product names identify alternatives only."
         }
-      ],
-      "table": {
-        "caption": "Free, Pro and Studio at a glance",
-        "columns": [
-          "Plan",
-          "Monthly price",
-          "File length",
-          "Files at once",
-          "Runs per month",
-          "Saved presets"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Free",
-              "$0",
-              "Up to 3 minutes",
-              "1",
-              "No stated cap",
-              "Not saved across visits"
-            ],
-            "status": "working",
-            "evidenceRefs": [],
-            "observedAt": "2026-12-24",
-            "sourceUrl": ""
-          },
-          {
-            "cells": [
-              "Pro",
-              "$12 a month",
-              "Up to 15 minutes",
-              "5",
-              "500",
-              "20"
-            ],
-            "status": "working",
-            "evidenceRefs": [],
-            "observedAt": "2026-12-24",
-            "sourceUrl": ""
-          },
-          {
-            "cells": [
-              "Pro yearly",
-              "$120 a year",
-              "Up to 15 minutes",
-              "5",
-              "500",
-              "20"
-            ],
-            "status": "working",
-            "evidenceRefs": [],
-            "observedAt": "2026-12-24",
-            "sourceUrl": ""
-          },
-          {
-            "cells": [
-              "Studio",
-              "$24 a month",
-              "Up to 1 hour",
-              "25",
-              "3000",
-              "200"
-            ],
-            "status": "working",
-            "evidenceRefs": [],
-            "observedAt": "2026-12-24",
-            "sourceUrl": ""
-          },
-          {
-            "cells": [
-              "Studio yearly",
-              "$240 a year",
-              "Up to 1 hour",
-              "25",
-              "3000",
-              "200"
-            ],
-            "status": "working",
-            "evidenceRefs": [],
-            "observedAt": "2026-12-24",
-            "sourceUrl": ""
-          }
-        ],
-        "lastCheckedAt": "2026-12-24"
-      }
+      ]
     },
     {
-      "id": "plugins-comparison",
-      "title": "Why a browser tool instead of a plugin",
-      "body": "The doubling plugins in this category are installable software. [iZotope's Vocal Doubler](https://izotope.com/en/products/vocal-doubler.html) is a free plug-in for AAX, AU, VST2 and VST3 hosts, which means a download and a DAW before you hear anything. The commercial options charge for the same job (prices below as of 24 Dec 2026): [Waves Doubler](https://www.waves.com/plugins/doubler) ships through a Creative Access subscription at $14.99 a month or $149.99 a year (Essential) and $24.99 a month or $249.99 a year (Ultimate), each with a 7-day trial, [Sonnox VoxDoubler](https://www.sonnox.com/products/voxdoubler) is a one-time $92.99 purchase with two activations, and [Soundtoys MicroShift](https://www.soundtoys.com/product/MicroShift) is listed at $99 with a promotional $39. Vocal Doubler needs no install, no account and no subscription, and it runs where the file already is: your browser. If you later decide a plugin belongs in your template, you will know what the sound should be, because you will have mixed it here first."
+      "id": "daw-workflow",
+      "title": "Move the double into your DAW",
+      "body": "The downloaded file is a static stereo recording, so importing it should behave like placing any other audio part on a track. A few placement habits keep it tight.",
+      "steps": [
+        {
+          "title": "Download and name the version",
+          "body": "Export once you are happy with the bypass and mono checks, then give the WAV a name that records the source take and setting, such as verse-lead-wide-01. Keeping versions distinct prevents an older render from silently returning after a later edit."
+        },
+        {
+          "title": "Place on a stereo audio track",
+          "body": "Drag the file into your project on a stereo track at bar 1 of its original position. Match the session's sample rate handling through your DAW's normal import conversion rather than resampling manually, and do not use time-stretching to fit a region."
+        },
+        {
+          "title": "Align the transient reference",
+          "body": "Because the export retains the source duration, its start should line up with the dry take when placed at the same timeline position. Nudge only if your source file had leading silence trimmed elsewhere. Zoom in on a sharp consonant to confirm there is no accidental gap."
+        },
+        {
+          "title": "Blend under the lead",
+          "body": "Start with the doubled track fader well below the main vocal and bring it up until the lead feels supported. Panning is already represented in the stereo file, so avoid narrow stereo-placement effects that collapse its sides. If you add reverb, send both tracks so they occupy one space."
+        },
+        {
+          "title": "Recheck in the full arrangement",
+          "body": "Solo checks can mislead: cymbals, guitars and backing vocals mask subtle doubling. Bypass your other widening buses, listen in mono through the mix bus, then restore stereo. The right setting is the one that makes the hook feel fuller without softening lyric attacks."
+        }
+      ]
+    },
+    {
+      "id": "limits-and-inputs",
+      "title": "Limits and safe input handling",
+      "body": "A derived double can thicken one performance, but it does not recreate a singer choosing new phrasing on a second pass. Knowing where artifacts appear saves mix time.",
+      "items": [
+        {
+          "title": "Empty or unreadable files",
+          "body": "An empty drop or a file the browser cannot decode produces an error state rather than a fake waveform or silent download. Choose a valid, browser-decodable recording of your own and try again; you never receive a canned sample posing as your voice."
+        },
+        {
+          "title": "Vibrato, sibilance and sustained notes",
+          "body": "Heavy pitch modulation or wide detune can make sustained notes sound unstable, and high frequencies can draw attention to the doubling itself. Lower wet level or pitch spread when sibilance starts to hiss around the centre image."
+        },
+        {
+          "title": "Rendered, not real-time monitoring",
+          "body": "This tool renders a file for export instead of processing a live microphone feed with near-zero latency. It also does not separate stems, generate a harmony line or invent musical parts you did not record."
+        },
+        {
+          "title": "Browser support and feedback",
+          "body": "Current desktop browsers with Web Audio support are the best target for longer renders. If a valid file fails, the controls behave unexpectedly or the download sounds wrong, send the input format and expected result through the [contact page](/contact/)."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions singers and mixers ask",
+      "body": "Practical answers on usage rights, effect boundaries, source quality and session handling sit below."
+    },
+    {
+      "id": "closing-action",
+      "title": "Double your next take",
+      "body": "Bring back a dry recording and test one preset against the original."
     }
   ],
   "faq": [
     {
-      "question": "Is Vocal Doubler free to use?",
-      "answer": "Yes. Any single file up to 3 minutes is doubled and downloaded as a stereo WAV for free, with no account, no watermark and no sign-up. Longer files and multi-file batches belong to the paid plans."
+      "question": "Can I use the exported double in commercial music?",
+      "answer": "Yes. You retain your rights in the recording you provide and in the resulting mix; Vocal Doubler claims no ownership of your performance or the exported WAV. Make sure you have the right to use the source vocal, including any sampled or guest performance. Paid plans change workflow limits, not ownership. The site's [terms of use](/terms/) set out the wider service conditions."
     },
     {
-      "question": "Does my audio get uploaded anywhere?",
-      "answer": "No. The file is read and processed in your browser on your own device; the recording never leaves it, which is why the tool works with no account and no sign-up."
+      "question": "How is a vocal doubler different from a chorus effect?",
+      "answer": "A chorus effect usually adds modulated delay lines whose timing sweeps continuously, producing a recognisable shimmer or movement. Vocal doubling here focuses on small, comparatively steady per-side timing and pitch differences blended around a dry centre. That aims for the impression of additional takes rather than an obviously swirling modulation effect, though excessive settings can still sound chorus-like."
     },
     {
-      "question": "What is a vocal doubler, in plain words?",
-      "answer": "It widens one take into a stereo double. Instead of singing the part twice, you get a left copy and a right copy that drift apart slightly in timing and pitch, which is what makes double tracking sound thick rather than loud."
+      "question": "What kind of source recording gives the cleanest result?",
+      "answer": "A dry, single-voice take with clear pitch, consistent mic distance and little printed room reverb is easiest to control. Heavy room ambience or an existing stereo chorus gets duplicated along with the voice, which can make the image blurry. Clean up distracting noise before doubling, and leave space in your recording level so summed peaks remain comfortable."
     },
     {
-      "question": "What are detune cents?",
-      "answer": "A cent is a hundredth of a semitone. The detune setting shifts each copy by a few cents, so the double is close enough to blend and different enough to widen the voice."
+      "question": "Does it work on a phone or tablet?",
+      "answer": "The page is designed to remain usable at a 320-pixel screen width with touch and keyboard access, and processing uses your device's CPU rather than requiring a separate graphics chip. A phone can still take longer than a desktop on long recordings. Keep the browser tab open while rendering, and download your WAV before switching away or closing it."
     },
     {
-      "question": "Why check the result in mono?",
-      "answer": "Summed to one speaker, closely spaced copies can cancel each other out through phase cancellation and leave the vocal thin. The mono compatibility preview plays that summed version so you can widen or pull back before you export."
+      "question": "Will closing the tab save my audio and settings?",
+      "answer": "Download your WAV before closing or reloading the page. Audio held for an unexported take lives in that page session, so a fresh load starts empty instead of restoring a previous recording. A file already saved to your downloads folder is unaffected. Saved preset libraries for returning sessions are part of the paid tiers rather than anonymous free storage."
     },
     {
-      "question": "What does the matched-level bypass do?",
-      "answer": "It plays your dry take at the same loudness as the doubled version. That removes the loudness advantage, so the comparison tells you whether the width is actually helping."
-    },
-    {
-      "question": "Can I edit the presets?",
-      "answer": "Yes. Tight, natural and wide presets set timing, detune and width, and every one of those stays editable after you pick it, so a preset is a starting point rather than a lock."
-    },
-    {
-      "question": "What file do I download?",
-      "answer": "A real stereo WAV with the left and right doubles already separated, keeping your original length, with smoothed edges and no clipping. It opens in any DAW as a stereo file."
+      "question": "Can this replace recording real backing harmonies?",
+      "answer": "No. The effect varies timing and pitch slightly around the notes you sang; it does not compose a third above, a fifth above or another melodic part. Use it to widen a unison line, thicken a harmony you actually recorded or add density to a hook. If you need distinct harmonic movement or call-and-response parts, record or programme those separately."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Vocal Doubler - Double Your Vocals Online, Free",
-    "url": "https://vocaldoubler.com/",
-    "description": "Vocal Doubler widens one vocal take into a stereo double in your browser. Free, no plugin, no sign-up, audio never uploaded.",
-    "mainEntity": {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is Vocal Doubler free to use?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Any single file up to 3 minutes is doubled and downloaded as a stereo WAV for free, with no account, no watermark and no sign-up. Longer files and multi-file batches belong to the paid plans."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does my audio get uploaded anywhere?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. The file is read and processed in your browser on your own device; the recording never leaves it, which is why the tool works with no account and no sign-up."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is a vocal doubler, in plain words?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It widens one take into a stereo double. Instead of singing the part twice, you get a left copy and a right copy that drift apart slightly in timing and pitch, which is what makes double tracking sound thick rather than loud."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are detune cents?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A cent is a hundredth of a semitone. The detune setting shifts each copy by a few cents, so the double is close enough to blend and different enough to widen the voice."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why check the result in mono?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Summed to one speaker, closely spaced copies can cancel each other out through phase cancellation and leave the vocal thin. The mono compatibility preview plays that summed version so you can widen or pull back before you export."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What does the matched-level bypass do?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It plays your dry take at the same loudness as the doubled version. That removes the loudness advantage, so the comparison tells you whether the width is actually helping."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I edit the presets?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Tight, natural and wide presets set timing, detune and width, and every one of those stays editable after you pick it, so a preset is a starting point rather than a lock."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What file do I download?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A real stereo WAV with the left and right doubles already separated, keeping your original length, with smoothed edges and no clipping. It opens in any DAW as a stereo file."
-          }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Vocal Doubler",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://vocaldoubler.com/",
+        "description": "Free browser vocal doubling tool with presets, level-matched bypass, mono compatibility preview and stereo WAV export.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
         }
-      ]
-    }
-  },
-  "assetCredits": []
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use the exported double in commercial music?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You retain your rights in the recording you provide and in the resulting mix; Vocal Doubler claims no ownership of your performance or the exported WAV. Make sure you have the right to use the source vocal, including any sampled or guest performance. Paid plans change workflow limits, not ownership. The site's terms of use set out the wider service conditions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is a vocal doubler different from a chorus effect?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A chorus effect usually adds modulated delay lines whose timing sweeps continuously, producing a recognisable shimmer or movement. Vocal doubling here focuses on small, comparatively steady per-side timing and pitch differences blended around a dry centre. That aims for the impression of additional takes rather than an obviously swirling modulation effect, though excessive settings can still sound chorus-like."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What kind of source recording gives the cleanest result?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A dry, single-voice take with clear pitch, consistent mic distance and little printed room reverb is easiest to control. Heavy room ambience or an existing stereo chorus gets duplicated along with the voice, which can make the image blurry. Clean up distracting noise before doubling, and leave space in your recording level so summed peaks remain comfortable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone or tablet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The page is designed to remain usable at a 320-pixel screen width with touch and keyboard access, and processing uses your device's CPU rather than requiring a separate graphics chip. A phone can still take longer than a desktop on long recordings. Keep the browser tab open while rendering, and download your WAV before switching away or closing it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will closing the tab save my audio and settings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download your WAV before closing or reloading the page. Audio held for an unexported take lives in that page session, so a fresh load starts empty instead of restoring a previous recording. A file already saved to your downloads folder is unaffected. Saved preset libraries for returning sessions are part of the paid tiers rather than anonymous free storage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can this replace recording real backing harmonies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The effect varies timing and pitch slightly around the notes you sang; it does not compose a third above, a fifth above or another melodic part. Use it to widen a unison line, thicken a harmony you actually recorded or add density to a hook. If you need distinct harmonic movement or call-and-response parts, record or programme those separately."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

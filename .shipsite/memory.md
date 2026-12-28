@@ -23,4 +23,5 @@ _(none yet)_
 - 2026-12-26 · QA keeps finding: commerce:site-payment-redirect: Stripe preview scope mismatch — Stop checkout. Verify the preview deployment, selected provider, project and test mode before changing any binding. Do not change credenti — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_75175385-3ae-infra-qa)
 
 ## Lessons
-_(none yet)_
+- 2026-12-28 · tool_specs 验收样例格式：断言用对象形式 {"kind":"contains","value":"…"}（"contains:x" 字符串会被当 non-empty 拒）；文件输入的错误案例用 files["<input>"]={name,mimeType,base64} 嵌真实字节，不在 given 里写文件名；input id 规范化为 kebab-case；idle 案例仍须给至少一个字面值。 — why: vocaldoubler vocal-doubler-widen 工具两轮被 tool-spec-acceptance-invalid 拒，按 gate 提示改后通过。 (from run_1b81fb39-8ad-design)
+- 2026-12-28 · check_design 的 components 检查只在 prose（契约前的文字）里找控件规格：primary/secondary button、not-ready 态、select、slider 必须在 prose 用英文名写出三态（rest/hover/not-ready/focus），写在 variant_defaults 或 visual_recipe.css 里不被读取。 — why: vocaldoubler 设计轮：控件规格写进 variant_defaults 与 visual_recipe 后检查仍失败，补进 prose 立即通过。 (from run_1b81fb39-8ad-design)

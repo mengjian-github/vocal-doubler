@@ -1,110 +1,83 @@
 {
-  "title": "Vocal Doubler Terms of Use - Subscriptions and Fair Use",
-  "description": "Read Vocal Doubler's terms for recording rights, acceptable use, subscriptions, local audio processing and liability when using the browser tool.",
-  "h1": "Terms of Use",
-  "heroText": "These Terms of Use govern your access to Vocal Doubler at vocaldoubler.com. By using the site, you agree to use the vocal processing tool lawfully and only with audio you have the right to work with.",
-  "ctas": [],
+  "title": "Vocal Doubler Terms of Use — Site Rules",
+  "description": "The terms governing Vocal Doubler's browser audio tool, user-owned recordings, paid plans, acceptable use and independent operation.",
+  "h1": "Vocal Doubler Terms of Use",
+  "heroText": "By using Vocal Doubler you agree to these terms. They cover both the anonymous browser tool and optional paid subscriptions.",
+  "ctas": [
+    {
+      "label": "View plan terms",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Read refund terms",
+      "href": "/refund/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "using-the-tool",
+      "id": "using-tool",
       "title": "Using the tool",
-      "body": "Vocal Doubler is an independent site run by its owner. The free browser tool and paid plans process your audio according to the limits shown on the [pricing page](/pricing/).",
+      "body": "Vocal Doubler derives stereo copies from a recording you supply and exports a WAV of the original duration. You remain responsible for the audio you choose and where you use the result.",
       "items": [
         {
-          "title": "Your recordings",
-          "body": "You retain ownership of your recordings. You are responsible for having permission to process, modify and export every voice and performance you submit to the tool."
+          "title": "Your rights in audio",
+          "body": "Only process recordings you own or have permission to use. Double tracking created from your take does not give anyone else rights to the underlying performance or composition."
         },
         {
-          "title": "Acceptable use",
-          "body": "Do not use the service for unlawful material, infringing copies, attempts to disrupt the site, or automated extraction that interferes with other visitors' access."
+          "title": "Local output",
+          "body": "Results depend on your source take and chosen settings such as stereo width and timing. Check the exported WAV in your own mix environment before relying on it."
         },
         {
-          "title": "Your export",
-          "body": "Vocal Doubler's stereo wav export creates a new audio file from your input. Keep your original master recording separately before importing a mix."
+          "title": "Independent service",
+          "body": "Vocal Doubler is an independent site run by its owner and is not affiliated with, sponsored by or endorsed by any DAW or plugin manufacturer named in guides."
         }
       ]
     },
     {
-      "id": "processing-and-availability",
-      "title": "Processing and availability",
-      "body": "The effect derives two channels from your original take, using local audio processing for the core browser experience. Settings such as stereo width, delay ms offsets and dry wet mix shape the rendered result.",
+      "id": "accounts-paid",
+      "title": "Accounts and payment",
+      "body": "Anonymous core use does not require an account. Paid plans renew for the period you select unless cancelled, and their numerical allowances are shown on the pricing page.",
       "items": [
         {
-          "title": "Creative result, not a guarantee",
-          "body": "Doubling changes timing, pitch variation and channel balance. Results depend on the source performance, and a wider sound is not guaranteed to suit every arrangement or playback system."
+          "title": "Account security",
+          "body": "Keep access to your sign-in account under your control and tell us promptly if you believe someone else has used your paid allowance."
         },
         {
-          "title": "Service changes",
-          "body": "We may maintain, update or limit features to keep the service reliable. Paid-plan limits and current features are stated on the pricing page when you buy."
-        }
-      ],
-      "table": {
-        "caption": "What shapes a result and what to keep in mind",
-        "columns": ["Setting or term", "What it does"],
-        "rows": [
-          {
-            "cells": ["Stereo width, delay ms offsets and dry/wet mix", "Shape the two channels rendered locally from your original take"]
-          },
-          {
-            "cells": ["Timing, pitch variation and channel balance", "Change with the source performance; a wider sound is not guaranteed to suit every arrangement or playback system"]
-          },
-          {
-            "cells": ["Paid-plan limits and features", "Maintained or updated for reliability and stated on the pricing page when you buy"]
-          }
-        ]
-      }
-    },
-    {
-      "id": "subscriptions-and-termination",
-      "title": "Paid plans and termination",
-      "body": "Paid subscriptions renew for the billing period you select until cancelled. Annual plans are billed once for the year, while monthly plans bill each month.",
-      "items": [
-        {
-          "title": "Introductory offer",
-          "body": "The new-customer first-month offer applies once to an eligible new customer and ends after the first monthly period, when the standard monthly price applies."
+          "title": "Billing changes",
+          "body": "We may change future subscription prices or allowances with notice before they apply to a renewal. Changes do not retroactively alter a period already paid for."
         },
         {
-          "title": "Cancellation",
-          "body": "Cancel before your renewal date to stop the next charge. Click \"Manage or cancel your subscription\" on the pricing page (/pricing/) (or in the account menu) to open the Stripe billing portal and cancel there. Access continues through the period already paid for, subject to the refund terms stated on our refund page."
-        },
-        {
-          "title": "Suspension",
-          "body": "We may suspend access where use threatens site security, violates these terms or involves fraudulent payment activity."
+          "title": "Cancellation and refunds",
+          "body": "Cancellation stops future renewal. Refund requests are handled under the [refund policy](/refund/), and plan details remain on the [pricing page](/pricing/)."
         }
       ]
     },
     {
-      "id": "legal-boundaries",
-      "title": "Disclaimers and liability",
-      "body": "The service is provided as available, without a promise of uninterrupted operation or fitness for a particular commercial release. Nothing in these terms limits rights that consumer law gives you and that cannot be excluded by contract.",
+      "id": "acceptable-use",
+      "title": "Acceptable use and liability",
+      "body": "Do not attempt to disrupt the site, bypass access controls, probe other users' accounts or misrepresent ownership of recordings. Ordinary audio export and use in a daw plugin workflow are permitted.",
       "items": [
         {
-          "title": "Your backup",
-          "body": "Because rendered audio is produced from your input, you are responsible for keeping a backup of source files and downloaded exports."
+          "title": "No warranty of uninterrupted use",
+          "body": "Browser compatibility and device memory affect local processing. The site is provided as available, without a guarantee that every file or browser will succeed."
         },
         {
-          "title": "Questions and disputes",
-          "body": "Read our [privacy policy](/privacy/) for data handling and our [refund policy](/refund/) for payment remedies, or [contact Vocal Doubler](/contact/) with a question about these terms."
+          "title": "Limitation of liability",
+          "body": "To the extent permitted by law, Vocal Doubler is not liable for indirect losses or for loss of local recordings; nothing here excludes rights that cannot lawfully be excluded."
+        },
+        {
+          "title": "Questions about these terms",
+          "body": "Send questions or legal notices through the [contact page](/contact/). If a provision is unenforceable, the remaining terms continue to apply."
         }
       ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Use",
-    "name": "Terms of Use — Vocal Doubler",
-    "url": "https://vocaldoubler.com/terms/",
-    "inLanguage": "en",
-    "author": {
-      "@type": "Organization",
-      "name": "Vocal Doubler",
-      "url": "https://vocaldoubler.com/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vocal Doubler",
-      "url": "https://vocaldoubler.com/"
-    }
+    "@type": "WebPage",
+    "name": "Vocal Doubler Terms of Use",
+    "url": "https://vocaldoubler.com/terms/"
   }
 }
