@@ -633,7 +633,7 @@ async function routeApi(request, env, ctx) {
   switch (`${method} ${pathname}`) {
     case "GET /api/auth/config": {
       // The bridge module answered when configured; reaching here means it is not yet.
-      return json({ configured: false, provider: "google" });
+      return json({ configured: false, sign_in_ready: false });
     }
     case "GET /api/auth/me": return handleAuthMe(request, env);
     case "POST /api/auth/logout": return handleLogout(request, env);

@@ -83,9 +83,9 @@ async function tryDecodeAll(bytes: Uint8Array, _mime: string): Promise<AudioBuff
 }
 
 export const DOUBLER_PRESETS = {
-  soft: { width: 15, gain: -18 },
+  neutral: { width: 8, gain: -22 },
+  tight: { width: 25, gain: -16 },
   natural: { width: 45, gain: -14 },
-  hard: { width: 70, gain: -12 },
   wide: { width: 100, gain: -15 },
 } as const;
 

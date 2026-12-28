@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const BASE = (process.env.SHIPSITE_URL || "").replace(/\/$/, "");
+const BASE = (process.env.SHIPSITE_URL || "http://localhost:4177").replace(/\/$/, "");
 let failed = false;
 function measure(name, ok, value, unit, detail) {
   console.log("MEASURE " + JSON.stringify({ name, ok, value, unit, detail }));

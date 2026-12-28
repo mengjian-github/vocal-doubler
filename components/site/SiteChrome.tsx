@@ -92,32 +92,28 @@ export function SiteFooter({ current }: { current: string }) {
     })),
   }));
   return (
-    <footer className="ss-footer">
-      <div className="ss-container">
-        <Footer smallprint={siteConfig.footerNote}>
-          <div className="ss-footer-top">
-            <div className="ss-footer-brand">
-              <Brand name={siteConfig.brandName} logo={siteConfig.brandLogo} />
-            </div>
-            <nav className="ss-footer-links" aria-label="Footer">
-              {groups.map((group) => (
-                <div key={group.title} className="ss-footer-group">
-                  <h3>{group.title}</h3>
-                  {group.links.map((link) => (
-                    <Link key={link.href} href={link.href} aria-current={link.current ? "page" : undefined}>
-                      {link.label}
-                    </Link>
-                  ))}
-                </div>
+    <Footer smallprint={siteConfig.footerNote}>
+      <div className="ss-footer-top">
+        <div className="ss-footer-brand">
+          <Brand name={siteConfig.brandName} logo={siteConfig.brandLogo} />
+        </div>
+        <nav className="ss-footer-links" aria-label="Footer">
+          {groups.map((group) => (
+            <div key={group.title} className="ss-footer-group">
+              <h3>{group.title}</h3>
+              {group.links.map((link) => (
+                <Link key={link.href} href={link.href} aria-current={link.current ? "page" : undefined}>
+                  {link.label}
+                </Link>
               ))}
-            </nav>
-          </div>
-        </Footer>
-        <p className="ss-footer-fine">
-          © {new Date().getFullYear()} {siteConfig.brandName} · Audio you drop is decoded on this device and never
-          leaves it. <Link href="/privacy/">Privacy</Link>
-        </p>
+            </div>
+          ))}
+        </nav>
       </div>
-    </footer>
+      <p className="ss-footer-fine">
+        © {new Date().getFullYear()} {siteConfig.brandName} · Audio you drop is decoded on this device and never
+        leaves it. <Link href="/privacy/">Privacy</Link>
+      </p>
+    </Footer>
   );
 }

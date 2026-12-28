@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container, Section, Closing, inline } from "@/components/Layout";
+import { Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -16,11 +16,11 @@ export function DocPage({ content, config, current }: NativeRouteProps & { curre
     <>
       <SiteHeader config={siteConfig} currentPath={current} />
       <main id="main">
-        <Container className="ss-doc">
+        <div className="ss-doc">
           <h1>{content.h1}</h1>
           <p className="ss-lead">{inline(content.heroText)}</p>
-        </Container>
-        <Container className="ss-copy">
+        </div>
+        <div className="ss-copy">
           <article>
             <CopySections sections={content.sections} />
             <CopyFaq faq={content.faq} />
@@ -35,7 +35,7 @@ export function DocPage({ content, config, current }: NativeRouteProps & { curre
               </Link>
             }
           />
-        </Container>
+        </div>
       </main>
       <SiteFooter current={current} />
     </>

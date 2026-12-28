@@ -65,6 +65,9 @@ const primary = {
   errorDecode: "This browser could not decode the audio file. Try a WAV or MP3.",
   errorProcess: "The take could not be widened. Try again with the same file.",
   errorTooLarge: "That file is over 100 MB. Use a shorter take or a lower-bitrate file.",
+  errorNoAudio: "That is not an audio take yet. Choose an audio file (WAV, MP3, OGG, FLAC) to widen.",
+  verdictStereo: "Stereo",
+  verdictMono: "Mono OK",
 
   emptyResult: "Your widened take appears here with a player and a WAV download.",
   errorLoadEncoder: "This browser could not load the encoder for that format. Try WAV.",

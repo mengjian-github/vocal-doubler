@@ -1,4 +1,4 @@
-import { HeroTool, Closing, Container, Section } from "@/components/Layout";
+import { HeroTool, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -17,7 +17,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
         <HeroTool id="tool" title={content.h1} intro={content.heroText}>
           <DoublerControls t={t} id="tool" />
         </HeroTool>
-        <Container className="ss-copy">
+        <div className="ss-copy">
           <CopySections
             sections={content.sections.map((s) =>
               s.id === "tool" ? { ...s, id: "tool-guide" } : s,
@@ -34,7 +34,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
               </Link>
             }
           />
-        </Container>
+        </div>
       </main>
       <SiteFooter current="/" />
     </>

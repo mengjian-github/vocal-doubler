@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container, Closing, inline } from "@/components/Layout";
+import { Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -134,11 +134,11 @@ export function PricingPage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={siteConfig} currentPath="/pricing/" />
       <main id="main">
-        <Container className="ss-doc">
+        <div className="ss-doc">
           <h1>{content.h1}</h1>
           <p className="ss-lead">{inline(content.heroText)}</p>
-        </Container>
-        <Container className="ss-copy">
+        </div>
+        <div className="ss-copy">
           <section className="ss-section" id="plans">
             <h2 className="ss-section__title">{plansSection?.title ?? "Plans"}</h2>
             <div className="ss-body"><div className="ss-flow">{plansSection?.body}</div></div>
@@ -189,7 +189,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
               </Link>
             }
           />
-        </Container>
+        </div>
       </main>
       <SiteFooter current="/pricing/" />
     </>

@@ -24,8 +24,8 @@ import { track } from "@/lib/shipsite-events";
 
 type MonitorMode = "wide" | "dry" | "mono";
 const presetSettings = {
-  soft: { delay: 14, cents: 3 }, natural: { delay: 18, cents: 5 },
-  hard: { delay: 21, cents: 8 }, wide: { delay: 25, cents: 10 },
+  neutral: { delay: 14, cents: 3 }, tight: { delay: 16, cents: 4 },
+  natural: { delay: 18, cents: 5 }, wide: { delay: 25, cents: 10 },
 };
 
 // Audio never leaves the device. Only a take above the anonymous allowance
@@ -57,9 +57,9 @@ const FORMAT_LABELS: Record<DoublerFormat, string> = {
 };
 
 const PRESET_LABELS: Record<DoublerPreset, string> = {
-  soft: "Soft",
+  neutral: "Neutral (dry)",
+  tight: "Tight",
   natural: "Natural",
-  hard: "Hard",
   wide: "Wide",
 };
 
@@ -306,6 +306,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
 
   const ready = Boolean(file) && !stage;
   const percent = Math.round(fraction * 100);
+  const verdict = mix === 0 || width === 0 ? t.verdictMono : t.verdictStereo;
 
   return (
     <div
@@ -373,7 +374,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
 
         {sampleSrc ? (
           <p className="vd-sample">
-            <button type="button" className="vd-link" data-demo-sample onClick={() => void trySample()}>
+            <button type="button" className="vd-link" data-demo-sample data-shipsite-example onClick={() => void trySample()}>
               {t.sample}
             </button>
             <span className="vd-sample__hint">{t.sampleHint}</span>
@@ -389,20 +390,19 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
           <div className="vd-more__body">
             <div className="vd-settings">
               <Field label={t.preset}>
-                <div className="vd-chips" role="radiogroup" aria-label={t.preset}>
-                  {DOUBLER_PRESET_IDS.map((id) => (
-                    <button
-                      key={id}
-                      type="button"
-                      role="radio"
-                      aria-checked={preset === id}
-                      className={`vd-chip${preset === id ? " is-on" : ""}`}
-                      onClick={() => applyPreset(id)}
-                    >
-                      {PRESET_LABELS[id]}
-                    </button>
+                <select
+                  className="vd-select"
+                  data-tool-input="preset"
+                  aria-label={t.preset}
+                  value={preset ?? "natural"}
+                  onChange={(event) => applyPreset(event.target.value as DoublerPreset)}
+                >
+                  {DOUBLER_PRESET_IDS.map((pid) => (
+                    <option key={pid} value={pid}>
+                      {PRESET_LABELS[pid]}
+                    </option>
                   ))}
-                </div>
+                </select>
               </Field>
 
               <Field label={t.width} htmlFor={`${id}-width`} value={`${width}%`}>
@@ -410,6 +410,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
                   id={`${id}-width`}
                   className="vd-range"
                   type="range"
+                  data-tool-input="width"
                   min={0}
                   max={100}
                   step={1}
@@ -423,15 +424,15 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
               </Field>
             </div>
             <Field label={t.mix} htmlFor={id + "-mix"} value={mix + "%"}>
-              <input id={id + "-mix"} data-mix className="vd-range" type="range" min={0} max={100} value={mix}
+              <input id={id + "-mix"} data-mix data-tool-input="wet" className="vd-range" type="range" min={0} max={100} value={mix} aria-valuetext={`${mix}%`}
                 onChange={e => { invalidate(); setMix(Number(e.target.value)); }} />
             </Field>
             <Field label={t.delay} htmlFor={id + "-delay"} value={delay + " ms"}>
-              <input id={id + "-delay"} data-delay className="vd-range" type="range" min={8} max={35} value={delay}
+              <input id={id + "-delay"} data-delay data-tool-input="delay-ms" className="vd-range" type="range" min={8} max={35} value={delay} aria-valuetext={`${delay} ms`}
                 onChange={e => { invalidate(); setDelay(Number(e.target.value)); }} />
             </Field>
             <Field label={t.detune} htmlFor={id + "-detune"} value={cents + " ct"}>
-              <input id={id + "-detune"} data-detune className="vd-range" type="range" min={0} max={12} value={cents}
+              <input id={id + "-detune"} data-detune data-tool-input="detune-cents" className="vd-range" type="range" min={0} max={12} value={cents} aria-valuetext={`${cents} cents`}
                 onChange={e => { invalidate(); setCents(Number(e.target.value)); }} />
             </Field>
             <Field label={t.format}>
@@ -465,6 +466,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
           onClick={(event) => {
             if (!ready) {
               event.preventDefault();
+              setError(t.errorNoAudio);
               document.getElementById(`${id}-file`)?.focus();
             }
           }}
@@ -516,7 +518,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
         ) : null}
 
         {error ? (
-          <p className="vd-field__error" role="alert" data-error={error}>
+          <p className="vd-field__error" role="alert" data-error={error} data-tool-error data-tool-output="vocal-doubler-widen">
             {error}{" "}
             <button type="button" className="vd-link" onClick={() => setError(null)}>
               {t.errorRetry}
@@ -530,7 +532,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
           <div className="vd-result__head">
             <h2 className="vd-result__title">{t.resultTitle}</h2>
             <p className="vd-result__meta">
-              {FORMAT_LABELS[result.format]} · {(result.bytes / 1024 / 1024).toFixed(1)} MB · {formatDuration(result.durationSeconds)} · peak{" "}
+              {verdict} · {FORMAT_LABELS[result.format]} · {(result.bytes / 1024 / 1024).toFixed(1)} MB · {formatDuration(result.durationSeconds)} · peak{" "}
               {result.peakDb.toFixed(1)} dBFS
             </p>
           </div>
@@ -585,7 +587,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
 
           <div className="vd-result__actions">
             <a className="vd-button vd-button--primary" href={result.url} download={result.name} data-shipsite-download={result.format}>
-              {t.download} {FORMAT_LABELS[result.format]}
+              {t.download} stereo {FORMAT_LABELS[result.format]}
             </a>
             <button type="button" className="vd-button vd-button--ghost" onClick={reset}>
               {t.again}
@@ -606,7 +608,7 @@ export default function DoublerControls({ t, id = "tool", sampleSrc = null, samp
   );
 }
 
-const DOUBLER_PRESET_WIDTH: Record<DoublerPreset, number> = { soft: 15, natural: 45, hard: 70, wide: 100 };
+const DOUBLER_PRESET_WIDTH: Record<DoublerPreset, number> = { neutral: 8, tight: 25, natural: 45, wide: 100 };
 
 function formatDuration(seconds: number): string {
   const total = Math.max(0, Math.round(seconds));
