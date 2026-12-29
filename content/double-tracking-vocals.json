@@ -1,0 +1,191 @@
+{
+  "title": "Double Tracking Vocals: One Take to a Stereo Double",
+  "description": "Learn double tracking vocals, then turn one take into a downloadable stereo double in your browser — with a real Natural-preset example and mono check.",
+  "h1": "How to Double Track Vocals — Even With Only One Take",
+  "heroText": "Double tracking is the trick behind a vocal that sounds bigger than one singer in one room: two versions of the same line, a hair apart in timing and tuning, heard as a single wide voice. You can get there by singing the part twice, or you can build the second voice from the take you already have. This guide covers both, then walks through the browser doubler on a real take, from preset to mono check to export.",
+  "ctas": [
+    {
+      "label": "Open the vocal doubler",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-double-tracking-is",
+      "title": "What double tracking actually is",
+      "body": "Vocal doubling is the practice of layering two performances of the same melody so that the ear reads them as one voice with width. The two layers are never identical. Each lands a few milliseconds away from the other in time, and each sits a few detune cents away in pitch, so the copies drift in and out of alignment across the phrase. That drift is the whole effect: where the copies agree the voice sounds solid, and where they disagree the voice sounds spread across the stereo field. A hard-panned pair with the dry vocal in the middle is the classic arrangement, but the principle is the same at any width — the doubling comes from the small differences, not from volume.",
+      "items": [
+        {
+          "title": "Why the offsets have to stay small",
+          "body": "Push the timing gap far enough and the second copy stops sounding like a double and starts sounding like an echo. Push the pitch gap far enough and it stops sounding like one singer and starts sounding like a harmony. The useful range is narrow, which is why the offsets are measured in milliseconds and cents rather than in beats and semitones."
+        },
+        {
+          "title": "What doubling is not",
+          "body": "It is not a chorus effect in the modulated sense, and it is not harmony generation. Nothing new is being composed: the second voice carries the same words, the same melody and the same phrasing as the first. It is also not pitch correction — the copies are deliberately detuned against each other, not pulled toward a scale."
+        }
+      ]
+    },
+    {
+      "id": "when-to-double",
+      "title": "When to double, and when to leave the vocal alone",
+      "body": "Width is a decision, not a default. A doubled chorus or hook announces itself: the melody is the thing the listener is meant to remember, and a second voice gives it size without needing more instrumentation. A doubled intimate verse does the opposite. If the lyric is supposed to feel like one person speaking close to a microphone, a second voice — however subtle — turns it into a performance, and the closeness goes with it. Verses, whispered lines and anything where the breath and the consonants are the point usually sit better dry, with the double saved for the lift.",
+      "items": [
+        {
+          "title": "A real second take",
+          "body": "Singing the part again gives you something no process can: a genuinely different performance. The syllable stress falls differently, the breath lands elsewhere, the note endings differ, and the blend is unpredictable in the way live music is. It costs studio time, it costs a singer who can sing the line the same way twice, and it gives you a second file to comp, tune and level — but the result has a life of its own, and it is the right choice when the song can carry two human readings of the line."
+        },
+        {
+          "title": "A processed double from one take",
+          "body": "Copying your own recording and offsetting it in time, pitch and stereo position is the fast, repeatable route. It is consistent, it can be adjusted after the fact, and it works when you only have one usable take. What it cannot do is invent a second performance: the phrasing, the dynamics and the consonants are the same as the original, so the width comes from the offsets rather than from the singer. That is a different sound with a different place — narrower in character, far more controllable, and available the moment the take is finished."
+        },
+        {
+          "title": "The honest contrast",
+          "body": "Neither is better. A re-sung double wins on character and loses on control; a processed double wins on control and loses on character. Many records use both, and the processed route is what makes a home recording workable when a second pass would cost more than it gives."
+        }
+      ]
+    },
+    {
+      "id": "recording-a-second-take",
+      "title": "Recording a second take the classic way",
+      "body": "If you are going to sing the part twice, the second pass is not an exercise in accuracy. Three things decide whether the two takes blend or fight.",
+      "items": [
+        {
+          "title": "Feel beats perfection",
+          "body": "The second pass should sound like the same singer in the same mood, not like a corrected copy. If you chase every syllable to match the first take, the two layers lock together so tightly that the offsets vanish and the doubling disappears; the width you were after was never in the timing accuracy. Sing it the way you would sing it on stage, and let the phrasing land where it lands."
+        },
+        {
+          "title": "Match the dynamics and the distance to the mic",
+          "body": "Blend depends on level and tone. If the second pass is louder, or sung from closer to the microphone, it will not read as a twin of the first — it will read as the lead with a quieter shadow, or as a thinner voice beside a fuller one. Keep the same distance, the same input gain and roughly the same effort, and avoid turning your head or shifting off-axis between passes."
+        },
+        {
+          "title": "The small natural errors are the point",
+          "body": "Nobody sings a line twice identically, and that is the gift. The tiny differences in timing and tuning between the two passes are exactly what the ear reads as width. A second take that is too clean leaves nothing to hear, so resist the urge to fix every wobble afterwards — tidy the obvious problems and leave the rest."
+        }
+      ]
+    },
+    {
+      "id": "only-one-take",
+      "title": "Only one take? Build the double without re-singing",
+      "body": "The browser doubler on the home page takes the recording you already have and generates the second voice from it. Everything is set by four controls that work together: delay time, detune cents, stereo width and the dry/wet mix. Delay time sets how far apart the copies sit in time, detune cents sets how far apart they sit in pitch, stereo width sets how far apart they sit left and right, and the mix sets how much of the doubled signal sits against the untouched original. Rather than making you dial all four from zero, the tool ships three presets — Tight, Natural and Wide — that move the four controls together to a working balance, so a usable double is one click away. From there you fine-tune: the presets are a starting position, not a verdict, and every control stays editable.",
+      "items": [
+        {
+          "title": "Tight",
+          "body": "The closest to the original performance. The copies stay near the dry vocal in time and pitch, so the voice gains some body and a little width without sounding like an effect."
+        },
+        {
+          "title": "Natural",
+          "body": "The middle position, and the one to reach for first on a lead vocal. The offsets are large enough to hear as width and small enough to stay inside one voice."
+        },
+        {
+          "title": "Wide",
+          "body": "The most spread setting, suited to choruses, stacked hooks and backgrounds where the vocal is meant to sit around the centre rather than in it."
+        },
+        {
+          "title": "Where to go next",
+          "body": "Open the [vocal doubler](/) with your own file and start on a preset, then adjust from what you hear. The rest of this page is that process on a real take."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: one take, Natural preset, exported and checked",
+      "body": "The example below is the sequence to run on your own recording, because the numbers that matter are the ones the tool shows for your file. Load the take into the [doubler](/), choose Natural, and read the four controls before you touch anything: delay time, detune, width and mix. Those values are the example's starting point, and they are the values to return to if an adjustment goes wrong. Nothing in the preset is locked, so treat the reading as a baseline you can edit — nudge one control, listen, and note what changed. The preset moves all four together; your edits move one at a time, which is why it is worth writing the original reading down.",
+      "items": [
+        {
+          "title": "Step 1 — load and listen dry",
+          "body": "Drop the vocal file onto the tool and play it once with the doubling out of the way, so you know what the raw take sounds like: where the sibilants sit, where the breaths are, and whether the performance is the one you want to keep. A double built from a take you dislike only gives you more of it."
+        },
+        {
+          "title": "Step 2 — click Natural and A/B",
+          "body": "Switch the doubling on and flip between dry and doubled while the take plays. Listen for the first moment where the voice stops sounding like one microphone and starts sounding like a pair. If the change is hard to hear, the take may be very dry and close, which is the case where the mix control earns its keep."
+        },
+        {
+          "title": "Step 3 — edit one control at a time",
+          "body": "Raise the delay time and the copies separate until an echo appears; back it off. Raise detune and the two voices drift apart in pitch until the line sounds like a harmony; back it off. Widen the stereo field for more spread, and pull the mix down if the original starts to lose its centre. One change per listen keeps you able to tell which control did what."
+        },
+        {
+          "title": "Step 4 — export the stereo WAV",
+          "body": "Export, then look at what came out rather than assuming. The tool runs its own export checks on duration, peak level and the edges of the file, and tells you when a check fails, so a clean report is the first thing to read."
+        },
+        {
+          "title": "Step 5 — verify against the input",
+          "body": "Compare the exported file with the source: the duration should match the input to the sample, so the double drops back into your session at the same start point with no gap or tail. The left and right channels should differ from each other, which is what makes the file true stereo rather than the same mono signal in both sides. And the peaks should sit below clipping, with no flat-topped passages in the waveform display. If the duration is off, the export was interrupted; if the channels are identical, the width or mix was at a position that produced no doubling; if the peaks are flat, pull the mix or the level back and export again."
+        },
+        {
+          "title": "Limits of this route",
+          "body": "A double built from one take inherits that take's performance exactly, so it cannot rescue a weak delivery, and it will not create a harmony or a corrected pitch. It is a mixing move on a finished vocal, not a substitute for a better recording, and it is not built for live use."
+        }
+      ]
+    },
+    {
+      "id": "check-in-mono",
+      "title": "Check in mono before you trust it",
+      "body": "A double that sounds enormous on two speakers can disappear on one, because the two sides of a wide vocal are often out of step with each other, and when they are summed to a single channel the differences that created the width start cancelling instead of adding. The tool's mono compatibility preview sums the channels so you can hear that collapse directly. Run it on every double before you export: if the vocal gets noticeably quieter, thinner or hollow in mono, the offsets are doing more work than the mix can carry, and the fix is a smaller gap in delay time or detune rather than more level.",
+      "items": [
+        {
+          "title": "Compare at matched level",
+          "body": "Loudness fools the ear, and a doubled vocal is usually louder than the dry one, so an A/B between them can sound like an improvement when it is only a level change. The tool's matched-level bypass keeps the comparison honest: switch between dry and doubled at the same perceived level, and judge the width rather than the volume."
+        },
+        {
+          "title": "What a good result sounds like",
+          "body": "In mono, a well-behaved double should still read as a full vocal — slightly narrower than in stereo, but not smaller, not phasey and not missing its low end. If it holds up there, it will hold up on a phone speaker, a small radio or any playback system that sums to one channel."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting by symptom",
+      "body": "Each fix below names the control that causes the symptom, so you can change one thing and hear whether it worked.",
+      "items": [
+        {
+          "title": "The vocal gets thinner or quieter instead of wider",
+          "body": "That is phase cancellation: the copies are far enough apart in time or pitch that parts of the signal cancel when the channels meet. Nudge the delay time in small steps until the low end returns, or reduce the detune cents if the thinning follows the pitch rather than the timing. Confirm the result in the mono preview before moving on."
+        },
+        {
+          "title": "The S sounds harsh or doubled",
+          "body": "Sibilance is the first thing to break, because two copies of the same consonant a few milliseconds apart read as a smeared, spitty S. Pull the mix back so the dry vocal leads, or reduce the detune so the copies stop splitting the consonant between them. Lowering width alone will not cure it — the problem is in the timing and pitch gap."
+        },
+        {
+          "title": "The centre sounds vague and the lead loses its place",
+          "body": "The original vocal is no longer dominant, so the melody drifts around the middle instead of sitting in it. Reduce the stereo width, or pull the mix down until the dry voice is clearly in front. Widening is the last thing to reach for when the centre is already soft."
+        },
+        {
+          "title": "The effect sounds like an echo rather than a double",
+          "body": "The delay time has gone past the point where the ear fuses the two copies into one voice. Bring it back toward the preset's value until the echo disappears and only the width remains."
+        },
+        {
+          "title": "Nothing seems to change",
+          "body": "Check that the doubling is switched on and that the mix is not at its dry end, then make sure the mono preview is off — a summed signal will hide the stereo difference you are listening for."
+        }
+      ]
+    },
+    {
+      "id": "try-it",
+      "title": "Run it on your own take",
+      "body": "Everything above takes a couple of minutes on a finished vocal. Open the [home page](/), drop in your recording, pick a preset, A/B dry against doubled at matched level, check mono, and export the stereo WAV — the file keeps the length of your original so it lines up with the rest of your session. Processing runs locally in your browser and your audio never uploads, so an unreleased song stays on your machine. If your takes are longer than a quick demo, the [plans](/pricing/) page covers what a paid tier adds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long can my vocal take be?",
+      "answer": "The free tool processes one vocal file up to 3 minutes, with all three presets, the editable controls, mono preview and stereo export. Paid plans raise the file length and add batch processing and saved presets; the [pricing page](/pricing/) lists the tiers."
+    },
+    {
+      "question": "Will doubling fix a vocal that is out of tune?",
+      "answer": "No. The second voice is generated from your take, so it carries the same tuning, and the detune control is a deliberate offset between the copies rather than a correction toward a scale. Fix the performance first, or re-sing the line, then double it."
+    },
+    {
+      "question": "Does the exported double stay in time with the rest of my song?",
+      "answer": "Yes — the export keeps the original duration, so when you place it at the same start point as your dry vocal it stays aligned with the backing track from the first sample to the last. The export check flags a duration mismatch rather than letting a short or padded file through."
+    },
+    {
+      "question": "Can I stack the result for a thicker stack?",
+      "answer": "You can run an exported double back through the tool as a new source file, but each pass multiplies the sibilance and the phase problems along with the width. If you want a thicker sound, start from the dry vocal and use a wider preset, or record a real second pass and double that."
+    }
+  ]
+}

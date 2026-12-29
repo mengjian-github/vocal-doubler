@@ -7,7 +7,7 @@ import { AccountArea } from "@/components/AccountArea";
 import { Brand, Header, Footer, type HeaderGroup } from "@/components/Layout";
 import { siteConfig, type SiteConfig } from "@/lib/site-config";
 
-type CurrentPath = { "/": string; "/contact/": string; "/privacy/": string; "/terms/": string; "/pricing/": string; "/cookies/": string; "/refund/": string };
+type CurrentPath = { "/": string; "/contact/": string; "/privacy/": string; "/terms/": string; "/pricing/": string; "/cookies/": string; "/refund/": string; "/double-tracking-vocals/": string };
 
 /** The path this page is rendered at, as the site lists it. */
 export function currentPathOf(pathname: string): string {
