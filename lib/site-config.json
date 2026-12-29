@@ -209,6 +209,17 @@
       "copyContractRef": "copy:b7497c34bf343b6e556f9820a73c4364a5dcd0c422de438106de745e7864a353",
       "verdict": "not_applicable",
       "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/double-tracking-vocals/",
+      "contentKey": "double-tracking-vocals",
+      "role": "guide",
+      "title": "Double Tracking Vocals: One Take to a Stereo Double",
+      "description": "Learn double tracking vocals, then turn one take into a downloadable stereo double in your browser — with a real Natural-preset example and mono check.",
+      "index": true,
+      "navLabel": "Double Tracking Guide",
+      "lastModified": "2026-12-29",
+      "canonical": "/double-tracking-vocals/"
     }
   ],
   "nav": [
@@ -1095,6 +1106,10 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "Double Tracking Guide",
+          "href": "/double-tracking-vocals/"
         }
       ]
     },

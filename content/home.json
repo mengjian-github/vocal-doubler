@@ -18,7 +18,7 @@
     {
       "id": "how-it-works",
       "title": "How the doubling works",
-      "body": "Double tracking is the technique of singing the same part twice, so the two takes drift apart by a hair in time and pitch. That drift is what makes a single voice sound thick instead of loud: Sound on Sound describes the thicker texture of double tracking as coming from minute pitch and timing differences between the takes ([Doubling For Thicker Sounds](https://www.soundonsound.com/techniques/doubling-thicker-sounds)). Vocal Doubler builds those differences from your own take instead of asking you to sing it again. It reads your file, writes a left copy and a right copy, then nudges each one independently, so the two channels hold genuinely different samples rather than one signal played twice.",
+      "body": "Double tracking is the technique of singing the same part twice, so the two takes drift apart by a hair in time and pitch. That drift is what makes a single voice sound thick instead of loud: Sound on Sound describes the thicker texture of double tracking as coming from minute pitch and timing differences between the takes ([Doubling For Thicker Sounds](https://www.soundonsound.com/techniques/doubling-thicker-sounds)). Vocal Doubler builds those differences from your own take instead of asking you to sing it again. It reads your file, writes a left copy and a right copy, then nudges each one independently, so the two channels hold genuinely different samples rather than one signal played twice. For the whole technique — including the classic sing-it-twice route and the one-take path — the [double tracking guide](/double-tracking-vocals/) walks through it end to end.",
       "items": [
         {
           "title": "Subtle timing variation",
