@@ -595,7 +595,7 @@ async function handleContact(request, env) {
   return json({ ok: true, message: "Message stored. We read every message and usually reply within two business days." });
 }
 
-const REFUSED_EVENT_NAMES = new Set(["purchase", "refund", "paid_task", "checkout_started", "checkout_completed", "checkout_expired", "payment_failed"]);
+const REFUSED_EVENT_NAMES = new Set(["purchase", "refund", "paid_task", "trial_task", "checkout_started", "checkout_completed", "checkout_expired", "payment_failed"]);
 
 async function handleEvents(request, env) {
   let body;
@@ -650,4 +650,4 @@ async function routeApi(request, env, ctx) {
   }
 }
 
-export { routeApi, TIERS };
+export { routeApi, TIERS, REFUSED_EVENT_NAMES };
