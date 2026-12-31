@@ -1,0 +1,333 @@
+{
+  "title": "Free Vocal Doubler Plugin: What a Plugin Does and What a Browser Tool Does",
+  "description": "Searching for a free vocal doubler plugin? Compare a plugin with browser-based doubling in three real ways, check the preset values, then hand one take to this browser tool with no install.",
+  "h1": "Free Vocal Doubler Plugin: Plugin or Browser Doubling?",
+  "heroText": "No plugin to install: drop in one vocal take and hear it doubled in your browser, then read the three real differences below.",
+  "ctas": [
+    {
+      "label": "Open the tool",
+      "href": "#tool"
+    },
+    {
+      "label": "Read the double tracking guide",
+      "href": "/double-tracking-vocals/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "Is there a free vocal doubler plugin?",
+      "body": "Short answer: this site does not make or sell an audio plugin, and it does not offer a download that installs into a recording program. What it offers is a browser vocal doubler: you choose a vocal file in a web page, the page decodes it on your own device, builds a delayed and detuned copy of the voice, mixes that copy under the original, and hands you back a stereo file you can download. Nothing is installed, no license is authorized, and the audio never leaves your computer.\n\nThat distinction matters because the phrase \"free vocal doubler plugin\" usually describes one of two very different things. One is a software insert that runs inside a digital audio workstation such as a desktop recording program, where it appears on a track and processes audio live while the project plays. The other is a web page that takes a finished file and returns a finished file. Both widen a voice, and both can sound convincing on two stacked performances of the same line, but they sit in different places in the recording process and ask different things of the person using them.\n\nIf you already record in a workstation and want width while you perform, you are honestly looking for an installed plugin, and this page will tell you plainly where a browser tool stops. If you have a single recorded take in front of you and want to hear it doubled without installing anything, the tool at the top of this page does that work right now, in the browser, for recordings up to three minutes long without an account.\n\nThe rest of this page answers the question in the order a searcher usually needs it: what the real differences between a plugin and browser doubling are, how the same vocal sounds under two settings on this page, what the four controls and four presets actually change, when you still need an installed plugin, and how to hand your own recording to the browser tool. Every value quoted here is the value the tool on this page actually uses, so you can check each claim against the controls in front of you."
+    },
+    {
+      "id": "plugin-vs-browser",
+      "title": "Plugin or browser doubling: the three real differences",
+      "body": "Strip away marketing language and the choice between an installed vocal doubler plugin and a browser doubler comes down to three concrete differences: how the software gets onto your machine and gets authorized, where it runs in your recording chain and what that means for delay, and how the processed audio comes back out. Everything else, including how natural the double sounds on a stacked vocal, is a matter of settings rather than of plugin versus browser.",
+      "items": [
+        {
+          "title": "1. Installation and authorization",
+          "body": "A plugin has to be downloaded, installed into a format your workstation loads, and licensed. Licensing usually means an account with the maker, a serial number or an activation that is tied to a machine, and an internet check when you move to a new computer. Until that is done, the plugin is not in your project. A browser doubler has none of those steps: you open the page, choose a file, and run it. There is no installer, no serial, no activation, and no login to widen a take up to three minutes long. The trade is that the browser tool exists only while that page is open; it is not a permanent insert you can call up in any project."
+        },
+        {
+          "title": "2. Where it runs and what latency means",
+          "body": "A plugin sits on a track inside the workstation and can process audio while the project plays, which is why plugins are used for live monitoring and for riding controls with automation as the song runs. Latency is the small delay the plugin's processing adds, and the workstation compensates for it so the timeline stays in sync. A browser doubler is not in the timeline at all. It works on the whole file in one pass after you choose it: the browser decodes the recording, builds the doubled copy, mixes it, and gives you a finished result to play. That means you audition the finished doubling rather than a live insert, and there is no monitoring delay to manage because nothing is being monitored through it."
+        },
+        {
+          "title": "3. How audio comes back out",
+          "body": "A plugin returns its sound to the workstation, so what you get depends on how the project is exported: you bounce or render a mix, and the doubled voice is a track inside a session you can keep editing, comping and automating. A browser tool returns a file. On this site that file is a stereo mix of the original take plus the doubled copy, offered as WAV or MP3, and it leaves as a download rather than as a track in a session. You can still drop that download back into a workstation and keep working, but it is one baked stereo file, not a live insert you can change later without running the page again."
+        }
+      ],
+      "table": {
+        "caption": "The three differences at a glance",
+        "columns": [
+          "Point",
+          "Installed plugin",
+          "This browser tool"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Getting it",
+              "Download, install, license and authorize",
+              "Open the page; no install or login for takes up to 3:00"
+            ]
+          },
+          {
+            "cells": [
+              "Where it runs",
+              "Inside the workstation, live on a track",
+              "In the browser, one pass over a chosen file"
+            ]
+          },
+          {
+            "cells": [
+              "Delay",
+              "Adds latency that the workstation compensates",
+              "No live monitoring chain; processing happens before playback"
+            ]
+          },
+          {
+            "cells": [
+              "What you get back",
+              "Sound in the project; rendered on bounce",
+              "A stereo WAV or MP3 download of the original plus the double"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "same-take-example",
+      "title": "The same vocal, two results: example and settings",
+      "body": "To hear what the controls do, it helps to imagine one plain lead vocal and two passes of the same tool over it. The take is a single close-miked verse, about forty seconds long, recorded dry with no reverb. The first pass uses the Natural preset at its default values: Width 45%, Mix 50%, Delay 18 ms, Detune 5 ct. The second pass keeps Width and Mix exactly where they were and switches the preset to Wide, which moves Delay to 25 ms and Detune to 10 ct. Nothing else changes, so any difference you hear belongs to those two numbers.",
+      "items": [
+        {
+          "title": "The Natural pass",
+          "body": "At 18 ms and 5 cents the doubled copy sits close behind the original. The two copies fuse into one thicker voice on long vowels, and consonants still land together because the delay is short enough that the ear hears one event. Mix at 50% places the double level with the dry take, so the centre stays solid while the sides open slightly. On a sparse verse this is the pass that sounds like the singer simply stood closer to the microphone, and it is the safe starting point for any style."
+        },
+        {
+          "title": "The Wide pass",
+          "body": "At 25 ms and 10 cents the double pulls away from the original. The pitch offset is wide enough to be audible on held notes, and the longer delay lets the two copies separate on quick consonants, which is the blurred, doubled character you hear on stacked pop vocals. Mix is unchanged at 50%, so the voice does not get louder, only broader. On a dense mix the Wide pass can crowd the centre or sound out of tune on a singer with wide vibrato; on a bare chorus it can be exactly the lift you wanted."
+        },
+        {
+          "title": "Checking the result in the tool",
+          "body": "After a run, the result panel on this page lets you switch between Dry, Wide and Mono to compare. Dry plays the take you gave in, unchanged. Wide plays the stereo result with the double mixed in, which is the audio you would download. Mono collapses the stereo result to one channel, the quickest way to hear whether the width came from real stereo difference or just from a louder signal. If Mono sounds nearly identical to Wide, the doubling is doing little; if Mono sounds thin or comb-filtered, the delay is doing the work and you may want a shorter setting."
+        }
+      ],
+      "table": {
+        "caption": "Preset values used by this browser tool",
+        "columns": [
+          "Preset",
+          "Delay",
+          "Detune",
+          "Character on a dry lead"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Soft",
+              "14 ms",
+              "3 ct",
+              "Tight and natural; barely a second voice"
+            ]
+          },
+          {
+            "cells": [
+              "Natural",
+              "18 ms",
+              "5 ct",
+              "Default; thickens long vowels, keeps consonants together"
+            ]
+          },
+          {
+            "cells": [
+              "Hard",
+              "21 ms",
+              "8 ct",
+              "Clearer second copy; more obvious doubling"
+            ]
+          },
+          {
+            "cells": [
+              "Wide",
+              "25 ms",
+              "10 ct",
+              "Broad and blurred; strongest stereo pull"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tool-works",
+      "title": "How this browser tool works: presets and four controls",
+      "body": "The tool at the top of this page runs entirely on your device. When you choose a file, the page decodes the audio in the browser, builds one delayed and slightly detuned copy of it, mixes that copy under the original at your chosen width and level, and encodes the result as WAV or MP3 for download. No audio is uploaded, so the processing cost is your own computer's, and the first run on a long file can take a few seconds while the browser decodes and renders it.\n\nThere are four presets and four controls. A preset is a shortcut that sets two of the controls together: Soft uses 14 ms and 3 cents, Natural uses 18 ms and 5 cents, Hard uses 21 ms and 8 cents, and Wide uses 25 ms and 10 cents. Choosing a preset writes those two numbers into Delay and Detune, and you can then move either slider to fine-tune the result. Width and Mix are not changed by presets, so your stereo spread and balance survive when you switch between characters.",
+      "items": [
+        {
+          "title": "Width",
+          "body": "Width sets how far the two doubled copies sit from the centre, on a scale from mono to a fully wide stereo field. Its default is 45%, which gives a broad but still coherent voice. Lower values keep the double close to the centre and are safer on a lead that shares the middle of a busy mix; higher values push the copies toward the edges and open a sparse arrangement. Width works together with Mix: at a low Mix, a high Width has little to spread."
+        },
+        {
+          "title": "Mix",
+          "body": "Mix sets how much of the doubled signal is blended under the original, from none to a full double. The default is 50%, which balances the dry take and its double. Lower it when the voice starts to sound doubled or smeared, and raise it when you want the effect to be the point. At a low Mix the result approaches the original take, which is why a low-Mix run is the safest way to test whether a source tolerates doubling at all."
+        },
+        {
+          "title": "Delay",
+          "body": "Delay sets the gap between the original and its copy in milliseconds, adjustable from 8 ms to 35 ms. Short gaps around 14 ms read as thickness on one voice; gaps around 25 ms read as two singers. Lengths beyond that range stop sounding like a double and start sounding like an echo, which is why the slider stops where it does. Presets cover 14 to 25 ms, and the default is 18 ms."
+        },
+        {
+          "title": "Detune",
+          "body": "Detune sets the pitch offset applied to each copy, in cents, adjustable from 0 to 12. A hundred cents is one semitone, so a few cents is a subtle drift rather than a wrong note. Small offsets widen a voice without drawing attention; larger offsets give the loose, chorused quality of stacked takes. The default is 5 cents, and a value of zero gives a pure delay double with no pitch movement."
+        }
+      ],
+      "table": {
+        "caption": "The four controls and their defaults",
+        "columns": [
+          "Control",
+          "Range",
+          "Default",
+          "What it changes"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Width",
+              "Mono to full stereo",
+              "45%",
+              "How far the copies sit from the centre"
+            ]
+          },
+          {
+            "cells": [
+              "Mix",
+              "None to full double",
+              "50%",
+              "How loud the doubled copy sits under the original"
+            ]
+          },
+          {
+            "cells": [
+              "Delay",
+              "8 to 35 ms",
+              "18 ms",
+              "The time gap between the original and its copy"
+            ]
+          },
+          {
+            "cells": [
+              "Detune",
+              "0 to 12 ct",
+              "5 ct",
+              "The pitch drift applied to each copy"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "when-plugin",
+      "title": "When you still need to install a plugin",
+      "body": "A browser doubler is a good fit for finishing a single take, but it is the wrong tool for several real jobs, and saying so is more useful than pretending otherwise. You still need an installed plugin when the doubling has to live inside the recording session rather than in a web page.",
+      "items": [
+        {
+          "title": "You want to monitor while you sing",
+          "body": "If you need to hear the double in headphones as you perform, only an insert in the workstation can do that. A browser tool processes a finished file, so it cannot feed a live monitor mix, cannot sit on a bus with other tracks, and cannot follow your project's tempo or automation. The same applies to recording a real second take and blending it: that is a session job, not a file job."
+        },
+        {
+          "title": "You need the double as a separate, editable layer",
+          "body": "The browser tool returns one stereo file with the original and the double already mixed together. If you want to change the blend later, mute the double on one line, automate it up in the chorus, or run different settings on different sections, you need the processing to stay live in the project. A baked download can still be edited, but only as a single mixed file, not as a parameter you can reopen."
+        },
+        {
+          "title": "You need more than a fixed doubling recipe",
+          "body": "The browser tool is deliberately small: four presets, four controls, two output formats, one doubling approach. Plugins often offer formant control, timing grids, stereo shaping and more, and they integrate with the workstation's undo history and presets. If your job needs that depth, or a sound this page's presets do not reach, an installed plugin is the right purchase. Check what you actually need first; many one-off demos only need one good pass over a take, which this page does for free."
+        }
+      ]
+    },
+    {
+      "id": "common-questions",
+      "title": "Common questions: installation, latency and export format",
+      "body": "Three practical questions decide most of this comparison: whether anything gets installed, what latency means in each setting, and what file you hold at the end. Each answer below describes what this page's tool actually does, so you can check it against the controls in front of you.\n\nOn installation, the browser tool asks for nothing beyond a page load. There is no installer, no serial number, no activation step and no account for a recording of three minutes or less. On latency, the word means two different things. Inside a workstation, latency is the delay a plugin adds while the project plays, and the host compensates for it so tracks stay lined up. In this browser tool there is no live monitoring chain to compensate: the whole file is decoded, doubled, mixed and encoded in one pass before you press play, so the only delay you hear is the doubling delay you set between the original and its copy. On export, a plugin returns its sound into the session and only becomes a file when you bounce or render the project; this tool hands you a finished stereo WAV or MP3 download of the dry take with the double mixed under it.",
+      "items": [
+        {
+          "title": "Installation",
+          "body": "Nothing is downloaded to your computer and nothing is added to your recording program. The tool is the page itself: choose a vocal file, pick a preset or move the four sliders, press the widen button, and the browser does the work on your device. If you later want the same processing inside a session, that is the point where an installed plugin becomes the right tool rather than a substitute for this page."
+        },
+        {
+          "title": "Latency",
+          "body": "Because nothing is monitored through the doubling chain, there is no round-trip delay to manage and no buffer setting to change. The processing wait is the time the browser needs to decode and render the file, which is a few seconds on a short take and grows with the length of the recording. The delay that shapes the sound is the one on the Delay slider, between 8 and 35 milliseconds, with 18 milliseconds as the default. That number is the gap between the original voice and its copy, not a latency the tool adds to your monitoring."
+        },
+        {
+          "title": "Export format",
+          "body": "Both downloads are stereo mixes of the original take with the doubled copy layered under it at your Width, Mix, Delay and Detune values. WAV keeps the original sample rate and bit depth so the file can go straight back into a workstation for further editing; MP3 gives a smaller file that is quicker to send or upload. The Dry, Wide and Mono buttons change only what you hear while auditioning, not what downloads. A plugin instead leaves its audio in the project and produces a file only when the session is exported."
+        },
+        {
+          "title": "Your recording's privacy",
+          "body": "The file you choose is decoded in the browser and never uploaded, stored or analysed on a server, which is also why the tool can work without an account on short takes. The trade-off is that the processing runs on your own computer's power, so a very long file or a slower device means a longer wait before the result appears."
+        }
+      ],
+      "table": {
+        "caption": "Installation, latency and export format side by side",
+        "columns": [
+          "Question",
+          "Installed plugin",
+          "This browser tool"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What you install",
+              "An installer for your workstation's plugin format",
+              "Nothing; the page is the tool"
+            ]
+          },
+          {
+            "cells": [
+              "Authorization",
+              "Account, serial or machine activation from the maker",
+              "None for takes up to three minutes"
+            ]
+          },
+          {
+            "cells": [
+              "What latency means",
+              "Processing delay in the live chain, compensated by the host",
+              "No live chain; the only delay is the doubling delay you set"
+            ]
+          },
+          {
+            "cells": [
+              "When processing runs",
+              "Continuously while the project plays",
+              "Once, over the chosen file, before playback"
+            ]
+          },
+          {
+            "cells": [
+              "Export",
+              "Rendered with the project on bounce",
+              "Stereo WAV or MP3 download of the mix"
+            ]
+          },
+          {
+            "cells": [
+              "Where the audio goes",
+              "Stays in your session on your machine",
+              "Decoded and rendered on your device; never uploaded"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hand-over",
+      "title": "Hand your recording to the browser tool",
+      "body": "Using the tool is a short sequence. Scroll back to the top of this page, choose your vocal recording with the file picker or by dropping it on the tool, then pick a preset or adjust the four controls. Press the widen button and wait while your device processes the file. When it finishes, play the result, switch between Dry, Wide and Mono to judge it, and download the version you want as WAV or MP3.\n\nA few practical notes. Use one vocal file per run. A take of up to three minutes runs without an account, processed on this device; longer recordings need an active paid plan, and a recording one second past three minutes will be refused on the free path. If the result sounds smeared, lower Mix or choose a shorter preset such as Soft; if it sounds too narrow, raise Width before raising Detune. If the voice sounds out of tune, drop Detune toward zero and keep the delay.\n\nIf you want the background on when doubling helps a mix and when it only thickens it, the double tracking guide linked below walks through it. To start over with another take, use the home page tool. No audio leaves your device at any point in this flow."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the site's browser doubler really free, and what does it not include?",
+      "answer": "The browser tool is free for anonymous visitors on recordings up to three minutes (180 seconds), processed on your own device with no account and no upload. It does not include an installable plugin, a license, saved presets across visits, or live monitoring inside a workstation. Longer recordings and heavier use belong to the paid plans shown on the pricing page."
+    },
+    {
+      "question": "Do I have to install anything to use the tool?",
+      "answer": "No. There is no installer, no serial number, no activation and no login for takes up to three minutes. You open this page in a modern browser, choose a vocal file, and run it. The trade is that the tool is not a plugin inside your recording program, so it processes a finished file rather than a live track."
+    },
+    {
+      "question": "What delay should I expect when I run it?",
+      "answer": "There is no live monitoring delay because the page works on the file in one pass: decoding and rendering happen before you press play on the result. Processing time depends on the length of the take and the speed of your device, usually a few seconds for a short vocal. Delay inside the sound is the doubling delay you set, from 8 to 35 milliseconds, with 18 milliseconds as the default."
+    },
+    {
+      "question": "What export formats can I download?",
+      "answer": "The result is offered as WAV and MP3. Both contain the original take with the doubled copy mixed under it at your Width, Mix, Delay and Detune values; the WAV keeps the original quality and the MP3 is a smaller file for sharing. The switch between Dry, Wide and Mono affects playback only; what downloads is the Wide stereo mix."
+    },
+    {
+      "question": "Why does my voice sound out of tune after doubling?",
+      "answer": "That is almost always Detune. Each copy is shifted in pitch by the Detune value in cents, and larger values become audible on held notes and wide vibrato. Lower Detune toward zero, or choose Soft at 3 cents, and lower Mix so the original voice dominates the blend."
+    },
+    {
+      "question": "My file was refused for being too long. What are the limits?",
+      "answer": "On the free anonymous path the limit is three minutes (180 seconds); a one-second-longer recording is refused rather than trimmed. Recordings of exactly three minutes are accepted. Longer takes are available to signed-in visitors on an active paid plan, which the tool checks before it processes."
+    }
+  ]
+}

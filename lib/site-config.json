@@ -220,6 +220,18 @@
       "navLabel": "Double Tracking Guide",
       "lastModified": "2026-12-30",
       "canonical": "/double-tracking-vocals/"
+    },
+    {
+      "path": "/free-vocal-doubler-plugin/",
+      "contentKey": "free-vocal-doubler-plugin",
+      "role": "guide",
+      "title": "Free Vocal Doubler Plugin: What a Plugin Does and What a Browser Tool Does",
+      "description": "Searching for a free vocal doubler plugin? Compare a plugin with browser-based doubling in three real ways, check the preset values, then hand one take to this browser tool with no install.",
+      "index": true,
+      "navLabel": "Free Vocal Doubler Plugin",
+      "lastModified": "2026-12-30",
+      "canonical": "/free-vocal-doubler-plugin/",
+      "h1": "Free Vocal Doubler Plugin: Plugin or Browser Doubling?"
     }
   ],
   "nav": [
@@ -1110,6 +1122,10 @@
         {
           "label": "Double Tracking Guide",
           "href": "/double-tracking-vocals/"
+        },
+        {
+          "label": "Free Vocal Doubler Plugin",
+          "href": "/free-vocal-doubler-plugin/"
         }
       ]
     },
