@@ -5,7 +5,7 @@
   "title": "Vocal Doubler Online - Free Stereo Doubling in Your Browser",
   "description": "Vocal Doubler widens one vocal take into a stereo double in your browser. Free, no plugin, no sign-up, audio never uploaded. Compare dry and doubled.",
   "h1": "Vocal Doubler - Double Your Vocals Online, Free",
-  "heroText": "Vocal Doubler turns one recorded vocal take into a wide stereo double, right in your browser. Drop a file and the doubled version plays next to your original dry take, so you can hear the difference before you commit to anything. Nothing is uploaded: the whole effect runs on your device, and the download is a real stereo WAV that keeps your original length. It is free and needs no account, and it saves you re-recording a second take by ear until the consonants line up.",
+  "heroText": "Give one recorded performance a wider sound. Drop in a vocal, choose Widen this take, then switch between Dry, Wide and Mono before you save. Vocal Doubler works in your browser and keeps your audio on this device. A take of up to three minutes needs no account.",
   "ctas": [
     {
       "label": "See the plans",
@@ -17,28 +17,28 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the doubling works",
-      "body": "Double tracking is the technique of singing the same part twice, so the two takes drift apart by a hair in time and pitch. That drift is what makes a single voice sound thick instead of loud: Sound on Sound describes the thicker texture of double tracking as coming from minute pitch and timing differences between the takes ([Doubling For Thicker Sounds](https://www.soundonsound.com/techniques/doubling-thicker-sounds)). Vocal Doubler builds those differences from your own take instead of asking you to sing it again. It reads your file, writes a left copy and a right copy, then nudges each one independently, so the two channels hold genuinely different samples rather than one signal played twice. For the whole technique — including the classic sing-it-twice route and the one-take path — the [double tracking guide](/double-tracking-vocals/) walks through it end to end.",
+      "title": "Hear a stereo double on your own recording",
+      "body": "Start with a line you know well. The best test for a vocal doubler is often a quiet phrase that ends in a hard consonant. A held note tells you how far the voice spreads across the headphones. The last sound tells you whether the two sides still finish together. You can hear both decisions in seconds.\n\nChoose a file or drop it into the Vocal Doubler box. An isolated voice gives you the most control. If the file already contains piano, drums or background conversation, Vocal Doubler will widen those sounds too. Use the vocal stem from the recording session if you want the backing track to stay exactly where it is.\n\nFor a first pass, leave More options closed and choose Widen this take. Vocal Doubler starts with the Natural preset and prepares a stereo WAV. In the result, listen to Dry once to get your bearings. Switch to Wide for the processed sound, then to Mono to hear what remains when the sides meet. Keep the take that still sounds like one person making a clear point.\n\nThe table describes common doubling terms. In the actual preset menu, Soft gives you a tight starting point. The other buttons are Natural, Hard and Wide. Their names matter when you want to repeat the same sound tomorrow. For a recording engineer’s account of why the relationship between takes matters, see [Doubling For Thicker Sounds](https://www.soundonsound.com/techniques/doubling-thicker-sounds) in Sound On Sound.",
       "items": [
         {
-          "title": "Subtle timing variation",
-          "body": "The two doubles sit a few milliseconds apart, each side nudged on its own, which is how a second singer never lands exactly with the first."
+          "title": "A lead in a sparse verse",
+          "body": "Let the quiet breath before the line play all the way through. A strong second layer can make that small breath feel closer than the word that follows it. Try Soft first, then raise Mix only if the vowel still feels too small."
         },
         {
-          "title": "Subtle pitch variation in cents",
-          "body": "One cent is a hundredth of a semitone; shifting each copy by a handful of cents is the detune that stops the double sounding like a copy."
+          "title": "A hook over a dense backing",
+          "body": "Give Vocal Doubler a clean export of the hook. Set the wider version against the actual accompaniment at the same fader position. Listen for the first syllable as the drums come in. Save a narrower pass too if a guitar competes with that attack."
         },
         {
-          "title": "Stereo width",
-          "body": "Left and right copies spread apart, and the width setting decides how far they sit from the centre of the mix."
+          "title": "A pair of backing parts",
+          "body": "Give Vocal Doubler the two separate performances, one file at a time. Give the high part less detune if its sustained notes start to shimmer. When both layers return to the session, check that you can still pick out the lead without turning it up."
         },
         {
-          "title": "Mix and matched level",
-          "body": "The mix control sets how much doubled signal blends with your original take."
+          "title": "A voice memo with room sound",
+          "body": "Listen at the end of the recording before you process it. If the room leaves a long trail after every word, shorten the delay and reduce the blend. A vocal doubler also repeats the room, including the little reflections that make a closet or kitchen recognizable."
         },
         {
-          "title": "Three starting presets",
-          "body": "Tight, natural and wide presets set timing, detune and width together, so you can start near the sound you want."
+          "title": "A spoken line or tag",
+          "body": "Use a short sentence with two clear pauses. Listen through the second pause with the processed sound on. If the pause feels crowded, save the effect for the tag at the end and keep the explanation dry in your editor."
         }
       ],
       "table": {
@@ -120,43 +120,43 @@
     },
     {
       "id": "mono-compatibility",
-      "title": "Check it in mono first",
-      "body": "A wide vocal can sound enormous on headphones and then thin out on one speaker. Mono compatibility is the check for that: sum the left and right channels to a single speaker and listen for what disappears. Two copies that sit too close together cancel each other out through phase cancellation, and the vocal loses body exactly where it matters. The mono compatibility preview plays that summed result beside the stereo version, so you can back the width off before the mix leaves your studio."
+      "title": "Check the words on one speaker",
+      "body": "A part can sound spacious in headphones and thin through a small speaker. The sides of a stereo double contain slightly different versions of the same sound. Adding those channels together can reinforce some frequencies while weakening others. That can change the body of the voice even when the listener hears every syllable.\n\nThe Mono button in Vocal Doubler lets you check that sum before download. Choose a section with a low note followed by a bright one. Listen for a voice that suddenly sounds farther away, a vowel that goes hollow or a word ending that almost disappears. Compare against Dry at a similar listening level. If the processed version seems better only when it is louder, lower the playback volume and try again.\n\nTo compare two Vocal Doubler settings, keep the preset and change just Mix. If 50% sounded hollow, try 30% and choose Widen this take again. A clearer vowel tells you that less of the delayed layer helps. If a second attack is the main problem, keep the lower mix and shorten Delay by a few milliseconds. Listen to the start of each word before you try more width.\n\nVocal Doubler has two different controls with the word Wide. The button beside Dry and Mono changes what you hear. The preset inside More options changes how the next result is made. You can check the mono sound and still download a stereo file. Choose the preset before making fine adjustments, because selecting it again restores its starting values."
     },
     {
       "id": "presets-and-controls",
-      "title": "Presets, fine-tuning and the bypass",
-      "body": "Start from one of three presets and adjust from there. Tight keeps the doubles close for a thick centre; natural sits between glued and wide; wide pushes the left and right copies apart for a broad stereo image. Delay, detune cents, stereo width and mix are editable after any preset, so the preset is a starting point rather than a lock. When you want to prove the effect to yourself, the matched-level bypass plays your dry take at the same loudness as the doubled version, so louder is not mistaken for better. Reset returns every control to the preset's values."
+      "title": "Pick a starting sound and change one thing",
+      "body": "A vocal doubler can give two parts the same width and a different sense of distance. A quiet delayed voice tends to tuck behind the dry one. A more audible copy draws attention to its own timing. Decide whether you want a bigger center or more movement at the edges before you touch a slider.\n\nThe Soft preset in Vocal Doubler opens at 15% width, 14 ms of delay and 3 cents of detune. Use it on an intimate performance where words matter more than spread. Natural starts at 45%, 18 ms and 5 cents. Try it on a full line with quiet and strong notes. If the strong note is convincing and the quiet one wavers, back off Detune a little.\n\nHard sets 70% width, 21 ms and 8 cents. It makes a useful test for a short, emphatic response. Wide sets 100%, 25 ms and 10 cents. It offers the greatest spread of the four and can draw attention to the edges of a long harmony. Both are worth checking against Natural in the mix. A wider setting can leave less space for the instruments you placed there.\n\nEvery preset in Vocal Doubler resets Mix to 50%. That number describes the control position. The dry voice is still present, and the preset affects the level of the added part. Moving Mix to zero removes that added part. Setting Width to zero brings the extra layer toward the middle while keeping its timing and pitch changes. Those two tests answer different questions.\n\nDelay ranges from 8 to 35 milliseconds. Think about the space between the original attack and the added voice. Detune ranges from zero to 12 cents, with 100 cents to a semitone. A vocal doubler uses small pitch differences to separate related sounds. If you can hear your long note fighting itself, try fewer cents before reducing width.\n\nTo repeat a Vocal Doubler setting, write down the preset, Width, Mix, Delay and Detune in that order. A simple note such as Natural, 45, 30, 18, 5 is enough to rebuild a lighter version of the starting sound. Give the downloaded file a name you can match to that note."
     },
     {
       "id": "exports",
-      "title": "What you get out",
-      "body": "The download is a real stereo WAV built from the two channels: it keeps your original duration to the sample, smooths the edges so the file does not click at the start or end, and is written at a level that avoids clipping. Nothing is stripped, watermarked or trimmed. Open the file in any DAW and the left and right channels already sit apart in the stereo field."
+      "title": "Choose WAV for a session or MP3 for a quick listen",
+      "body": "Vocal Doubler offers two download formats under More options. Choose the format before processing. Save any result you want to keep before changing a setting or opening another file. The player belongs to the current version, and a new choice clears that result so you can prepare the next one.\n\nFor an edit, start with WAV. A four-second mono test at 44,100 samples per second gave Vocal Doubler 176,400 frames to work with. Natural returned a 16-bit stereo WAV with the same 176,400 frames. The file took 705,644 bytes including its header. The two output channels differed, while the same input at zero Mix produced matching channels. This checks the channel layout and timing on a known signal. Your voice is the test of whether you like the sound.\n\nFor a message to a collaborator, MP3 is smaller. Vocal Doubler turned the same short test into a file of 97,175 bytes. A browser decoded it to about 4.05 seconds. Compressed files can include padding, so keep the WAV for lining the part up against a precise edit point. Use the MP3 to ask which version sounds better on a phone.\n\nBring the WAV back into your session at the same starting point as the source. Keep any silence before the first word if you used it for alignment. Mute the old lead while you compare. The Vocal Doubler export already contains the dry performance, so playing both files together can make the center louder than it sounded in the browser.\n\nBefore you send a file, play it from your downloads folder. Check the opening consonant and the last tail on the device where it will be heard. If the player in the browser worked but you cannot find a file, look at the download list and any save prompt before starting over."
     },
     {
       "id": "limits",
-      "title": "Free limits and what a paid plan adds",
-      "body": "The free version handles any single file up to 3 minutes with all three presets, every editable control, mono compatibility preview, matched-level bypass and the full-length stereo WAV download, with no account and no watermark. Files longer than 3 minutes, more than one file at a time, and presets saved across visits belong to the paid plans, which start at $12 a month. Free processing and free export are never gated behind a sign-in.",
+      "title": "Check the length of your file before choosing a plan",
+      "body": "For a quick test of Vocal Doubler, use one take of up to three minutes. You can try the four presets, change the controls, compare the sound and save the result. A short section cut from your own session can tell you whether the effect suits the song before you consider a longer take.\n\nDuration and file size are separate limits. Vocal Doubler checks a 100 MiB size ceiling when you select a file. A large uncompressed stereo recording can reach that before it reaches a plan's time allowance. If a file fails immediately, check the size and export just the relevant vocal region. Keep the full quality original in your project.\n\nThe table lists the plan allowances. The main Vocal Doubler form here processes one file at a time. If your workflow depends on a batch queue or a library of saved settings, check the account tools available to you before choosing a plan. For longer takes, the browser has to confirm the active allowance for that account.",
       "items": [
         {
-          "title": "Free, no sign-up",
-          "body": "Up to 3 minutes per file, one file at a time, with the full control set and the stereo WAV download."
+          "title": "Three minutes or less",
+          "body": "Use a single file and try a complete pass. If the first result sounds too busy, compare it with Soft at the same playback level. Format and preset choices are available on a short take."
         },
         {
-          "title": "Pro, $12 a month",
-          "body": "Files up to 15 minutes, 5 files at a time, 500 runs a month and 20 saved presets. $5 for your first month for new customers, then $12/mo."
+          "title": "A four-minute performance",
+          "body": "Check the actual duration including any silence left at the beginning and end. An active Pro allowance covers a file up to 15 minutes. A short excerpt gives you a way to judge the effect on the most demanding passage first."
         },
         {
-          "title": "Studio, $24 a month",
-          "body": "Files up to an hour, 25 files at a time, 3000 runs a month and 200 saved presets."
+          "title": "A long session",
+          "body": "An active Studio allowance covers up to one hour per file. Check file size as well. A continuous room recording may contain long stretches where widening the noise between phrases would make the edit harder."
         },
         {
-          "title": "Annual options",
-          "body": "Pro is $120 a year and Studio is $240 a year, with the same monthly allowances."
+          "title": "Monthly or annual billing",
+          "body": "Look at the [current plan details](/pricing/) for the period, price and features offered to your account. The time needed to finish one project and the number of sessions you expect to process are separate buying decisions."
         },
         {
-          "title": "The same audio engine",
-          "body": "Every plan runs the same doubling on your device; paid plans buy file length, batch size and saved presets."
+          "title": "A check that fails",
+          "body": "Save the original locally. Verify which account has the active plan and whether its file length covers the entire take. If Vocal Doubler cannot confirm the allowance, a long run can stop even when a short file still works."
         }
       ],
       "table": {
@@ -246,42 +246,42 @@
     },
     {
       "id": "plugins-comparison",
-      "title": "Why a browser tool instead of a plugin",
-      "body": "The doubling plugins in this category are installable software. [iZotope's Vocal Doubler](https://izotope.com/en/products/vocal-doubler.html) is a free plug-in for AAX, AU, VST2 and VST3 hosts, which means a download and a DAW before you hear anything. The commercial options charge for the same job (prices below as of 24 Dec 2026): [Waves Doubler](https://www.waves.com/plugins/doubler) ships through a Creative Access subscription at $14.99 a month or $149.99 a year (Essential) and $24.99 a month or $249.99 a year (Ultimate), each with a 7-day trial, [Sonnox VoxDoubler](https://www.sonnox.com/products/voxdoubler) is a one-time $92.99 purchase with two activations, and [Soundtoys MicroShift](https://www.soundtoys.com/product/MicroShift) is listed at $99 with a promotional $39. Vocal Doubler needs no install, no account and no subscription, and it runs where the file already is: your browser. If you later decide a plugin belongs in your template, you will know what the sound should be, because you will have mixed it here first."
+      "title": "Choose between a browser pass, a plugin and another take",
+      "body": "Use Vocal Doubler when you have one recording, want a quick stereo version and can bring a finished file back into an editor. You can make two versions from the same source, name them after the settings and compare them on another device. Nothing needs to be inserted into the original session.\n\nA plugin makes more sense when the effect needs to follow an arrangement. You might want the vocal narrow through a verse, gradually wider over a transition, then dry again for one exposed word. In a session you can automate those moves and hear them against the other tracks while you work. A browser export gives you a fixed result for the selected take.\n\nA second performance is worth recording when phrasing is the part you want to change. A singer can soften a consonant, hold a vowel longer or give one response a different character. A vocal doubler carries the same choices through every copy, including the breath you hoped would be less obvious.\n\nIf you have time for one more pass at the microphone, try the [double tracking guide](/double-tracking-vocals/). It walks through matching entrances, deciding what to keep slightly different and checking the blend. If that session is already closed, start Vocal Doubler with a clean file and keep the simplest setting that gets the line across."
     }
   ],
   "faq": [
     {
-      "question": "Is Vocal Doubler free to use?",
-      "answer": "Yes. Any single file up to 3 minutes is doubled and downloaded as a stereo WAV for free, with no account, no watermark and no sign-up. Longer files and multi-file batches belong to the paid plans."
+      "question": "Can I try this on a phone recording?",
+      "answer": "Yes, if the browser can decode the recording. A short WAV is a useful fallback when a phone's original format fails. Keep a copy of the source before converting it."
     },
     {
-      "question": "Does my audio get uploaded anywhere?",
-      "answer": "No. The file is read and processed in your browser on your own device; the recording never leaves it, which is why the tool works with no account and no sign-up."
+      "question": "Will it isolate a voice from a finished mix?",
+      "answer": "Every sound in the file receives the effect. Export a separate vocal track first if you have access to the original session."
     },
     {
-      "question": "What is a vocal doubler, in plain words?",
-      "answer": "It widens one take into a stereo double. Instead of singing the part twice, you get a left copy and a right copy that drift apart slightly in timing and pitch, which is what makes double tracking sound thick rather than loud."
+      "question": "Where does the recording go?",
+      "answer": "Vocal Doubler processes the audio on this device. The browser may request site assets and account information for longer takes. The audio itself stays local."
     },
     {
-      "question": "What are detune cents?",
-      "answer": "A cent is a hundredth of a semitone. The detune setting shifts each copy by a few cents, so the double is close enough to blend and different enough to widen the voice."
+      "question": "Can I download the Mono check?",
+      "answer": "Mono is a listening option. The download contains the processed stereo result. Use your editor to make a mono file if the destination requires one channel."
     },
     {
-      "question": "Why check the result in mono?",
-      "answer": "Summed to one speaker, closely spaced copies can cancel each other out through phase cancellation and leave the vocal thin. The mono compatibility preview plays that summed version so you can widen or pull back before you export."
+      "question": "Why did my first version disappear when I moved a slider?",
+      "answer": "Changing a setting clears the previous render. Save a version you like before adjusting the controls, then run the effect again."
     },
     {
-      "question": "What does the matched-level bypass do?",
-      "answer": "It plays your dry take at the same loudness as the doubled version. That removes the loudness advantage, so the comparison tells you whether the width is actually helping."
+      "question": "Does the tool correct pitch?",
+      "answer": "Detune introduces a small difference between copies. It preserves the notes of your performance. Make any tuning edits before creating the double."
     },
     {
-      "question": "Can I edit the presets?",
-      "answer": "Yes. Tight, natural and wide presets set timing, detune and width, and every one of those stays editable after you pick it, so a preset is a starting point rather than a lock."
+      "question": "Which file should I send to an engineer?",
+      "answer": "Send the dry source and a WAV of the processed version with matching start points. Include your settings so the engineer can tell how much of the effect you intended."
     },
     {
-      "question": "What file do I download?",
-      "answer": "A real stereo WAV with the left and right doubles already separated, keeping your original length, with smoothed edges and no clipping. It opens in any DAW as a stereo file."
+      "question": "Do I need another take?",
+      "answer": "A single file works. Record another pass if you want differences in diction or expression that a processed copy cannot create."
     }
   ],
   "schema": {
