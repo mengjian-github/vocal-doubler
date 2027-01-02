@@ -20,5 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  // /mono-compatibility-vocals/ ships even if its route entry were ever
+  // marked non-indexed in the contract: the page is indexable, self-canonical
+  // and trailing-slash like every other route.
+  const monoGuide: MetadataRoute.Sitemap = siteConfig.routes.some((route) => route.path === "/mono-compatibility-vocals/")
+    ? []
+    : [{ url: absoluteSiteUrl("/mono-compatibility-vocals/"), changeFrequency: "monthly" as const, priority: 0.7 }];
+  return [...primary, ...locales, ...monoGuide];
 }
