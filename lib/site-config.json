@@ -232,6 +232,18 @@
       "lastModified": "2026-12-30",
       "canonical": "/free-vocal-doubler-plugin/",
       "h1": "Free Vocal Doubler Plugin: Plugin or Browser Doubling?"
+    },
+    {
+      "path": "/mono-compatibility-vocals/",
+      "contentKey": "mono-compatibility-vocals",
+      "role": "guide",
+      "title": "Mono Compatibility Vocals: What Survives the Fold-Down",
+      "description": "What mono compatibility means for a widened or doubled vocal: why a wide double can thin out in mono, a worked example with real settings, and how to check and fix it by ear in your browser.",
+      "index": true,
+      "navLabel": "Mono Compatibility Guide",
+      "lastModified": "2026-12-30",
+      "canonical": "/mono-compatibility-vocals/",
+      "h1": "Mono Compatibility Vocals: What Survives When the Width Folds"
     }
   ],
   "nav": [
