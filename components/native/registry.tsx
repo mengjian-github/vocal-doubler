@@ -13,6 +13,7 @@ import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import { DoubleTrackingGuidePage } from "./DoubleTrackingGuidePage";
 import { FreeVocalDoublerPluginPage } from "./FreeVocalDoublerPluginPage";
+import { MonoCompatibilityPage } from "./MonoCompatibilityPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -34,5 +35,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/double-tracking-vocals/": DoubleTrackingGuidePage,
   "/free-vocal-doubler-plugin/": FreeVocalDoublerPluginPage,
+  "/mono-compatibility-vocals/": MonoCompatibilityPage,
 };
 
