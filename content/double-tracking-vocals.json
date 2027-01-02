@@ -125,7 +125,7 @@
     {
       "id": "check-in-mono",
       "title": "Check in mono before you trust it",
-      "body": "One risk of double tracking vocals is that a full sound over headphones turns hollow when both channels play through one speaker. At some frequencies the peaks in one channel can coincide with dips in the other. Adding the channels together then reduces that part of the sound. Listen for changes in the body of a sustained word as well as a drop in overall level.",
+      "body": "One risk of double tracking vocals is that a full sound over headphones turns hollow when both channels play through one speaker. At some frequencies the peaks in one channel can coincide with dips in the other. Adding the channels together then reduces that part of the sound. Listen for changes in the body of a sustained word as well as a drop in overall level. For a deeper treatment of the same problem, see the guide on [mono compatibility for doubled vocals](/mono-compatibility-vocals/).",
       "items": [
         {
           "title": "Listen first, then check the numbers",
